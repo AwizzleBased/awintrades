@@ -12,7 +12,7 @@ import sys
 import urllib.request
 
 SITE = "https://awizzlebased.github.io/awintrades"
-SAGE = 0xA3B19B
+SAGE = 0x9FBDB6  # sea glass accent
 SUMMARY_MAX = 350
 
 

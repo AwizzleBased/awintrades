@@ -1,10 +1,10 @@
 ---
-title: Wedge bottom into a triangle, two low-quality sells
+title: Wedge bottom into a triangle, four sells
 market: MES Futures
 status: traded
 setup: FH2, L2
-grade: C-
-takeaway: No trade until the prep is done. Skipping the prep means skipping the context.
+grade: D
+takeaway: Better setups don't make it the right decision. Two losses and the day is over.
 ---
 [![My chart for the day: a sharp bear open below the 12/3 low, a bear channel ending in a wedge bottom, then a contracting triangle range with my Failed High 2 and Low 2]({{ site.baseurl }}/assets/journal/2026-12-04.png)]({{ site.baseurl }}/assets/journal/2026-12-04.png)
 
@@ -24,4 +24,15 @@ The real cause started before the first trade. These past couple of days I haven
 
 A new rule for me: no trade until the prep is done. Out of bed, water, yesterday's high and low marked, and one line written: always in long, always in short, or range? If that line isn't written, I don't trade.
 
-The market won today. I'm not happy at all, but I know exactly why it happened.
+### Update: two more trades
+[![My chart later in the day: the market fell below the wedge bottom low into a bear channel under the EMA, my Low 2 sells, then a rally back above the EMA]({{ site.baseurl }}/assets/journal/2026-12-04-2.png)]({{ site.baseurl }}/assets/journal/2026-12-04-2.png)
+
+After writing this review, I lied to myself again. The market broke below the wedge bottom low and formed a bear channel under the EMA. A Low 2 formed under the EMA, and I sold it twice. Both times I was stopped out as the market rallied back above the EMA.
+
+These trades were a lot better in context. A lower low, a bear channel, under the EMA. But a better setup doesn't make it the right decision. I had already lost twice, I had just written a rule about it, and I wasn't thinking clearly. The setup was not the problem. I kept trading after I already knew I shouldn't.
+
+I also blew the account I started in November.
+
+My rules this week have all been about which trade to take: context first, wait until I'm fully in the right headspace after a loss, prep before trading. What I'm missing is a rule for when the day is over. So here it is: two losses and I'm done. Platform closed, no exceptions for good-looking setups.
+
+I'm not happy with today's results or my progress. Today exposed a lot of work I still need to do.

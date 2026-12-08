@@ -3,7 +3,7 @@ title: Wedge bottom again, two losses, rules held
 market: MES Futures
 status: traded
 setup: FH2, FL2
-grade: B
+grade: B-
 takeaway: Not sure means no trade. Check the nearest magnet, and trade with the bigger trend.
 ---
 [![My chart for the day: a failed breakout above the 12/7 high, a bear spike into a wedge bottom above the 12/7 low and support, my short near the wedge bottom, then a bull reversal and my Failed Low 2]({{ site.baseurl }}/assets/journal/2026-12-08.png)]({{ site.baseurl }}/assets/journal/2026-12-08.png)

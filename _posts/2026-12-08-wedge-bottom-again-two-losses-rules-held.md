@@ -2,7 +2,7 @@
 title: Wedge bottom again, two losses, rules held
 market: MES Futures
 status: traded
-setup: FH1, FL2
+setup: FH2, FL2
 grade: B
 takeaway: Not sure means no trade. Check the nearest magnet, and trade with the bigger trend.
 ---

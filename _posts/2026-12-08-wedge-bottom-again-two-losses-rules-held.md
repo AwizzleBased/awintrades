@@ -6,7 +6,7 @@ setup: FH1, FL2
 grade: B
 takeaway: Not sure means no trade. Check the nearest magnet, and trade with the bigger trend.
 ---
-[![My chart for the day: a failed breakout above yesterday's high, large bear spikes into a wedge bottom above the 12/7 low and support, my short at the wedge bottom, then a bull reversal and my Failed Low 2]({{ site.baseurl }}/assets/journal/2026-12-08.png)]({{ site.baseurl }}/assets/journal/2026-12-08.png)
+[![My chart for the day: a failed breakout above the 12/7 high, a bear spike into a wedge bottom above the 12/7 low and support, my short near the wedge bottom, then a bull reversal and my Failed Low 2]({{ site.baseurl }}/assets/journal/2026-12-08.png)]({{ site.baseurl }}/assets/journal/2026-12-08.png)
 
 ### What happened
 The market tested yesterday's high and failed to break out. The bears reversed it from the high with several large bear spikes, creating a wedge bottom near yesterday's low. The bears failed to break below the low, and the bulls reversed the market.

@@ -3,6 +3,7 @@ title: The Low 2 I Skipped and the One I Took
 market: MES Futures
 status: traded
 setup: L2
+grade: A-
 takeaway: I need to weigh the strength of the overall market context against the individual risks I identify. A potential obstacle deserves consideration, but I shouldn't let it overshadow the evidence supporting a trade.
 ---
 [![Five-minute MES chart showing the failed breakout at Friday's high, the Low 2 I skipped at the EMA, and my short on the retest of Friday's low after a wedge bottom]({{ site.baseurl }}/assets/journal/2026-12-14.png)]({{ site.baseurl }}/assets/journal/2026-12-14.png)

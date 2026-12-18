@@ -59,7 +59,7 @@ permalink: /journal/
       <article class="entry" data-date="{{ post.date | date: '%Y-%m-%d' }}" data-status="{{ post.status | default: 'traded' | downcase }}" data-grade="{{ post.grade }}" data-title="{{ post.title | escape }}" data-setup="{{ post.setup }}">
         <div class="head"><span class="mono">{{ post.date | date: "%a · %b %-d, %Y" }}</span><span>{{ post.market | default: "ES Futures" }}</span>{% if post.setup %}<span>{{ post.setup }}</span>{% endif %}{% assign st = post.status | default: 'traded' | downcase %}{% if st == 'sat out' or st == 'sat-out' %}<span>Sat out</span>{% endif %}{% if post.grade %}<span>Grade <b class="g">{{ post.grade }}</b></span>{% endif %}</div>
         <h2>{{ post.title }}</h2>
-        {{ post.content }}
+        {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
         {% if post.takeaway %}<p class="takeaway"><span>Takeaway</span>{{ post.takeaway }}</p>{% endif %}
       </article>
       {% endfor %}

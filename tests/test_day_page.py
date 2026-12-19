@@ -36,7 +36,8 @@ def test_chart_and_text(site):
     cap = doc.select_one(".jr-chart figcaption")
     assert "Dec 17 session." in text(cap)
     assert cap.find("a", string="Open the full chart")["href"] == IMG
-    assert [text(h) for h in doc.select(".jr-text h3")] == ["What happened", "Review"]
+    assert [text(h) for h in doc.select(".jr-text h2")] == ["What happened", "Review"]
+    assert not doc.select(".jr-text h3")
     assert not doc.select_one(".jr-text img")
 
 

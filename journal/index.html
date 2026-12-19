@@ -23,7 +23,7 @@ permalink: /journal/
 {%- assign sat = 0 -%}
 {%- for p in m.items -%}{%- if p.status == 'sat out' -%}{%- assign sat = sat | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- assign earliest = m.items | reverse %}
-<section class="jr-month" data-month="{{ m.name }}" id="m-{{ m.name }}" aria-labelledby="h-{{ m.name }}">
+<section class="jr-month" data-month="{{ m.name }}" id="{{ m.name }}" aria-labelledby="h-{{ m.name }}">
   <div class="jr-mhead">
     <h1 id="h-{{ m.name }}">{{ label }}</h1>
     <nav class="jr-step" aria-label="Months">

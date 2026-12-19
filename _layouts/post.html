@@ -12,6 +12,8 @@ layout: journal
   {%- assign body = content -%}
 {%- endif -%}
 {%- assign body = body | replace: '<img ', '<img loading="lazy" decoding="async" ' -%}
+{%- comment -%} Posts write ### headings; under the page's h1 they become h2 (and #### becomes h3). {%- endcomment -%}
+{%- assign body = body | replace: '<h3', '<h2' | replace: '</h3>', '</h2>' | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' -%}
 {%- assign sat = false -%}{%- if page.status == 'sat out' -%}{%- assign sat = true -%}{%- endif -%}
 {% include journal-week.html date=page.date %}
 <article>

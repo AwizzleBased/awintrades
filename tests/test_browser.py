@@ -34,7 +34,8 @@ def test_month_page_script(base):
     out = json.loads(r.stdout)
     assert out["forward"]["url"] == "/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/"
     assert out["gap"]["url"] == "/awintrades/journal/"
-    assert out["gap"]["visible"] == ["m-2026-11"]
-    assert out["plain"]["visible"] == ["m-2026-12"]
-    assert out["month"]["visible"] == ["m-2026-11"]
+    assert out["gap"]["visible"] == ["2026-11"]
+    assert out["plain"]["visible"] == ["2026-12"]
+    assert out["month"]["visible"] == ["2026-11"]
     assert out["errors"] == []
+    assert out["overflow"] == {"day": False, "month": False}

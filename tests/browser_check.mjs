@@ -1,9 +1,11 @@
 // Usage: node tests/browser_check.mjs <base-url>. Prints JSON results.
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright');
+const { chromium, devices } = require('playwright');
 
 const base = process.argv[2];
+const shotsAt = process.argv.indexOf('--shots');
+const shots = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
 const browser = await chromium.launch();
 const out = { errors: [] };
 
@@ -28,5 +30,21 @@ out.gap = await visit('/awintrades/journal/#2026-11-26');
 out.plain = await visit('/awintrades/journal/');
 out.month = await visit('/awintrades/journal/#2026-11');
 for (const path of ['/awintrades/', '/awintrades/about/', '/awintrades/how-i-trade/']) await visit(path);
+// Phone layout must not scroll sideways; optionally save screenshots.
+const DAY = '/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/';
+out.overflow = {};
+for (const [name, path] of [['day', DAY], ['month', '/awintrades/journal/']]) {
+  const ph = await browser.newPage({ ...devices['iPhone 13'] });
+  await ph.goto(base + path); await ph.waitForLoadState('load');
+  out.overflow[name] = await ph.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  if (shots) {
+    await ph.screenshot({ path: `${shots}/${name}-phone.png`, fullPage: true });
+    const dk = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await dk.goto(base + path); await dk.waitForLoadState('load'); await dk.waitForTimeout(300);
+    await dk.screenshot({ path: `${shots}/${name}-desktop.png`, fullPage: true });
+    await dk.close();
+  }
+  await ph.close();
+}
 await browser.close();
 console.log(JSON.stringify(out));

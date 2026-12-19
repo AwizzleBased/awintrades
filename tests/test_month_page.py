@@ -21,7 +21,7 @@ def cell(sec, d):
 def test_month_sections(site):
     secs = page(site, J).select("section.jr-month")
     assert [s["data-month"] for s in secs] == ["2026-12", "2026-11"]
-    assert [s["id"] for s in secs] == ["m-2026-12", "m-2026-11"]
+    assert [s["id"] for s in secs] == ["2026-12", "2026-11"]
 
 
 def test_december(site):

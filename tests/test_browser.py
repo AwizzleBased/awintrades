@@ -37,5 +37,7 @@ def test_month_page_script(base):
     assert out["gap"]["visible"] == ["2026-11"]
     assert out["plain"]["visible"] == ["2026-12"]
     assert out["month"]["visible"] == ["2026-11"]
+    r = out["reading"]
+    assert r["chartOnScreen"] and r["chartLeftOfText"] and r["chartWidth"] >= 680, r
     assert out["errors"] == []
     assert out["overflow"] == {"day": False, "month": False}

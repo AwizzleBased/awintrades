@@ -1,0 +1,15 @@
+{%- assign p = page.previous -%}
+{%- assign n = page.next -%}
+<nav class="jr-pager" aria-label="More entries">
+  {%- if p %}
+  <a class="jr-card is-prev" href="{{ site.baseurl }}{{ p.url }}"><span class="k jr-mono">← Previous · {{ p.date | date: '%a %-d' }} · {{ p.grade | replace: '-', '−' }}</span><span class="t">{{ p.title }}</span></a>
+  {%- else %}
+  <span class="jr-card is-prev is-future"><span class="k jr-mono">← Previous</span><span class="t">This is the first entry</span></span>
+  {%- endif %}
+  <a class="jr-card is-month" href="{{ site.baseurl }}/journal/#{{ page.date | date: '%Y-%m' }}"><span class="k jr-mono">{{ page.date | date: '%B %Y' }}</span><span class="t">See all of {{ page.date | date: '%B' }}</span></a>
+  {%- if n %}
+  <a class="jr-card is-next" href="{{ site.baseurl }}{{ n.url }}"><span class="k jr-mono">Next · {{ n.date | date: '%a %-d' }} · {{ n.grade | replace: '-', '−' }}</span><span class="t">{{ n.title }}</span></a>
+  {%- else %}
+  <span class="jr-card is-next is-future"><span class="k jr-mono">Next</span><span class="t">Not written yet</span></span>
+  {%- endif %}
+</nav>

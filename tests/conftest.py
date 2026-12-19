@@ -60,7 +60,7 @@ def site_with_extra_posts(tmp_path_factory):
         tmp_path_factory.mktemp("extra"),
         add={
             "_posts/2026-12-17-zz-second-entry.md": SECOND_ENTRY,
-            "_posts/2026-12-21-no-chart-day.md": NO_CHART_DAY,
+            "_posts/2026-12-11-no-chart-day.md": NO_CHART_DAY,
         },
     )
 

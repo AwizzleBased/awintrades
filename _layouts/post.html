@@ -1,4 +1,45 @@
 ---
 layout: journal
 ---
-{{ content }}
+{%- assign first = content | split: '</p>' | first -%}
+{%- if first contains '<img' -%}
+  {%- assign chart = first | append: '</p>' -%}
+  {%- assign body = content | remove_first: chart -%}
+  {%- assign src = first | split: 'src="' | last | split: '"' | first -%}
+  {%- assign alt = first | split: 'alt="' | last | split: '"' | first -%}
+{%- else -%}
+  {%- assign chart = nil -%}
+  {%- assign body = content -%}
+{%- endif -%}
+{%- assign body = body | replace: '<img ', '<img loading="lazy" decoding="async" ' -%}
+{%- assign sat = false -%}{%- if page.status == 'sat out' -%}{%- assign sat = true -%}{%- endif -%}
+{% include journal-week.html date=page.date %}
+<article>
+  <div class="jr-title">
+    <span class="jr-num" aria-hidden="true">{{ page.date | date: '%-d' }}</span>
+    <div class="jr-tt">
+      <h1>{{ page.title }}</h1>
+      <p class="jr-meta">{{ page.date | date: '%A, %B %-d, %Y' }} · {{ page.market | default: 'ES Futures' }}{% if page.setup %} · {{ page.setup }}{% endif %}{% if sat %} · Sat out{% endif %}</p>
+    </div>
+    <div class="jr-grade" aria-label="Process grade {{ page.grade }}: how well I followed my rules">
+      <span class="v">{{ page.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules</span></span>
+    </div>
+  </div>
+  {%- if chart %}
+  <figure class="jr-chart">
+    <a href="{{ src }}" aria-label="Open the full chart"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></a>
+    <figcaption><span>{{ page.date | date: '%b %-d' }} session.</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
+  </figure>
+  {%- endif %}
+  <div class="jr-text">
+{{ body }}
+  </div>
+  {%- if page.takeaway %}
+  <div class="jr-take">
+    <span class="jr-lbl">Takeaway for tomorrow</span>
+    <p class="q">{{ page.takeaway }}</p>
+    <p class="sig">— Awin</p>
+  </div>
+  {%- endif %}
+  {% include journal-pager.html %}
+</article>

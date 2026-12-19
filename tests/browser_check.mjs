@@ -9,7 +9,8 @@ const out = { errors: [] };
 
 async function visit(path) {
   const p = await browser.newPage();
-  p.on('console', m => { if (m.type() === 'error') out.errors.push(path + ': ' + m.text()); });
+  // Only count errors from this site; the homepage's TradingView embed logs its own.
+  p.on('console', m => { const src = (m.location() || {}).url || ''; if (m.type() === 'error' && (!src || src.startsWith(base))) out.errors.push(path + ': ' + m.text() + ' @ ' + src); });
   p.on('pageerror', e => out.errors.push(path + ': ' + e.message));
   await p.goto(base + path);
   await p.waitForLoadState('load');
@@ -26,5 +27,6 @@ out.forward = await visit('/awintrades/journal/#2026-12-17');
 out.gap = await visit('/awintrades/journal/#2026-11-26');
 out.plain = await visit('/awintrades/journal/');
 out.month = await visit('/awintrades/journal/#2026-11');
+for (const path of ['/awintrades/', '/awintrades/about/', '/awintrades/how-i-trade/']) await visit(path);
 await browser.close();
 console.log(JSON.stringify(out));

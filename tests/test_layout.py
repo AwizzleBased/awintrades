@@ -24,3 +24,9 @@ def test_journal_shell(site):
     assert nav.select_one(".jr-links a").get("aria-current") == "page"
     assert DISCLAIMER in doc.select_one("footer.jr-foot").get_text(" ", strip=True)
     assert not doc.select_one('meta[http-equiv="refresh"]')
+
+
+def test_dark_site_has_no_dashboard(site):
+    html = (site / "index.html").read_text()
+    for word in ("calGrid", "entryPanel", "openDay", "journal dashboard"):
+        assert word not in html, word

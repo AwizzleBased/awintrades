@@ -45,3 +45,30 @@
   /* pages can call this after adding content */
   window.arReveal = function (el) { if (io && !(mq && mq.matches)) io.observe(el); else mark(el); };
 })();
+
+/* How I Trade: the four setup cells flip like flash cards instead of jumping down the page. */
+(function () {
+  var table = document.querySelector('.hw-mx');
+  if (!table) return;
+  var cards = table.querySelectorAll('.hw-fc');
+  if (!cards.length) return;
+  function set(card, on, focus) {
+    var front = card.querySelector('.hw-fc-front'), back = card.querySelector('.hw-fc-back');
+    card.classList.toggle('is-flipped', on);
+    front.setAttribute('aria-expanded', on ? 'true' : 'false');
+    front.inert = on; back.inert = !on;
+    back.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (focus) (on ? back.querySelector('.hw-fc-flip') : front).focus({ preventScroll: true });
+  }
+  cards.forEach(function (card) {
+    var front = card.querySelector('.hw-fc-front'), back = card.querySelector('.hw-fc-back');
+    back.hidden = false;
+    front.setAttribute('role', 'button');
+    set(card, false, false);
+    front.addEventListener('click', function (e) { e.preventDefault(); set(card, true, true); });
+    front.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); set(card, true, true); } });
+    card.querySelector('.hw-fc-flip').addEventListener('click', function () { set(card, false, true); });
+    back.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(card, false, true); });
+  });
+  table.classList.add('hw-fc-on');
+})();

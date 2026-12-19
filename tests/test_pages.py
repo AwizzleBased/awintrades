@@ -97,7 +97,9 @@ def test_how_keeps_every_setup(site):
         assert sec.select(".hw-steps li"), k
         assert sec.find(string=re.compile("Why I take it")), k
         assert sec.select_one("svg[role=img]"), k
-    grid = [a["href"] for a in doc.select(".hw-mx a")]
+    grid = [a["href"] for a in doc.select(".hw-mx .hw-fc-front")]
+    assert [a["href"] for a in doc.select(".hw-mx .hw-fc-full")] == grid
+    assert all(len(b.select(".hw-fc-steps li")) >= 4 for b in doc.select(".hw-fc-back"))
     assert grid == ["#h2", "#fl2", "#l2", "#fh2"]
     assert doc.select_one("dialog#zoom")
     assert "Al Brooks" in doc.get_text()

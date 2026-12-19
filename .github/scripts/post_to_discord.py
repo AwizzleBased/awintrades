@@ -50,12 +50,19 @@ def summary(body):
     return s
 
 
+def entry_url(path):
+    """The entry's own page: /journal/YYYY/MM/DD/slug/ from YYYY-MM-DD-slug.md."""
+    name = os.path.basename(path)
+    y, m, d, slug = name[:4], name[5:7], name[8:10], name[11:].removesuffix(".md")
+    return f"{SITE}/journal/{y}/{m}/{d}/{slug}/"
+
+
 def card(path):
     meta, body = parse(path)
     name = os.path.basename(path)
     day = name[:10]
     date = datetime.date.fromisoformat(day)
-    link = f"{SITE}/journal/#{day}"
+    link = entry_url(path)
     status = meta.get("status", "traded").lower().replace("-", " ")
 
     desc = []

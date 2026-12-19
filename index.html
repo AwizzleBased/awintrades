@@ -56,7 +56,7 @@ description: "Awin Trades: a trading journal, kept in public, and a free Discord
         <ol class="recent" aria-label="Latest entries">
           {%- for post in site.posts limit: 3 %}
           {%- assign st = post.status | default: 'traded' | downcase %}
-          <li><a href="{{ site.baseurl }}/journal/#{{ post.date | date: '%Y-%m-%d' }}"><span class="d mono">{{ post.date | date: "%b %-d" }}</span><span class="t">{{ post.title }}</span><span class="s">{% if st contains 'sat' %}Sat out{% else %}{{ post.setup }}{% endif %}</span><span class="g">{{ post.grade }}</span></a></li>
+          <li><a href="{{ site.baseurl }}{{ post.url }}"><span class="d mono">{{ post.date | date: "%b %-d" }}</span><span class="t">{{ post.title }}</span><span class="s">{% if st contains 'sat' %}Sat out{% else %}{{ post.setup }}{% endif %}</span><span class="g">{{ post.grade }}</span></a></li>
           {%- endfor %}
         </ol>
         {%- endif %}
@@ -66,7 +66,7 @@ description: "Awin Trades: a trading journal, kept in public, and a free Discord
       {%- assign shot = nil %}
       {%- if latest %}{% assign parts = latest.content | split: 'assets/journal/' %}{% if parts.size > 1 %}{% assign shot = parts[1] | split: '"' | first %}{% endif %}{% endif %}
       {%- if shot %}
-      <figure class="notebook chartshot"><a href="{{ site.baseurl }}/journal/#{{ latest.date | date: '%Y-%m-%d' }}"><img src="{{ site.baseurl }}/assets/journal/{{ shot }}" alt="My chart from {{ latest.date | date: '%b %-d' }}: {{ latest.title | escape }}" loading="lazy"></a><figcaption><span class="mono">{{ latest.date | date: "%b %-d, %Y" }}</span> · {{ latest.title }}</figcaption></figure>
+      <figure class="notebook chartshot"><a href="{{ site.baseurl }}{{ latest.url }}"><img src="{{ site.baseurl }}/assets/journal/{{ shot }}" alt="My chart from {{ latest.date | date: '%b %-d' }}: {{ latest.title | escape }}" loading="lazy"></a><figcaption><span class="mono">{{ latest.date | date: "%b %-d, %Y" }}</span> · {{ latest.title }}</figcaption></figure>
       {%- else %}
       <figure class="notebook"><img src="{{ site.baseurl }}/assets/img/notebook.jpg" alt="An open notebook with a pencil resting across the pages, on a dark wooden desk" width="1100" height="733" loading="lazy"></figure>
       {%- endif %}

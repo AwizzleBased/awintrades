@@ -46,29 +46,57 @@
   window.arReveal = function (el) { if (io && !(mq && mq.matches)) io.observe(el); else mark(el); };
 })();
 
-/* How I Trade: the four setup cells flip like flash cards instead of jumping down the page. */
+/* How I Trade: tapping a setup hides the other three and opens it across the grid, flipped to its steps.
+   Flip back brings all four back. Without this script the cells are plain links to each section. */
 (function () {
   var table = document.querySelector('.hw-mx');
   if (!table) return;
   var cards = table.querySelectorAll('.hw-fc');
   if (!cards.length) return;
-  function set(card, on, focus) {
+  var calm = !document.documentElement.classList.contains('ar-motion');
+  var busy = false;
+  function later(fn, ms) { setTimeout(fn, calm ? 0 : ms); }
+  function face(card, on) {
     var front = card.querySelector('.hw-fc-front'), back = card.querySelector('.hw-fc-back');
     card.classList.toggle('is-flipped', on);
     front.setAttribute('aria-expanded', on ? 'true' : 'false');
     front.inert = on; back.inert = !on;
     back.setAttribute('aria-hidden', on ? 'false' : 'true');
-    if (focus) (on ? back.querySelector('.hw-fc-flip') : front).focus({ preventScroll: true });
+  }
+  function open(card) {
+    if (busy) return; busy = true;
+    var td = card.closest('td'), h = table.offsetHeight;
+    td.classList.add('is-chosen'); td.parentNode.classList.add('has-chosen');
+    table.classList.add('is-open');
+    later(function () {
+      table.classList.add('is-solo'); td.colSpan = 3; card.style.minHeight = h + 'px';
+      void card.offsetHeight;
+      face(card, true);
+      card.querySelector('.hw-fc-flip').focus({ preventScroll: true });
+      later(function () { busy = false; }, 600);
+    }, 260);
+  }
+  function close(card) {
+    if (busy) return; busy = true;
+    var td = card.closest('td');
+    face(card, false);
+    later(function () {
+      table.classList.remove('is-solo'); td.colSpan = 1; card.style.minHeight = '';
+      void table.offsetHeight;
+      table.classList.remove('is-open');
+      card.querySelector('.hw-fc-front').focus({ preventScroll: true });
+      later(function () { td.classList.remove('is-chosen'); td.parentNode.classList.remove('has-chosen'); busy = false; }, 260);
+    }, 600);
   }
   cards.forEach(function (card) {
     var front = card.querySelector('.hw-fc-front'), back = card.querySelector('.hw-fc-back');
     back.hidden = false;
     front.setAttribute('role', 'button');
-    set(card, false, false);
-    front.addEventListener('click', function (e) { e.preventDefault(); set(card, true, true); });
-    front.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); set(card, true, true); } });
-    card.querySelector('.hw-fc-flip').addEventListener('click', function () { set(card, false, true); });
-    back.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(card, false, true); });
+    face(card, false);
+    front.addEventListener('click', function (e) { e.preventDefault(); open(card); });
+    front.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); open(card); } });
+    card.querySelector('.hw-fc-flip').addEventListener('click', function () { close(card); });
+    back.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(card); });
   });
   table.classList.add('hw-fc-on');
 })();

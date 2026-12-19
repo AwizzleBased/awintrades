@@ -55,6 +55,16 @@ out.overflow = {};
   out.zoom = { open: await pg.$eval('#zoom', d => d.open), first, next: await pg.$eval('#zoomImg', i => i.getAttribute('src')) };
   await pg.close();
 }
+// Wide screens: the homepage uses the wide column, reading pages keep their measure.
+{
+  const w = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  out.wide = {};
+  for (const [name, path] of [['home', '/awintrades/'], ['about', '/awintrades/about/']]) {
+    await w.goto(base + path); await w.waitForLoadState('load');
+    out.wide[name] = await w.evaluate(() => Math.round(document.querySelector('.jr-main').getBoundingClientRect().width));
+  }
+  await w.close();
+}
 const PAGES = [['day', DAY], ['month', '/awintrades/journal/'], ['home', '/awintrades/'], ['how', '/awintrades/how-i-trade/'],
   ['about', '/awintrades/about/'], ['learn', '/awintrades/learn/'], ['community', '/awintrades/community/']];
 for (const [name, path] of PAGES) {

@@ -10,10 +10,19 @@ It is a public trading journal by Awin, a price action trader in California who 
 
 ## Palette (tokens in assets/arch.css)
 
-- Paper white `--ar-paper` #F7F7F5: the ground almost everywhere.
-- Carbon black `--ar-carbon` #101114: text, rules, and one dark environment where it earns it.
-- Electric cobalt `--ar-cobalt` #2945E8: the accent. Links, numbers, signal marks, annotations, and at most one or two full cobalt environments per page.
-- Black and white stay dominant. Cobalt is expressive in selected places, never everywhere.
+- Paper `--ar-paper` #F1F0EC (warm off-white, softened so it doesn't glare): the ground.
+- Carbon `--ar-carbon` #1E2025 / ink: text, rules and the dark environments.
+- Cobalt `--ar-cobalt` #3A4C9E (muted): the accent.
+- No pure white. Light surfaces use `--ar-surface`, light text on dark uses `--ar-on-dark`.
+
+### Visual hierarchy: 60 / 30 / 10
+
+Measured as share of page area at 1440px wide:
+
+- **About 60% paper.** The dominant ground. Never under half a page.
+- **About 30% ink.** Text, rules, and carbon environments (`.ar-env-carbon`). These are the sections that should feel weighty, such as the grade graph, the Four setups grid, the sources index and the quote.
+- **About 10% cobalt, at most.** Only what should draw the eye: buttons, links, section numbers, setup labels, chart annotations. A full cobalt environment (`.ar-env-cobalt`) is kept for the "Join the Discord" moment only, at most one per page (Home and Community).
+- A paper panel inside a dark section uses `.ar-env-paper` so its labels read correctly.
 - Long/short green and red (`--ar-long`, `--ar-short`) only for buy/sell and stops on charts.
 
 ## Type
@@ -31,7 +40,7 @@ It is a public trading journal by Awin, a price action trader in California who 
 - **Dimension lines**: `.ar-dim` with a centred label, to measure things ("27 sessions", "7:15 to 1:00 PT").
 - **Graduated ruler**: `.ar-ruler`, a divider used once or twice a page at most.
 - **Title block**: the footer is an architectural title block (in the layout).
-- **The mark**: a cobalt circle with a black crosshair (in the header).
+- **The mark**: the A logo, the same as the site icon (`assets/icon/icon.svg`), in the header.
 
 ## Visual rhythm
 

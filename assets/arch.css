@@ -4,22 +4,27 @@
    Page styles live in assets/arch/<page>.css. Brief: docs/arch-theme.md */
 
 :root {
-  --ar-paper: #F7F7F5;
-  --ar-paper-2: #EEEEEA;      /* a quiet second ground */
-  --ar-carbon: #101114;
-  --ar-carbon-2: #1A1C21;     /* raised surface on carbon */
-  --ar-cobalt: #2945E8;
-  --ar-cobalt-deep: #1E35BF;  /* hover on cobalt */
-  --ar-cobalt-soft: #E7EBFD;  /* cobalt wash on paper */
-  --ar-cobalt-on-dark: #8EA2FF;
-  --ar-ink: #101114;
-  --ar-body: #2B2D33;
-  --ar-muted: #5B6270;        /* 5.9:1 on paper */
-  --ar-muted-dark: #A3A9B6;   /* on carbon */
-  --ar-line: #DCDDE1;
-  --ar-line-dark: #2A2D35;
-  --ar-long: #2E7D5B;
-  --ar-short: #B03A2E;
+  /* Calm palette: paper, ink and one muted blue. Kept low in glare on purpose:
+     no pure white, no pure black, and the blue is deep rather than electric. */
+  --ar-paper: #F1F0EC;
+  --ar-paper-2: #E7E6E1;      /* a quiet second ground */
+  --ar-surface: #F8F7F4;      /* plates and cards, instead of pure white */
+  --ar-carbon: #1E2025;
+  --ar-carbon-2: #272A30;     /* raised surface on carbon */
+  --ar-cobalt: #3A4C9E;       /* the accent: links, numbers, marks */
+  --ar-cobalt-deep: #2E3D82;  /* hover on the accent */
+  --ar-cobalt-env: #2C376B;   /* the large blue sections: deep, not bright */
+  --ar-cobalt-soft: #E1E4EE;  /* blue wash on paper */
+  --ar-cobalt-on-dark: #A8B4E6;
+  --ar-on-dark: #E3E5EC;      /* text on carbon and blue, instead of pure white */
+  --ar-ink: #1E2025;
+  --ar-body: #3A3D44;
+  --ar-muted: #5C6270;
+  --ar-muted-dark: #A6ABB7;   /* on carbon */
+  --ar-line: #D6D5D0;
+  --ar-line-dark: #343740;
+  --ar-long: #3D7559;
+  --ar-short: #A0473D;
   --ar-sans: 'Archivo', system-ui, sans-serif;
   --ar-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --ar-ease: cubic-bezier(.2, .7, .2, 1);
@@ -34,12 +39,12 @@
 .ar [hidden] { display: none !important; }
 .ar a { color: inherit; text-underline-offset: 4px; }
 .ar :focus-visible { outline: 2px solid var(--ar-cobalt); outline-offset: 3px; }
-.ar ::selection { background: var(--ar-cobalt); color: #fff; }
+.ar ::selection { background: var(--ar-cobalt); color: var(--ar-on-dark); }
 .ar h1, .ar h2, .ar h3, .ar h4 { margin: 0; font-family: var(--ar-sans); color: inherit; text-wrap: balance; }
 .ar p, .ar li, .ar figcaption, .ar blockquote { text-wrap: pretty; }
 .ar-wrap { max-width: var(--ar-max); margin: 0 auto; padding-left: var(--ar-pad); padding-right: var(--ar-pad); }
 .ar-main { display: block; }
-.ar-skip { position: absolute; left: 12px; top: -60px; padding: 10px 14px; background: var(--ar-carbon); color: #fff !important; z-index: 20; }
+.ar-skip { position: absolute; left: 12px; top: -60px; padding: 10px 14px; background: var(--ar-carbon); color: var(--ar-on-dark) !important; z-index: 20; }
 .ar-skip:focus { top: 12px; }
 
 /* type */
@@ -60,13 +65,13 @@
 .ar-sh p { margin: 0; max-width: 40ch; color: var(--ar-muted); font-size: 15px; }
 
 /* buttons and links */
-.ar-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--ar-carbon); color: #fff !important; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--ar-carbon); transition: background .2s, border-color .2s; }
+.ar-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--ar-carbon); color: var(--ar-on-dark) !important; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--ar-carbon); transition: background .2s, border-color .2s; }
 .ar-btn:hover { background: var(--ar-cobalt); border-color: var(--ar-cobalt); }
 .ar-btn--cobalt { background: var(--ar-cobalt); border-color: var(--ar-cobalt); }
 .ar-btn--cobalt:hover { background: var(--ar-cobalt-deep); border-color: var(--ar-cobalt-deep); }
 .ar-btn--ghost { background: transparent; color: var(--ar-ink) !important; border-color: var(--ar-ink); }
 .ar-btn--ghost:hover { background: transparent; color: var(--ar-cobalt) !important; border-color: var(--ar-cobalt); }
-.ar-btn--light { background: #fff; color: var(--ar-ink) !important; border-color: #fff; }
+.ar-btn--light { background: var(--ar-surface); color: var(--ar-ink) !important; border-color: var(--ar-surface); }
 .ar-btn--light:hover { background: var(--ar-paper); border-color: var(--ar-paper); color: var(--ar-cobalt) !important; }
 .ar-btn svg { width: 14px; height: 14px; }
 .ar-link { display: inline-block; padding: 12px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--ar-cobalt); text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -74,16 +79,21 @@
 .ar-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 
 /* environments: most of the site is paper. Use carbon and cobalt sparingly, one or two per page. */
-.ar-env-carbon { background: var(--ar-carbon); color: #E8EAF0; }
+.ar-env-carbon { background: var(--ar-carbon); color: var(--ar-on-dark); }
 .ar-env-carbon .ar-label, .ar-env-carbon .ar-small, .ar-env-carbon .ar-sh p { color: var(--ar-muted-dark); }
 .ar-env-carbon .ar-no { color: var(--ar-cobalt-on-dark); }
 .ar-env-carbon :focus-visible { outline-color: var(--ar-cobalt-on-dark); }
-.ar-env-cobalt { background: var(--ar-cobalt); color: #fff; }
+/* a paper panel set inside a dark environment */
+.ar-env-paper { background: var(--ar-surface); color: var(--ar-ink); }
+.ar-env-paper .ar-label, .ar-env-paper .ar-small, .ar-env-paper .ar-sh p { color: var(--ar-muted); }
+.ar-env-paper .ar-no { color: var(--ar-cobalt); }
+.ar-env-paper :focus-visible { outline-color: var(--ar-cobalt); }
+.ar-env-cobalt { background: var(--ar-cobalt-env); color: var(--ar-on-dark); }
 .ar-env-cobalt .ar-label, .ar-env-cobalt .ar-small, .ar-env-cobalt .ar-sh p, .ar-env-cobalt .ar-no { color: #DDE3FF; }
-.ar-env-cobalt :focus-visible { outline-color: #fff; }
-.ar-env-cobalt ::selection { background: #fff; color: var(--ar-cobalt); }
-.ar-env-cobalt .ar-link { text-decoration-color: #fff; }
-.ar-env-cobalt .ar-link:hover { color: #fff; text-decoration-thickness: 3px; }
+.ar-env-cobalt :focus-visible { outline-color: var(--ar-on-dark); }
+.ar-env-cobalt ::selection { background: var(--ar-on-dark); color: var(--ar-cobalt-env); }
+.ar-env-cobalt .ar-link { text-decoration-color: var(--ar-on-dark); }
+.ar-env-cobalt .ar-link:hover { color: var(--ar-on-dark); text-decoration-thickness: 3px; }
 .ar-env-carbon .ar-link { text-decoration-color: var(--ar-cobalt-on-dark); }
 .ar-env-carbon .ar-link:hover { color: var(--ar-cobalt-on-dark); }
 
@@ -100,10 +110,10 @@
     linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) bottom right / 14px 2px,
     linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) bottom right / 2px 14px;
   background-repeat: no-repeat; }
-.ar-env-cobalt .ar-crop, .ar-crop--light { --ar-crop: #fff; }
+.ar-env-cobalt .ar-crop, .ar-crop--light { --ar-crop: var(--ar-on-dark); }
 
 /* signature: plate. A framed chart or drawing with a numbered caption bar. */
-.ar-plate { margin: 0; background: #fff; border: 1px solid var(--ar-ink); }
+.ar-plate { margin: 0; background: var(--ar-surface); border: 1px solid var(--ar-ink); }
 .ar-plate > img, .ar-plate > a > img { display: block; width: 100%; }
 .ar-plate figcaption, .ar-plate .ar-plate-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
 .ar-plate .ar-plate-bar { border-top: 0; border-bottom: 1px solid var(--ar-ink); }
@@ -125,7 +135,7 @@
 /* grade token */
 .ar-grade { font-weight: 800; font-variation-settings: "wdth" 112; color: var(--ar-cobalt); line-height: 1; }
 .ar-env-carbon .ar-grade { color: var(--ar-cobalt-on-dark); }
-.ar-env-cobalt .ar-grade { color: #fff; }
+.ar-env-cobalt .ar-grade { color: var(--ar-on-dark); }
 
 /* setup direction */
 .ar-buy { color: var(--ar-long); }
@@ -148,13 +158,13 @@ html.ar-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .ar-head { position: relative; z-index: 5; background: var(--ar-paper); border-bottom: 1px solid var(--ar-ink); }
 .ar-head-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .ar-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: .05em; font-variation-settings: "wdth" 125; }
-.ar-mark { width: 22px; height: 22px; flex: none; }
+.ar-mark { width: 28px; height: 28px; flex: none; }
 .ar-nav { display: flex; align-items: center; gap: 4px; font-size: 15px; }
 .ar-links { display: flex; align-items: center; gap: 2px; }
 .ar-links a { padding: 12px; text-decoration: none; }
 .ar-links a:hover { color: var(--ar-cobalt); }
 .ar-links a[aria-current] { color: var(--ar-cobalt); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; }
-.ar-join { margin-left: 10px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ar-cobalt); color: #fff !important; text-decoration: none; font-weight: 600; }
+.ar-join { margin-left: 10px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ar-cobalt); color: var(--ar-on-dark) !important; text-decoration: none; font-weight: 600; }
 .ar-join:hover { background: var(--ar-cobalt-deep); }
 .ar-links .ar-links-join { display: none; }
 .ar-menu { display: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--ar-ink); background: transparent; color: var(--ar-ink); font: inherit; font-weight: 600; cursor: pointer; }
@@ -172,12 +182,12 @@ html.ar-motion [data-reveal].is-in { opacity: 1; transform: none; }
 .ar-soc a { display: inline-block; padding: 4px 0; color: var(--ar-ink); }
 
 /* chart zoom dialog (How I Trade) */
-.st-zoom { width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--ar-ink); background: #fff; color: var(--ar-ink); }
+.st-zoom { width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--ar-ink); background: var(--ar-surface); color: var(--ar-ink); }
 .st-zoom::backdrop { background: rgba(16, 17, 20, .82); }
-.st-zoom img { display: block; width: 100%; max-height: calc(92vh - 64px); object-fit: contain; background: #fff; }
+.st-zoom img { display: block; width: 100%; max-height: calc(92vh - 64px); object-fit: contain; background: var(--ar-surface); }
 .st-zbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
 .st-zbtns { display: flex; gap: 8px; }
-.st-zbtns button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ar-ink); background: #fff; color: var(--ar-ink); font: inherit; cursor: pointer; }
+.st-zbtns button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ar-ink); background: var(--ar-surface); color: var(--ar-ink); font: inherit; cursor: pointer; }
 .st-zbtns button:hover { border-color: var(--ar-cobalt); color: var(--ar-cobalt); }
 
 @media (max-width: 960px) {

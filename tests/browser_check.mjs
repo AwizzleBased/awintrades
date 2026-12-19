@@ -48,7 +48,10 @@ out.overflow = {};
 // How I Trade: clicking a chart opens the viewer, the arrow steps to the next one.
 {
   const pg = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await pg.goto(base + '/awintrades/how-i-trade/'); await pg.waitForLoadState('load');
+  // a link to #fl2 opens that setup's card, with its full breakdown and charts
+  await pg.goto(base + '/awintrades/how-i-trade/#fl2'); await pg.waitForLoadState('load');
+  await pg.waitForSelector('.hw-fc.is-flipped #fl2');
+  await pg.waitForTimeout(700);
   await pg.click('#fl2 .shots a');
   const first = await pg.$eval('#zoomImg', i => i.getAttribute('src'));
   await pg.click('#zoomNext');

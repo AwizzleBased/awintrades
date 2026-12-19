@@ -17,7 +17,7 @@
 .is-about .ab-intro { grid-column: 4 / 9; font-size: 21px; line-height: 1.55; color: var(--ar-body); max-width: none; }
 
 /* title-block card for the author */
-.is-about .ab-card { grid-column: 9 / 13; margin: 0; background: #fff; border: 1px solid var(--ar-ink); }
+.is-about .ab-card { grid-column: 9 / 13; margin: 0; background: var(--ar-surface); border: 1px solid var(--ar-ink); }
 .is-about .ab-card-head { display: flex; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 12px; color: var(--ar-cobalt); text-transform: uppercase; letter-spacing: .06em; }
 .is-about .ab-card dl { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
 .is-about .ab-card dl > div { padding: 10px 14px 11px; border-bottom: 1px solid var(--ar-line); }
@@ -55,7 +55,7 @@
 .is-about .ab-stair { grid-column: 1 / -1; margin-top: 64px; }
 .is-about .ab-stair-in { padding: 28px 28px 32px; }
 .is-about .ab-here { max-width: 46ch; margin: 0 auto 4px !important; text-align: center; font-family: var(--ar-mono); font-size: 14px; line-height: 1.5; color: var(--ar-ink); }
-.is-about .ab-here-k { display: inline-block; margin-right: 8px; padding: 1px 7px; background: var(--ar-cobalt); color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.is-about .ab-here-k { display: inline-block; margin-right: 8px; padding: 1px 7px; background: var(--ar-cobalt); color: var(--ar-on-dark); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .is-about .ab-stair-svg { display: block; width: 100%; height: auto; color: var(--ar-ink); overflow: visible; }
 .is-about .ab-s-line { stroke-width: 2.5; vector-effect: none; }
 /* Chrome does not restyle on .is-in through the shared [pathLength] selector, so the class does it here */
@@ -79,7 +79,7 @@ html.ar-motion .is-about .ar-draw.is-in .ab-s-line { stroke-dashoffset: 0; }
 /* ---------- the cobalt quote ---------- */
 .is-about .ab-quote { padding: 120px 0 136px; }
 .is-about .ab-quote-q { margin: 32px 0 0; }
-.is-about .ab-quote-q p { font-size: clamp(40px, 6.6vw, 104px); line-height: .98; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 112; color: #fff; max-width: 15ch; }
+.is-about .ab-quote-q p { font-size: clamp(40px, 6.6vw, 104px); line-height: .98; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 112; color: var(--ar-on-dark); max-width: 15ch; }
 
 /* ---------- two lessons: staggered pair with giant numerals ---------- */
 .is-about .ab-lessons { padding-top: 144px; padding-bottom: 144px; }
@@ -100,7 +100,7 @@ html.ar-motion .is-about .ar-draw.is-in .ab-s-line { stroke-dashoffset: 0; }
 .is-about .ab-morning-head .ar-no { margin-bottom: 16px; }
 .is-about .ab-rev { position: absolute; left: 150px; top: -5px; display: inline-flex; border: 1px solid var(--ar-cobalt); font-family: var(--ar-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ar-cobalt); }
 .is-about .ab-rev span { padding: 4px 9px; }
-.is-about .ab-rev span:first-child { background: var(--ar-cobalt); color: #fff; }
+.is-about .ab-rev span:first-child { background: var(--ar-cobalt); color: var(--ar-on-dark); }
 .is-about .ab-goal { grid-column: 9 / 13; align-self: end; font-size: 19px; line-height: 1.5; color: var(--ar-body); }
 .is-about .ab-routine-wrap { grid-column: 1 / -1; margin-top: 64px; }
 .is-about .ab-routine-dim { margin-bottom: 20px; color: var(--ar-cobalt); }

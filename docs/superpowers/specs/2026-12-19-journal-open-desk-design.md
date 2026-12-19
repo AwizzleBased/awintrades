@@ -67,7 +67,7 @@ Awin feels the journal is too dark, looks "vibe coded" and generic, and isn't hi
 - No Recent pages sidebar; the week strip already shows dates and grades.
 - The chart and title lead the page.
 - No "Off the charts" section.
-- A clear way back to the full month: "See all of December →" above the week strip, and a "See the whole month" card between Previous and Next.
+- A clear way back to the full month: "See all of December →" above the week strip, and a card with the same wording between Previous and Next.
 
 ## Design: the day page (the `post` layout)
 
@@ -89,14 +89,14 @@ Awin feels the journal is too dark, looks "vibe coded" and generic, and isn't hi
   - The current page's card has a dark border, a 4px orange top edge and "· this page".
 - **Title row**
   - The big day number (about 136px).
-  - Above the title, in mono: "‹Month Year› · ‹market› · ‹setup›".
   - The title, at about 46px.
-  - A process-grade badge on the right: "Process grade" and the letter.
-  - A sat-out day adds "Sat out" to the line above the title.
+  - Under the title, one facts line: "‹Weekday, Month D, YYYY› · ‹market› · ‹setup›". It is not a label above the title.
+  - A process-grade badge on the right: "Process grade", the letter, and "How well I followed my rules".
+  - A sat-out day adds "Sat out" to the facts line.
 - **Chart**
   - The first image in the post, at the full 960px width with rounded corners.
   - Tapping it opens the full-size image, as today.
-  - Caption: "‹Mon D› session. Tap to see the full chart."
+  - Caption: "‹Mon D› session.", with an "Open the full chart" link at the right.
 - **Write-up**
   - The rest of the post content exactly as written (Plan, What happened, Review), in one 640px column at 17px with 1.7 line spacing.
 - **Takeaway**
@@ -104,7 +104,7 @@ Awin feels the journal is too dark, looks "vibe coded" and generic, and isn't hi
   - A heavy rule, then "Takeaway for tomorrow", the takeaway at about 28px, and "— Awin".
 - **Bottom navigation**, three cards:
   - "← Previous · ‹Day D› · ‹grade›", with that day's title;
-  - "‹Month Year›: See the whole month";
+  - "‹Month Year›: See all of ‹Month›", the same wording as the link above the week strip;
   - "Next · ‹Day D› · ‹grade›", with its title, or a dashed "Next: not written yet" on the newest entry.
 - **Footer**
   - The disclaimer, plus the YouTube and Discord links.
@@ -136,13 +136,15 @@ Awin feels the journal is too dark, looks "vibe coded" and generic, and isn't hi
   - Update the "Links to a day" section.
   - Change the screenshot tip: light-theme TradingView screenshots now match the page, so the "switch to dark theme" advice goes.
 
-## Phone layout (no mockup yet, my proposal)
+## Phone layout (mocked on board C, checked with the design skills)
 
-- **Week strip:** five compact cards in one row, showing the day and grade only; "this page" stays marked.
+- **Header:** the brand, a "Menu" button and "Join Discord". The page links fold into the menu, and every tap target is at least 24px tall.
+
+- **Week strip:** five compact cards in one row, with the weekday over the date and the grade below. "this page" is dropped, and the orange top edge marks the page.
 - **Title row:**
-  - The day number shrinks to about 88px and sits beside the meta line.
-  - The title wraps below at about 30px.
-  - The grade badge moves under the title, in a row.
+  - The day number shrinks to about 72px and sits beside the title.
+  - The title is about 28px.
+  - The grade badge goes full width under the title: the letter, then "Process grade" over "How well I followed my rules".
 - **Chart:** runs edge to edge.
 - **Write-up:** text stays at 17px.
 - **Bottom navigation:** the three cards stack, with Previous first.
@@ -163,6 +165,7 @@ Awin feels the journal is too dark, looks "vibe coded" and generic, and isn't hi
 ## My calls (Awin can overrule)
 
 - Only the journal goes light. The rest of the site stays dark for now.
-- The grade badge drops "Rules followed" and shows just "Process grade" and the letter, so it works for every grade.
+- The grade badge says "How well I followed my rules" in place of "Rules followed", so it explains the grade and works for every letter.
+- No mono labels as decoration: mono is only for dates and grades.
 - The week strip and month grid show Monday to Friday only.
 - Charts show the screenshot as uploaded. The mockup used a hand-cropped chart; real posts show whatever is uploaded, so a tighter screenshot looks better.

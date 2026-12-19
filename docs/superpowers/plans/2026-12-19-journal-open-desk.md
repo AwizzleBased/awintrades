@@ -172,14 +172,14 @@ The spec makes this a gate: the month page is not built until Awin approves a mo
   - If that first part contains `<img`, it's the chart. The rest of `content` (after `remove_first` of that part) is the write-up.
   - Otherwise there is no figure, and all of `content` is the write-up.
 - Copy fixed by the spec:
-  - Meta line: "‹December 2026› · ‹market or ES Futures›[ · ‹setup›][ · Sat out]".
-  - Badge: "Process grade" above the letter.
-  - Caption: "‹Dec 17› session. Tap to see the full chart."
+  - Facts line, under the title: "‹Thursday, December 17, 2026› · ‹market or ES Futures›[ · ‹setup›][ · Sat out]".
+  - Badge: "Process grade", the letter, and "How well I followed my rules".
+  - Caption: "‹Dec 17› session.", with an "Open the full chart" link.
   - Takeaway label: "Takeaway for tomorrow", signed "— Awin".
   - Week header: "This week" and "See all of ‹December› →", linking to `/awintrades/journal/#YYYY-MM`.
   - Pager:
     - "← Previous · ‹Wed 16› · ‹A›", with the title.
-    - "‹December 2026›" and "See the whole month".
+    - "‹December 2026›" and "See all of ‹December›".
     - "Next · ‹Fri 18› · ‹A−›", with the title, or "Next" / "Not written yet".
 
 Tests. Write each one with the expected values below:
@@ -188,11 +188,11 @@ Tests. Write each one with the expected values below:
   - `test_title_row(site)`, on Dec 17:
     - `.jr-num` text is `17`.
     - `h1` is "Breakout above resistance, High 2, held to target".
-    - `.jr-meta` is "December 2026 · MES Futures · H2".
+    - `.jr-meta` (under the `h1`) is "Thursday, December 17, 2026 · MES Futures · H2".
     - `.jr-grade` contains "Process grade" and "A".
   - `test_chart_and_text(site)`, on Dec 17:
     - `.jr-chart img[src$="/assets/journal/2026-12-17.png"]` exists, inside an `a` linking to the same image.
-    - The figcaption is "Dec 17 session. Tap to see the full chart."
+    - The figcaption contains "Dec 17 session." and an "Open the full chart" link to the image.
     - `.jr-text h3` texts are ["What happened", "Review"].
     - `.jr-text` has no `img`.
   - `test_link_preview(site)`, on Dec 17:
@@ -210,14 +210,14 @@ Tests. Write each one with the expected values below:
   - `test_week_future(site_without_dec18)`, on Dec 17: `2026-12-18` has `is-future` and the text "Not written yet", and is not an `a`.
   - `test_pager(site)`, on Dec 17:
     - Previous links to the Dec 16 post, and its text contains "Wed 16" and "A".
-    - The middle card links to `/awintrades/journal/#2026-12` and says "See the whole month".
+    - The middle card links to `/awintrades/journal/#2026-12` and says "See all of December".
     - Next links to the Dec 18 post, and its text contains "Fri 18".
   - `test_pager_newest(site)`, on Dec 18: Next is `.jr-card.is-future`, not an `a`, with the text "Not written yet".
   - `test_no_chart_no_figure(site_with_extra_posts)`: on the "No chart day" page, `.jr-chart` is absent and `.jr-text` contains "Quiet day.".
   - `test_double_day(site_with_extra_posts)`:
     - On the Dec 16 page, the `2026-12-17` card links to the original Dec 17 post, not "Second entry".
     - The original Dec 17 page's Next links to "Second entry".
-  - `test_optional_fields(site_with_extra_posts)`: the added post has no `setup`, `takeaway` or `market`. Its `.jr-meta` is "December 2026 · ES Futures" and there is no `.jr-take`.
+  - `test_optional_fields(site_with_extra_posts)`: the added post has no `setup`, `takeaway` or `market`. Its `.jr-meta` is "Thursday, December 17, 2026 · ES Futures" and there is no `.jr-take`.
 - [ ] **Step 2: Run them and see them fail.** `python3 -m pytest tests/test_day_page.py -q`. Expect every test to FAIL.
 - [ ] **Step 3: Write the code.** Write `_layouts/post.html`, `_includes/journal-week.html` and `_includes/journal-pager.html` as specified.
   - Images in the write-up get `loading="lazy" decoding="async"`. The chart gets `decoding="async"` only.
@@ -326,5 +326,12 @@ Tests. Write each one with the expected values below:
   - the same two pages on an iPhone 13 (Playwright `devices['iPhone 13']`).
 
   Run it, and compare the shots with the C board and the approved month board.
-- [ ] **Step 2: Fix the differences.** Fix any layout difference from the mockups, and anything that overflows sideways on the phone (`document.documentElement.scrollWidth <= innerWidth`, which the browser check should assert). Re-run `python3 -m pytest tests -q`.
-- [ ] **Step 3: Commit and push.** `git -c push.negotiate=true push -u origin claude/journal-open-desk`. Send Awin the screenshots. A pull request is opened only if he asks.
+- [ ] **Step 2: Run the design skills on the built pages** (the Dec 17 day page and the month page):
+  - Impeccable: `impeccable detect --json` on the built HTML, plus a critique pass. Expect no detector findings.
+  - Taste: `node <taste-skill>/scripts/look.mjs <page> --kind site`. Expect no eyebrow flag and a phone headline of 3 lines or fewer.
+  - UI/UX Pro Max: on an iPhone 13, every link or button is at least 24px tall, and grey text has contrast of at least 4.5:1.
+  - Copywriting: every label reads on its own, and there are no promised times or claims.
+
+  Fix what they find.
+- [ ] **Step 3: Fix the differences.** Fix any layout difference from the mockups, and anything that overflows sideways on the phone (`document.documentElement.scrollWidth <= innerWidth`, which the browser check should assert). Re-run `python3 -m pytest tests -q`.
+- [ ] **Step 4: Commit and push.** `git -c push.negotiate=true push -u origin claude/journal-open-desk`. Send Awin the screenshots. A pull request is opened only if he asks.

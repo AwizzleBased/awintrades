@@ -71,7 +71,8 @@
 .is-how .hw-mx .hw-fc-front:hover { background: var(--ar-surface); color: var(--ar-cobalt); }
 .is-how .hw-mx .hw-fc-front:focus-visible { outline: 3px solid var(--ar-on-dark); outline-offset: -8px; }
 .is-how .hw-mx .hw-fc-front:hover:focus-visible { outline-color: var(--ar-cobalt); }
-/* flash cards: a tap flips a cell to the setup's steps (script adds .hw-fc-on; without it the cells are plain links) */
+/* flash cards: a tap hides the other three and flips the chosen cell to its full breakdown.
+   The script adds .hw-fc-on and moves each section into its card; without it the cells are plain links. */
 .is-how .hw-mx tbody td { height: 1px; vertical-align: top; }
 .is-how .hw-fc { display: grid; height: 100%; perspective: 1600px; }
 .is-how .hw-fc { position: relative; }
@@ -85,33 +86,24 @@
 .is-how .hw-fc-on .is-flipped .hw-fc-front { transform: rotateY(-180deg); }
 .is-how .hw-fc-on .is-flipped .hw-fc-back { transform: rotateY(0deg); }
 html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on .hw-fc-back { transition: transform .6s var(--ar-ease), background .25s, color .25s; }
-.is-how .hw-fc-back { display: flex; flex-direction: column; padding: 22px 28px 22px; background: var(--ar-surface); color: var(--ar-ink); }
-.is-how .hw-fc-t { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
-.is-how .hw-fc-t b { font-size: 30px; font-weight: 800; line-height: 1; font-variation-settings: "wdth" 118; }
-.is-how .hw-fc-t .hw-mx-dir { margin: 0; color: var(--ar-cobalt); }
-.is-how .hw-fc-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
-.is-how .hw-fc-steps li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
-.is-how .hw-fc-steps .k { font-family: var(--ar-mono); font-size: 12px; padding-top: 2px; color: var(--ar-cobalt); }
-.is-how .hw-fc-steps .hw-fc-more-t { color: var(--ar-body); }
-.is-how .hw-fc-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: auto 0 0; padding-top: 14px; }
-.is-how .hw-fc-full { color: var(--ar-cobalt); font-weight: 600; font-size: 15px; text-underline-offset: 4px; padding: 12px 0; }
-.is-how .hw-fc-flip { font: inherit; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-ink); background: none; border: 1px solid var(--ar-line); padding: 12px 14px; min-height: 44px; cursor: pointer; }
-.is-how .hw-fc-flip:hover { border-color: var(--ar-ink); }
-.is-how .hw-fc-full:focus-visible, .is-how .hw-fc-flip:focus-visible { outline: 3px solid var(--ar-cobalt); outline-offset: 2px; }
+.is-how .hw-fc-back { display: block; background: var(--ar-surface); color: var(--ar-ink); text-align: left; }
+.is-how .hw-fc-back.ar-env-carbon { background: var(--ar-carbon); color: var(--ar-on-dark); padding: 0; }
+.is-how .hw-fc-bar { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 14px 40px; background: inherit; border-bottom: 1px solid var(--ar-line); }
+.is-how .hw-fc-back.ar-env-carbon .hw-fc-bar { border-bottom-color: var(--ar-line-dark); }
+.is-how .hw-fc-flip { font: inherit; font-family: var(--ar-mono); font-size: 14px; color: inherit; background: none; border: 1px solid currentColor; padding: 10px 16px; min-height: 44px; cursor: pointer; transition: background .2s, color .2s; }
+.is-how .hw-fc-flip:hover { background: var(--ar-cobalt); border-color: var(--ar-cobalt); color: var(--ar-on-dark); }
+.is-how .hw-fc-flip:focus-visible { outline: 3px solid var(--ar-cobalt); outline-offset: 2px; }
+.is-how .hw-fc-body { padding: 0 40px 56px; }
+.is-how .hw-fc-body .hw-play { padding: 40px 0 0; }
+.is-how .hw-fc-body .ar-wrap { max-width: none; padding-left: 0; padding-right: 0; }
+.is-how .hw-fc-body .hw-why { top: 96px; }
+/* with the script on, the breakdowns live in the cards, so the long sections below go away */
+.is-how .hw-side.is-moved { display: none; }
 /* one setup open: the other three fade out, then the chosen card fills the grid and flips */
 .is-how .hw-mx tbody td, .is-how .hw-mx thead, .is-how .hw-mx tbody th { transition: opacity .25s ease; }
 .is-how .hw-mx.is-open tbody td:not(.is-chosen), .is-how .hw-mx.is-open thead, .is-how .hw-mx.is-open tbody th { opacity: 0; visibility: hidden; }
 .is-how .hw-mx.is-solo thead, .is-how .hw-mx.is-solo tbody th, .is-how .hw-mx.is-solo tbody tr:not(.has-chosen), .is-how .hw-mx.is-solo tbody td:not(.is-chosen) { display: none; }
 .is-how .hw-mx.is-solo .hw-fc-hint { display: none; }
-.is-how .hw-fc-sk { display: none; }
-.is-how .hw-mx.is-solo .hw-fc-sk { display: block; position: absolute; right: 6%; top: 50%; width: 34%; max-width: 420px; height: auto; transform: translateY(-50%); fill: none; stroke: var(--ar-cobalt); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
-.is-how .hw-mx.is-solo .hw-fc-back { padding: 40px 48px 36px; }
-.is-how .hw-mx.is-solo .hw-fc-t { gap: 20px; margin-bottom: 32px; }
-.is-how .hw-mx.is-solo .hw-fc-t b { font-size: clamp(56px, 7vw, 104px); letter-spacing: -0.03em; }
-.is-how .hw-mx.is-solo .hw-fc-steps { gap: 18px; font-size: clamp(16px, 1.5vw, 20px); max-width: min(60ch, 56%); }
-.is-how .hw-mx.is-solo .hw-fc-steps li { grid-template-columns: 96px minmax(0, 1fr); gap: 20px; }
-.is-how .hw-mx.is-solo .hw-fc-steps .k { font-size: 13px; padding-top: 4px; }
-.is-how .hw-mx.is-solo .hw-fc-acts { justify-content: flex-start; gap: 8px 32px; padding-top: 32px; }
 .is-how .hw-mx-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
 .is-how .hw-mx-note { grid-column: 1 / 7; margin: 0; font-size: 19px; line-height: 1.55; }
 .is-how .hw-legend { grid-column: 8 / -1; }
@@ -311,19 +303,10 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
   .is-how .hw-mx-name { font-size: 11.5px; padding-top: 20px; }
   .is-how .hw-mx-name span { display: block; }
   .is-how .hw-mx-sk { display: none; }
+  .is-how .hw-fc-bar { padding: 10px 16px; }
+  .is-how .hw-fc-body { padding: 0 16px 40px; }
   .is-how .hw-fc-on .hw-fc-hint { top: auto; bottom: 16px; right: 12px; font-size: 11px; }
-  .is-how .hw-fc-back { padding: 20px 18px 16px; }
-  .is-how .hw-fc-steps li { grid-template-columns: 58px minmax(0, 1fr); gap: 10px; }
-  .is-how .hw-fc-t { margin-bottom: 8px; gap: 8px; }
-  .is-how .hw-fc-t b { font-size: 40px; }
-  .is-how .hw-fc-steps { gap: 12px; font-size: 15px; line-height: 1.4; }
-  .is-how .hw-fc-full { font-size: 15px; }
-  .is-how .hw-mx.is-solo .hw-fc-back { padding: 22px 18px 18px; }
-  .is-how .hw-mx.is-solo .hw-fc-sk { display: none; }
-  .is-how .hw-mx.is-solo .hw-fc-steps { max-width: none; }
-  .is-how .hw-mx.is-solo .hw-fc-t { margin-bottom: 20px; }
-  .is-how .hw-mx.is-solo .hw-fc-steps li { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
-
+          
   .is-how .hw-mx-foot { margin-top: 40px; gap: 28px; }
   .is-how .hw-mx-note { font-size: 17px; }
 

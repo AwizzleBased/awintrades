@@ -19,13 +19,15 @@
 .is-learn .ln-brk path { fill: none; stroke: var(--ar-ink); stroke-width: 1.3; }
 .is-learn .ln-brk text { fill: var(--ar-ink); }
 .is-learn .ln-rng { fill: var(--ar-cobalt-soft); }
-/* pathLength dashes break with non-scaling-stroke in Chromium, so this drawing scales its stroke */
-.is-learn .ln-path { stroke-width: 2.4; vector-effect: none; }
-/* Chromium does not restyle [pathLength] descendants when .is-in lands on the svg (attribute-case invalidation),
-   so the drawn-on end state is repeated here with a class selector. */
-html.ar-motion .is-learn .ar-draw.is-in .ln-path { stroke-dashoffset: 0; }
+.is-learn .ln-c path { fill: none; stroke: var(--ar-ink); stroke-width: 1.2; }
+.is-learn .ln-up rect { fill: var(--ar-surface); stroke: var(--ar-ink); stroke-width: 1.2; }
+.is-learn .ln-dn rect { fill: var(--ar-ink); stroke: var(--ar-ink); stroke-width: 1.2; }
+.is-learn .ln-ema { fill: none; stroke: var(--ar-cobalt); stroke-width: 1.4; opacity: .55; }
+.is-learn .ln-hx text { fill: var(--ar-ink); font-size: 12px; }
+html.ar-motion .is-learn .ar-draw.is-in .ln-ema { stroke-dashoffset: 0; }
 .is-learn .ln-dimg path { fill: none; stroke: var(--ar-muted); stroke-width: 1.2; }
-.is-learn .ln-set circle { fill: none; stroke: var(--ar-cobalt); stroke-width: 2.6; }
+.is-learn .ln-set rect { fill: none; stroke: var(--ar-cobalt); stroke-width: 2; }
+.is-learn .ln-set .ln-h2 { text-anchor: middle; font-size: 12px; }
 .is-learn .ln-set .ln-lead { fill: none; stroke: var(--ar-cobalt); stroke-width: 1.4; stroke-dasharray: 3 4; }
 .is-learn .ln-set text { fill: var(--ar-cobalt); text-anchor: end; font-weight: 500; }
 
@@ -62,7 +64,7 @@ html.ar-motion .is-learn .ar-draw.is-in .ln-path { stroke-dashoffset: 0; }
 .is-learn .ln-btn[aria-expanded="true"] .ln-btn-t { text-decoration-color: var(--ar-cobalt); }
 .is-learn .ln-next { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 24px; padding: 0 18px; border: 1px solid var(--ar-ink); background: transparent; color: var(--ar-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
 .is-learn .ln-next::after { content: "→"; font-family: var(--ar-mono); }
-.is-learn .ln-next:hover { background: var(--ar-carbon); color: #fff; }
+.is-learn .ln-next:hover { background: var(--ar-carbon); color: var(--ar-on-dark); }
 
 .is-learn .is-live .ln-giant { color: transparent; -webkit-text-stroke: 2px var(--ar-ink); transition: color .35s var(--ar-ease), -webkit-text-stroke-color .35s; }
 .is-learn .is-live .is-past .ln-giant { color: var(--ar-ink); }
@@ -88,18 +90,18 @@ html.ar-motion .is-learn .ar-draw.is-in .ln-path { stroke-dashoffset: 0; }
 .is-learn .ln-src-note { margin: 28px 0 0; max-width: 32ch; font-size: 18px; line-height: 1.6; }
 .is-learn .ln-src-aff { margin: 40px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .45); max-width: 34ch; }
 
-.is-learn .ln-bib { margin: 0; padding: 0; list-style: none; border-top: 2px solid #fff; }
+.is-learn .ln-bib { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ar-on-dark); }
 .is-learn .ln-bib li { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 16px; margin: 0 -18px; padding: 30px 18px 32px; border-bottom: 1px solid rgba(255, 255, 255, .45); transition: background .2s; }
 @media (hover: hover) { .is-learn .ln-bib li:hover { background: var(--ar-cobalt-deep); } }
 .is-learn .ln-ref { padding-top: 8px; font-size: 15px; color: #DDE3FF; }
-.is-learn .ln-bib-a { display: inline; color: #fff; text-decoration: none; }
+.is-learn .ln-bib-a { display: inline; color: var(--ar-on-dark); text-decoration: none; }
 .is-learn .ln-bib-a::after { content: ""; position: absolute; inset: 0; }
 .is-learn .ln-bib-a b { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; font-variation-settings: "wdth" 112; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.is-learn .ln-bib li:hover .ln-bib-a b { text-decoration-color: #fff; }
+.is-learn .ln-bib li:hover .ln-bib-a b { text-decoration-color: var(--ar-on-dark); }
 .is-learn .ln-arr { margin-left: 4px; font-family: var(--ar-mono); font-size: 20px; white-space: nowrap; }
 .is-learn .ln-bib-s { display: block; margin-top: 12px; font-size: 13px; color: #DDE3FF; }
 .is-learn .ln-bib-b p { margin: 10px 0 0; max-width: 54ch; font-size: 17px; line-height: 1.6; color: #F1F3FF; }
-.is-learn .ln-bib-a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.is-learn .ln-bib-a:focus-visible { outline: 2px solid var(--ar-on-dark); outline-offset: 4px; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 1100px) {

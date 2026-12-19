@@ -113,3 +113,16 @@ def test_optional_fields(site_with_extra_posts):
     doc = page(site_with_extra_posts, SECOND)
     assert text(doc.select_one(".jr-meta")) == "Thursday, December 17, 2026 · ES Futures"
     assert not doc.select_one(".jr-take")
+
+
+def test_chart_beside_writeup(site):
+    read = page(site, DEC17).select_one(".jr-read")
+    assert read and "has-chart" in read["class"]
+    assert [c["class"][0] for c in read.find_all(recursive=False)] == ["jr-chart", "jr-side"]
+    side = read.select_one(".jr-side")
+    assert side.select_one(".jr-text") and side.select_one(".jr-take")
+
+
+def test_no_chart_single_column(site_with_extra_posts):
+    read = page(site_with_extra_posts, NOCHART).select_one(".jr-read")
+    assert "has-chart" not in read["class"]

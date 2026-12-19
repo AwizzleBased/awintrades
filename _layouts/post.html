@@ -27,12 +27,14 @@ layout: journal
       <span class="v">{{ page.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules</span></span>
     </div>
   </div>
+  <div class="jr-read{% if chart %} has-chart{% endif %}">
   {%- if chart %}
   <figure class="jr-chart">
     <a href="{{ src }}" aria-label="Open the full chart"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></a>
     <figcaption><span>{{ page.date | date: '%b %-d' }} session.</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
   </figure>
   {%- endif %}
+  <div class="jr-side">
   <div class="jr-text">
 {{ body }}
   </div>
@@ -43,5 +45,7 @@ layout: journal
     <p class="sig">— Awin</p>
   </div>
   {%- endif %}
+  </div>
+  </div>
   {% include journal-pager.html %}
 </article>

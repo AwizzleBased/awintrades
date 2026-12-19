@@ -33,6 +33,18 @@ for (const path of ['/awintrades/', '/awintrades/about/', '/awintrades/how-i-tra
 // Phone layout must not scroll sideways; optionally save screenshots.
 const DAY = '/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/';
 out.overflow = {};
+// Desktop: scrolled down to the Review, the chart is still on screen, left of the text.
+{
+  const dk = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await dk.goto(base + DAY); await dk.waitForLoadState('load');
+  out.reading = await dk.evaluate(() => {
+    const h = [...document.querySelectorAll('.jr-text h2')].pop();
+    h.scrollIntoView({ block: 'center' });
+    const c = document.querySelector('.jr-chart img').getBoundingClientRect(), t = h.getBoundingClientRect();
+    return { chartOnScreen: c.top >= 0 && c.bottom <= innerHeight, chartLeftOfText: c.right <= t.left, chartWidth: Math.round(c.width) };
+  });
+  await dk.close();
+}
 for (const [name, path] of [['day', DAY], ['month', '/awintrades/journal/']]) {
   const ph = await browser.newPage({ ...devices['iPhone 13'] });
   await ph.goto(base + path); await ph.waitForLoadState('load');

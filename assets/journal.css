@@ -75,7 +75,7 @@
 
 /* write-up */
 .jr-text { max-width: 640px; font-size: 17px; line-height: 1.7; color: var(--jr-body); }
-.jr-title + .jr-text { margin-top: 36px; }
+.jr-title + .jr-read:not(.has-chart) { margin-top: 36px; }
 .jr-text h2, .jr-text h3 { margin: 36px 0 10px; font-family: var(--jr-disp); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--jr-ink); }
 .jr-text > :first-child { margin-top: 0; }
 .jr-text p, .jr-text ul, .jr-text ol { margin: 0 0 14px; }
@@ -95,6 +95,17 @@
 .jr-card.is-next { text-align: right; }
 .jr-card.is-future { border-style: dashed; color: var(--jr-muted); }
 .jr-card.is-future .t { color: var(--jr-muted); }
+
+/* day page: chart pinned on the left, write-up scrolling beside it (wide screens only) */
+.jr-read.has-chart .jr-chart { margin-bottom: 44px; }
+@media (min-width: 1100px) {
+  .is-entry .jr-wrap { max-width: 1400px; }
+  .jr-read.has-chart { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 48px; align-items: start; margin-top: 36px; }
+  .jr-read.has-chart .jr-chart { position: sticky; top: 24px; margin: 0; }
+  .jr-read.has-chart .jr-text, .jr-read.has-chart .jr-take { max-width: none; }
+  .jr-read.has-chart .jr-take { margin-top: 40px; }
+  .jr-read.has-chart .jr-take .q { font-size: 24px; }
+}
 
 @media (max-width: 640px) {
   .jr-wrap { padding-left: 20px; padding-right: 20px; }

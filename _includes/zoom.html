@@ -1,0 +1,26 @@
+<dialog class="st-zoom" id="zoom" aria-label="Enlarged chart">
+  <img id="zoomImg" src="" alt="">
+  <div class="st-zbar"><span id="zoomCap"></span><span class="st-zbtns"><button type="button" id="zoomPrev" aria-label="Previous chart">←</button><button type="button" id="zoomNext" aria-label="Next chart">→</button><button type="button" id="zoomClose">Close</button></span></div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('zoom'); if (!d || !d.showModal) return;
+  var img = document.getElementById('zoomImg'), cap = document.getElementById('zoomCap'), set = [], i = 0;
+  var prev = document.getElementById('zoomPrev'), next = document.getElementById('zoomNext');
+  function draw() { var a = set[i], f = a.closest('figure'), c = f && f.querySelector('figcaption'), im = a.querySelector('img'); img.src = a.href; img.alt = im ? im.alt : ''; cap.textContent = c ? c.textContent : ''; }
+  function step(n) { i = (i + n + set.length) % set.length; draw(); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.shots a'); if (!a) return;
+    e.preventDefault();
+    set = Array.prototype.slice.call(a.closest('.shots').querySelectorAll('a'));
+    i = set.indexOf(a); draw();
+    prev.hidden = next.hidden = set.length < 2;
+    d.showModal();
+  });
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  document.getElementById('zoomClose').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+})();
+</script>

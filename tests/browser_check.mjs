@@ -11,7 +11,7 @@ const out = { errors: [] };
 
 async function visit(path) {
   const p = await browser.newPage();
-  // Only count errors from this site; the homepage's TradingView embed logs its own.
+  // Only count errors from this site, not from fonts or other hosts.
   p.on('console', m => { const src = (m.location() || {}).url || ''; if (m.type() === 'error' && (!src || src.startsWith(base))) out.errors.push(path + ': ' + m.text() + ' @ ' + src); });
   p.on('pageerror', e => out.errors.push(path + ': ' + e.message));
   await p.goto(base + path);
@@ -29,7 +29,7 @@ out.forward = await visit('/awintrades/journal/#2026-12-17');
 out.gap = await visit('/awintrades/journal/#2026-11-26');
 out.plain = await visit('/awintrades/journal/');
 out.month = await visit('/awintrades/journal/#2026-11');
-for (const path of ['/awintrades/', '/awintrades/about/', '/awintrades/how-i-trade/']) await visit(path);
+for (const path of ['/awintrades/', '/awintrades/about/', '/awintrades/how-i-trade/', '/awintrades/learn/', '/awintrades/community/']) await visit(path);
 // Phone layout must not scroll sideways; optionally save screenshots.
 const DAY = '/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/';
 out.overflow = {};
@@ -45,7 +45,19 @@ out.overflow = {};
   });
   await dk.close();
 }
-for (const [name, path] of [['day', DAY], ['month', '/awintrades/journal/']]) {
+// How I Trade: clicking a chart opens the viewer, the arrow steps to the next one.
+{
+  const pg = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await pg.goto(base + '/awintrades/how-i-trade/'); await pg.waitForLoadState('load');
+  await pg.click('#fl2 .shots a');
+  const first = await pg.$eval('#zoomImg', i => i.getAttribute('src'));
+  await pg.click('#zoomNext');
+  out.zoom = { open: await pg.$eval('#zoom', d => d.open), first, next: await pg.$eval('#zoomImg', i => i.getAttribute('src')) };
+  await pg.close();
+}
+const PAGES = [['day', DAY], ['month', '/awintrades/journal/'], ['home', '/awintrades/'], ['how', '/awintrades/how-i-trade/'],
+  ['about', '/awintrades/about/'], ['learn', '/awintrades/learn/'], ['community', '/awintrades/community/']];
+for (const [name, path] of PAGES) {
   const ph = await browser.newPage({ ...devices['iPhone 13'] });
   await ph.goto(base + path); await ph.waitForLoadState('load');
   out.overflow[name] = await ph.evaluate(() => document.documentElement.scrollWidth > innerWidth);

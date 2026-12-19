@@ -23,7 +23,7 @@ def test_url_matches_site(site):
 
 def test_homepage_links(site):
     home = page(site, "/awintrades/")
-    hrefs = [a["href"] for a in home.select(".recent a")] + [home.select_one(".chartshot a")["href"]]
-    assert len(hrefs) > 1
+    hrefs = [a["href"] for a in home.select(".st-latest a") if "/journal/20" in a["href"]]
+    assert len(hrefs) >= 3
     for h in hrefs:
         assert re.match(r"/awintrades/journal/\d{4}/", h) and "#" not in h, h

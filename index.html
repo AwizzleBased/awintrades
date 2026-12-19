@@ -1,107 +1,82 @@
 ---
-layout: site
-view: home
+layout: journal
+nav: home
 title: "Awin Trades"
 description: "Awin Trades: a trading journal, kept in public, and a free Discord community. ES futures, price action, with the trend. Education only, not financial advice."
 ---
-<!-- HOME -->
-<main id="home" class="view">
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>With the trend.<em>Against the noise.</em></h1>
-        <p class="lead">A public trading journal documenting the journey of becoming a consistent, disciplined trader in ES futures.</p>
-        <div class="actions">
-          <a class="btn solid" href="{{ site.baseurl }}/journal/">Explore the Journal <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn text" href="{{ site.baseurl }}/community/">Join the Community <span class="arr" aria-hidden="true">→</span></a>
-        </div>
-        <p class="meta">ES Futures · California · 7:15 AM PT</p>
-      </div>
-      <div class="desk">
-        <div class="monitor">
-          <div class="screen">
-            <canvas id="heroChart" role="img" aria-label="Animated illustration of a 5-minute chart trending up, not live data"></canvas>
-            <span class="chip"><span class="dot" aria-hidden="true"></span>ES · 5 MIN</span>
-            <span class="illus2" id="illusLabel">illustration · not live</span>
-            <div class="tv" id="tvBox" hidden><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></div>
-          </div>
-        </div>
-        <div class="ledline" aria-hidden="true"></div>
-        <a class="credit" id="tvCredit" href="https://www.tradingview.com/symbols/SPXUSD/" target="_blank" rel="noopener" hidden>S&amp;P 500, 1 hour (ES tracks it) · Chart by TradingView</a>
-      </div>
-    </div>
-  </section>
+<section class="st-intro">
+  <h1>A trading journal, kept in public.</h1>
+  <div>
+    <p>I'm Awin, a price action trader in California. I trade ES futures with the trend, and write down every session: the plan, what happened, and a grade on how well I followed my rules.</p>
+    <p class="st-more"><a class="jr-tap" href="{{ site.baseurl }}/about/">Read my story →</a></p>
+  </div>
+</section>
 
-  <section class="pillars setups4" aria-labelledby="setups-title">
-    <div class="wrap">
-      <div class="s4-head">
-        <p class="eyebrow">How I Trade</p>
-        <h2 id="setups-title">Four setups. <em>Always with the trend.</em></h2>
-        <a class="btn text" href="{{ site.baseurl }}/how-i-trade/">See the rules <span class="arr" aria-hidden="true">→</span></a>
-      </div>
-      <a class="pillar s4" href="{{ site.baseurl }}/how-i-trade/#h2"><span class="code buy">H2 · buy</span><h3>High 2</h3><p>A weak two-legged pullback in a bull trend ends, and the trend resumes.</p></a>
-      <a class="pillar s4" href="{{ site.baseurl }}/how-i-trade/#fl2"><span class="code buy">FL2 · buy</span><h3>Failed Low 2</h3><p>The bears try twice to reverse the bull trend, and fail twice.</p></a>
-      <a class="pillar s4" href="{{ site.baseurl }}/how-i-trade/#l2"><span class="code sell">L2 · sell</span><h3>Low 2</h3><p>A weak two-legged rally in a bear trend ends, and the trend resumes down.</p></a>
-      <a class="pillar s4" href="{{ site.baseurl }}/how-i-trade/#fh2"><span class="code sell">FH2 · sell</span><h3>Failed High 2</h3><p>The bulls try twice to push price up in a bear trend, and fail twice.</p></a>
+{%- assign latest = site.posts.first %}
+{%- if latest %}
+{%- assign first = latest.content | split: '</p>' | first -%}
+{%- assign src = nil -%}
+{%- if first contains '<img' -%}
+  {%- assign src = first | split: 'src="' | last | split: '"' | first -%}
+  {%- assign alt = first | split: 'alt="' | last | split: '"' | first -%}
+{%- endif %}
+<section class="st-latest" aria-labelledby="latest-title">
+  <div class="st-lhead">
+    <span class="jr-lbl">Latest entry · <b>{{ latest.date | date: '%A, %B %-d' }}</b></span>
+    <a class="jr-tap st-link" href="{{ site.baseurl }}/journal/">See the whole journal →</a>
+  </div>
+  <div class="jr-title">
+    <span class="jr-num" aria-hidden="true">{{ latest.date | date: '%-d' }}</span>
+    <div class="jr-tt">
+      <h2 id="latest-title"><a href="{{ site.baseurl }}{{ latest.url }}">{{ latest.title }}</a></h2>
+      <p class="jr-meta">{{ latest.market | default: 'ES Futures' }}{% if latest.setup %} · {{ latest.setup }}{% endif %}{% if latest.status == 'sat out' %} · Sat out{% endif %}</p>
     </div>
-  </section>
-
-  <section class="preview" aria-labelledby="latest-title">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Trading Journal</p>
-        <h2 id="latest-title">A trading journal,<br>kept in public.</h2>
-        <p class="body">Self-taught since 2022, now focused on the part that matters most: following my rules every session. Every plan, trade and review goes here, wins and losses alike.</p>
-        {%- if site.posts.size > 0 %}
-        <ol class="recent" aria-label="Latest entries">
-          {%- for post in site.posts limit: 3 %}
-          {%- assign st = post.status | default: 'traded' | downcase %}
-          <li><a href="{{ site.baseurl }}{{ post.url }}"><span class="d mono">{{ post.date | date: "%b %-d" }}</span><span class="t">{{ post.title }}</span><span class="s">{% if st contains 'sat' %}Sat out{% else %}{{ post.setup }}{% endif %}</span><span class="g">{{ post.grade }}</span></a></li>
-          {%- endfor %}
-        </ol>
-        {%- endif %}
-        <a class="btn line" href="{{ site.baseurl }}/journal/">Read the Full Journal <span class="arr" aria-hidden="true">→</span></a>
+    <div class="jr-grade" aria-label="Process grade {{ latest.grade }}: how well I followed my rules">
+      <span class="v">{{ latest.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules</span></span>
+    </div>
+  </div>
+  <div class="st-split{% unless src %} no-chart{% endunless %}">
+    {%- if src %}
+    <figure class="jr-chart">
+      <a href="{{ site.baseurl }}{{ latest.url }}" aria-label="Read the {{ latest.date | date: '%b %-d' }} entry"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></a>
+      <figcaption><span>{{ latest.date | date: '%b %-d' }} session.</span></figcaption>
+    </figure>
+    {%- endif %}
+    <div class="st-side">
+      {%- if latest.takeaway %}
+      <div class="jr-take">
+        <span class="jr-lbl">Takeaway for tomorrow</span>
+        <p class="q">{{ latest.takeaway }}</p>
+        <p class="sig">— Awin</p>
       </div>
-      {%- assign latest = site.posts.first %}
-      {%- assign shot = nil %}
-      {%- if latest %}{% assign parts = latest.content | split: 'assets/journal/' %}{% if parts.size > 1 %}{% assign shot = parts[1] | split: '"' | first %}{% endif %}{% endif %}
-      {%- if shot %}
-      <figure class="notebook chartshot"><a href="{{ site.baseurl }}{{ latest.url }}"><img src="{{ site.baseurl }}/assets/journal/{{ shot }}" alt="My chart from {{ latest.date | date: '%b %-d' }}: {{ latest.title | escape }}" loading="lazy"></a><figcaption><span class="mono">{{ latest.date | date: "%b %-d, %Y" }}</span> · {{ latest.title }}</figcaption></figure>
-      {%- else %}
-      <figure class="notebook"><img src="{{ site.baseurl }}/assets/img/notebook.jpg" alt="An open notebook with a pencil resting across the pages, on a dark wooden desk" width="1100" height="733" loading="lazy"></figure>
       {%- endif %}
+      <p class="st-acts"><a class="st-btn" href="{{ site.baseurl }}{{ latest.url }}">Read the {{ latest.date | date: '%b %-d' }} entry →</a></p>
     </div>
-  </section>
+  </div>
+  <div class="st-wk">
+  {% include journal-week.html date=latest.date post=latest tag='latest' %}
+  </div>
+</section>
+{%- endif %}
 
-  <section class="beach" aria-labelledby="community-title">
-    <img class="photo" src="{{ site.baseurl }}/assets/img/coast.jpg" alt="" aria-hidden="true">
-    <div class="shade"></div>
-    <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow">The Community</p>
-        <h2 id="community-title">Learn. Share. Improve.</h2>
-        <p>Get the daily plan, follow the session through live notes, and connect with traders who are on the same journey. Any market, any style.</p>
-        <div><a class="btn solid" href="https://discord.gg/bBXFQ883wz" target="_blank" rel="noopener">Join the Free Discord <span class="arr" aria-hidden="true">→</span></a></div>
-      </div>
-    </div>
-  </section>
+<section class="st-sec" aria-labelledby="setups-title">
+  <div class="st-sech">
+    <h2 id="setups-title">The four setups I trade</h2>
+    <a class="jr-tap st-link" href="{{ site.baseurl }}/how-i-trade/">See how I trade them →</a>
+  </div>
+  <div class="st-setups">
+    <a href="{{ site.baseurl }}/how-i-trade/#h2"><span class="c jr-mono">H2 · <span class="st-buy">buy</span></span><span class="n">High 2</span><span class="p">A weak two-legged pullback in a bull trend ends, and the trend resumes.</span></a>
+    <a href="{{ site.baseurl }}/how-i-trade/#fl2"><span class="c jr-mono">FL2 · <span class="st-buy">buy</span></span><span class="n">Failed Low 2</span><span class="p">The bears try twice to reverse the bull trend, and fail twice.</span></a>
+    <a href="{{ site.baseurl }}/how-i-trade/#l2"><span class="c jr-mono">L2 · <span class="st-sell">sell</span></span><span class="n">Low 2</span><span class="p">A weak two-legged rally in a bear trend ends, and the trend resumes down.</span></a>
+    <a href="{{ site.baseurl }}/how-i-trade/#fh2"><span class="c jr-mono">FH2 · <span class="st-sell">sell</span></span><span class="n">Failed High 2</span><span class="p">The bulls try twice to push price up in a bear trend, and fail twice.</span></a>
+  </div>
+</section>
 
-  <section class="about-band" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="copy">
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">From practice to live.</h2>
-        <p>I'm Awin, a price action trader in California. I've practiced my system for years in backtesting and on paper. Now I'm taking it live, and writing down every plan, trade and review in public.</p>
-        <div><a class="btn text" href="{{ site.baseurl }}/about/">Read my story <span class="arr" aria-hidden="true">→</span></a></div>
-      </div>
-      <ol class="routine" aria-label="The morning I'm building">
-        <li class="title" style="border:0;padding-top:0;display:block">The morning I'm building</li>
-        <li><span class="t">1</span><span>Make the bed</span></li>
-        <li><span class="t">2</span><span>Hygiene, water, light stretching</span></li>
-        <li><span class="t">3</span><span>Prep the charts, write the plan</span></li>
-        <li><span class="t">7:30</span><span>Ready for the session</span></li>
-        <li class="note">Not there yet. Tracking it in the journal.</li>
-      </ol>
-    </div>
-  </section>
-</main>
+<section class="st-sec st-comm" aria-labelledby="comm-title">
+  <img src="{{ site.baseurl }}/assets/img/coast.jpg" alt="The California coast in morning fog" loading="lazy" decoding="async">
+  <div>
+    <h2 id="comm-title">Trade alongside me on Discord</h2>
+    <p>I post the daily plan and live notes through the session. Traders share their own charts and reviews. It's free, and any market or style is welcome.</p>
+    <a class="st-btn" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord →</a>
+  </div>
+</section>

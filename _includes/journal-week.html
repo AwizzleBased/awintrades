@@ -1,4 +1,5 @@
-{%- comment -%} Week strip, Monday to Friday, for include.date. Uses noon-PT day arithmetic. {%- endcomment -%}
+{%- comment -%} Week strip, Monday to Friday, for include.date. Uses noon-PT day arithmetic. Pass post= to mark a post other than this page (shown as a link), and tag= for its label. {%- endcomment -%}
+{%- assign cur = include.post | default: page -%}
 {%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
 {%- assign here = include.date | date: '%Y-%m-%d' -%}
 {%- assign noon = here | append: ' 12:00' | date: '%s' | plus: 0 -%}
@@ -20,9 +21,13 @@
       {%- assign pd = p.date | date: '%Y-%m-%d' -%}
       {%- if pd == d -%}{%- assign hit = p -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
-    {%- capture label -%}<span class="d jr-mono"><span class="wd">{{ t | date: '%a' }}</span> {{ t | date: '%-d' }}{% if d == here %}<span class="tag"> · this page</span>{% endif %}</span>{%- endcapture -%}
+    {%- capture label -%}<span class="d jr-mono"><span class="wd">{{ t | date: '%a' }}</span> {{ t | date: '%-d' }}{% if d == here %}<span class="tag"> · {{ include.tag | default: 'this page' }}</span>{% endif %}</span>{%- endcapture -%}
     {%- if d == here -%}
-    <div class="jr-day is-current{% if page.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" aria-current="page">{{ label }}<span class="g jr-disp">{{ page.grade | replace: '-', '−' }}</span>{% if page.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</div>
+    {%- if include.post -%}
+    <a class="jr-day is-current{% if cur.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ cur.url }}">{{ label }}<span class="g jr-disp">{{ cur.grade | replace: '-', '−' }}</span>{% if cur.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
+    {%- else -%}
+    <div class="jr-day is-current{% if cur.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" aria-current="page">{{ label }}<span class="g jr-disp">{{ cur.grade | replace: '-', '−' }}</span>{% if cur.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</div>
+    {%- endif -%}
     {%- elsif hit -%}
     <a class="jr-day{% if hit.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ hit.url }}">{{ label }}<span class="g jr-disp">{{ hit.grade | replace: '-', '−' }}</span>{% if hit.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
     {%- elsif d > newest -%}

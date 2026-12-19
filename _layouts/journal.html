@@ -24,10 +24,10 @@
 {%- else %}
 {% include meta.html %}
 {%- endif %}
-<meta name="theme-color" content="#FBFAF7">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/journal.css">
 {%- if page.nav %}
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/site.css">
@@ -36,7 +36,7 @@
 <body class="jr{% if page.collection == 'posts' %} is-entry{% endif %}{% if page.nav %} is-{{ page.nav }}{% endif %}">
 <a class="jr-skip" href="#main">Skip to main content</a>
 <header class="jr-head jr-wrap">
-  <a class="jr-brand jr-disp" href="{{ site.baseurl }}/">Awin Trades</a>
+  <a class="jr-brand jr-disp" href="{{ site.baseurl }}/"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#2340D8" stroke-width="2"/><path d="M11 0V22M0 11H22" stroke="#0E0F12" stroke-width="1.4"/></svg>Awin Trades</a>
   <nav class="jr-nav" aria-label="Main">
     <div class="jr-links" id="jrLinks">
       {%- assign cur = page.nav | default: 'journal' -%}

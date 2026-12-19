@@ -40,20 +40,49 @@ def test_no_dark_layout_left(site):
 
 def test_home_leads_with_latest_entry(site):
     doc = page(site, "/awintrades/")
-    assert doc.h1.get_text(strip=True) == "A trading journal, kept in public."
     latest = doc.select_one("section.st-latest")
-    assert "Friday, December 18" in latest.select_one(".st-lhead").get_text(" ", strip=True)
-    assert latest.select_one(".jr-num").get_text(strip=True) == "18"
-    assert "Breakout above yesterday" in latest.select_one("h2").get_text()
+    assert latest.h1 and "Breakout above yesterday" in latest.h1.get_text()
+    assert "Dec 18" in latest.select_one(".st-lhead").get_text(" ", strip=True)
     assert latest.select_one(".jr-grade .v").get_text(strip=True) == "A−"
     img = latest.select_one(".st-split figure img")
     assert img["src"].startswith("/awintrades/assets/journal/")
     btn = latest.select_one("a.st-btn")
     assert btn["href"].startswith(DEC18) and "Dec 18" in btn.get_text()
     assert latest.select_one(".jr-take .q").get_text(strip=True)
-    cur = latest.select_one(".jr-week .is-current")
-    assert cur["data-day"] == "2026-12-18" and "latest" in cur.get_text()
-    assert cur.name == "a" and cur["href"].startswith(DEC18)
+
+
+def test_home_about_comes_after_entries(site):
+    doc = page(site, "/awintrades/")
+    about = doc.select_one("section.st-about")
+    assert about.h2.get_text(strip=True) == "A trading journal, kept in public."
+    assert about.select_one("svg[role=img]")
+    order = [s["class"][0] for s in doc.select("main > section")]
+    assert order[:3] == ["st-latest", "st-recent", "st-about"]
+
+
+def test_home_recent_entries(site):
+    rec = page(site, "/awintrades/").select_one("section.st-recent")
+    cards = rec.select(".st-cards > li > a")
+    assert [a["href"].split("/journal/")[1][:10] for a in cards] == ["2026/12/17", "2026/12/16", "2026/12/15"]
+    assert all(a.select_one("img")["src"].startswith("/awintrades/assets/journal/") for a in cards)
+    rows = rec.select(".st-idx tbody tr")
+    assert len(rows) == 9 and "Dec 14" in rows[0].get_text(" ", strip=True)
+    assert rows[0].select_one(".pv img")["src"] == "/awintrades/assets/journal/2026-12-14.png"
+    assert len(rec.select("details.st-mdd li")) == 9
+    months = rec.select(".st-arch a")
+    assert [a["href"] for a in months] == ["/awintrades/journal/#2026-12", "/awintrades/journal/#2026-11"]
+    assert "13 entries" in months[0].get_text() and "14 entries" in months[1].get_text()
+
+
+def test_home_record(site):
+    rec = page(site, "/awintrades/").select_one("section.st-record")
+    pts = rec.select("a.pt")
+    assert len(pts) == 27
+    assert len(rec.select("a.pt.sat")) == 7
+    assert "last" in pts[-1]["class"] and "Dec 18" in pts[-1]["aria-label"]
+    assert pts[0]["href"].startswith("/awintrades/journal/2026/11/10/")
+    cap = rec.get_text(" ", strip=True)
+    assert "27 entries" in cap and "7 of those days" in cap
 
 
 def test_home_setups_and_community(site):
@@ -70,7 +99,7 @@ def test_home_without_chart(tmp_path):
     from conftest import NO_CHART_DAY, build_site
     root = build_site(tmp_path, add={"_posts/2026-12-18-zz-no-chart-day.md": NO_CHART_DAY})
     latest = page(root, "/awintrades/").select_one("section.st-latest")
-    assert "No chart day" in latest.select_one("h2").get_text()
+    assert "No chart day" in latest.h1.get_text()
     assert "no-chart" in latest.select_one(".st-split")["class"]
     assert not latest.select(".st-split figure")
     assert latest.select_one("a.st-btn")["href"].endswith("/zz-no-chart-day/")

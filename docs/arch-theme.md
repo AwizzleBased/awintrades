@@ -1,0 +1,62 @@
+# Awin Trades · Market Architecture theme
+
+The theme for every page except the journal (Home, Learn, How I Trade, Community, About). It grew out of design Concept C, "Market Architecture", on the Awin Trades design canvas, Revision 2.
+
+## What the site should feel like
+
+An independent market research studio, a personal trading publication and a price action laboratory. Restrained, precise, sophisticated. A drafting table, not a trading-signals landing page.
+
+It is a public trading journal by Awin, a price action trader in California who trades ES futures with the trend on the 5-minute chart, and grades every session on process, not profit.
+
+## Palette (tokens in assets/arch.css)
+
+- Paper white `--ar-paper` #F7F7F5: the ground almost everywhere.
+- Carbon black `--ar-carbon` #101114: text, rules, and one dark environment where it earns it.
+- Electric cobalt `--ar-cobalt` #2945E8: the accent. Links, numbers, signal marks, annotations, and at most one or two full cobalt environments per page.
+- Black and white stay dominant. Cobalt is expressive in selected places, never everywhere.
+- Long/short green and red (`--ar-long`, `--ar-short`) only for buy/sell and stops on charts.
+
+## Type
+
+- Archivo, a variable font with a width axis. Display sizes run wide (`wdth` 108 to 125) and heavy (700 to 800). `.ar-giant` runs condensed (`wdth` 62) for oversized numerals.
+- IBM Plex Mono for labels, dates, plate numbers, grades in tables and chart annotations.
+- Classes: `.ar-d1` `.ar-d2` `.ar-d3` display sizes, `.ar-lead`, `.ar-small`, `.ar-label`, `.ar-no` (cobalt section number), `.ar-mono`.
+
+## Signature graphic language (use these, they are the brand)
+
+- **Plates**: charts and drawings framed like plates in a research publication, with a numbered caption bar ("Plate 18.12 · 5-min MES"). `.ar-plate`, with `figcaption` or `.ar-plate-bar`.
+- **Crop marks**: four cobalt corner marks around a featured figure. Add `.ar-crop`.
+- **Section numbering**: "§ 01", "Sheet 03", "Fig. 2". Publication numbering in mono, cobalt.
+- **Annotated drawings**: hand-built SVG candlestick or line drawings of price action, labelled like an architectural drawing (leader lines, dimension marks, H1/H2 labels, "Signal bar · wait for the close"). Every drawing is labelled "Drawing, not a real session" when it is not a real chart.
+- **Dimension lines**: `.ar-dim` with a centred label, to measure things ("27 sessions", "7:15 to 1:00 PT").
+- **Graduated ruler**: `.ar-ruler`, a divider used once or twice a page at most.
+- **Title block**: the footer is an architectural title block (in the layout).
+- **The mark**: a cobalt circle with a black crosshair (in the header).
+
+## Visual rhythm
+
+- Do not repeat the same two-column split, bordered box, horizontal divider or grid background section after section. The previous design leaned on those too much.
+- Use asymmetric compositions (for example 7/5, 8/4, or text offset to the right of a giant numeral), an occasional full-width graphic, oversized type, and selective cobalt or carbon environments.
+- Every section has its own character while clearly belonging to the same system.
+- Generous space. Sections typically 96 to 160px apart on desktop, 64px on phones.
+
+## Motion and interaction
+
+- Purposeful and restrained: charts drawing on, annotations appearing, interactive diagrams, subtle reveals. No bouncing, no parallax gimmicks, no auto-playing carousels.
+- `data-reveal` on an element: it slides up a little when scrolled to. `style="--d:2"` staggers it.
+- `.ar-draw` on an SVG: every element with `pathLength="1"` inside it draws on when scrolled to; `.ar-ann` children fade in after, staggered by `--d`.
+- Everything must work by keyboard (real `<button>`, `<a href>`, visible focus), on phones (touch targets 44px or more, no hover-only information), and with reduced motion (the shared script shows everything at once; any page script must check `matchMedia('(prefers-reduced-motion: reduce)')`).
+- No content may depend on JavaScript to be readable. Interactive pieces enhance content that is already in the HTML.
+
+## Content rules
+
+- Keep the existing words and facts on each page. Reorganise and restyle; do not invent.
+- No fabricated data, testimonials, member counts, Discord messages, profits or win rates. Grades are process grades and say nothing about profit.
+- No marketing clichés, no hype, no emoji, no gradient washes, no left-border cards, no stock lifestyle photos.
+- Plain, honest, first-person voice, as Awin writes.
+
+## Files
+
+- `_layouts/arch.html`: head, header, footer (title block), shared script. Pages use `layout: arch` and set `nav:` (home, learn, how, community, about). It loads `assets/arch.css` then `assets/arch/<nav>.css`. Optional `sheet:` front matter names the page in the footer title block.
+- `assets/arch.css`: tokens and shared parts. Do not edit per page; page styles go in `assets/arch/<nav>.css`, prefixed by the body class (`.is-home`, `.is-how` ...) or a page-specific class prefix.
+- `assets/arch.js`: menu, reveals, drawn charts.

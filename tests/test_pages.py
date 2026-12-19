@@ -18,18 +18,27 @@ DISCLAIMER = (
 DEC18 = "/awintrades/journal/2026/12/18/"
 
 
+NAV = {None: "home", "How I Trade": "how", "About": "about", "Learn": "learn", "Community": "community"}
+
+
 @pytest.mark.parametrize("url,current", PAGES.items())
-def test_every_page_uses_light_shell(site, url, current):
+def test_every_page_uses_architecture_shell(site, url, current):
     doc = page(site, url)
-    assert "jr" in doc.body["class"]
-    assert doc.head.select_one('link[href$="/awintrades/assets/journal.css"]')
-    assert doc.head.select_one('link[href$="/awintrades/assets/site.css"]')
-    cur = [a.get_text(strip=True) for a in doc.select(".jr-links a[aria-current]")]
+    assert "ar" in doc.body["class"]
+    assert doc.head.select_one('link[href$="/awintrades/assets/arch.css"]')
+    assert doc.head.select_one(f'link[href$="/awintrades/assets/arch/{NAV[current]}.css"]')
+    assert not doc.head.select_one('link[href$="/assets/journal.css"]')
+    names = [a.get_text(strip=True) for a in doc.select(".ar-links a:not(.ar-links-join)")]
+    assert names == ["Journal", "Learn", "How I Trade", "Community", "About"]
+    cur = [a.get_text(strip=True) for a in doc.select(".ar-links a[aria-current]")]
     assert cur == ([current] if current else [])
-    assert DISCLAIMER in doc.select_one("footer.jr-foot").get_text(" ", strip=True)
+    join = doc.select_one("a.ar-join")
+    assert join["href"] == "https://discord.gg/bBXFQ883wz"
+    assert DISCLAIMER in doc.select_one("footer.ar-foot").get_text(" ", strip=True)
     assert len(doc.select("h1")) == 1
     assert not doc.select(".eyebrow, h1 em, h2 em")
     assert len(doc.select('meta[name="theme-color"]')) == 1
+    assert doc.select_one('script[src$="/awintrades/assets/arch.js"]')
 
 
 def test_no_dark_layout_left(site):
@@ -79,16 +88,16 @@ def test_home_without_chart(tmp_path):
 def test_how_keeps_every_setup(site):
     doc = page(site, "/awintrades/how-i-trade/")
     assert doc.h1.get_text(strip=True) == "How I trade"
-    assert len(doc.select(".st-loop li")) == 4
-    assert len(doc.select(".st-rules li")) == 5
+    assert len(doc.select(".hw-loop li")) == 4
+    assert len(doc.select(".hw-rules li")) == 5
     for k in ("h2", "fl2", "l2", "fh2"):
-        sec = doc.select_one(f"section.st-play#{k}")
+        sec = doc.select_one(f"section.hw-play#{k}")
         assert sec, k
         assert len(sec.select(".shots figure img")) == 4, k
-        assert sec.select(".st-steps li"), k
+        assert sec.select(".hw-steps li"), k
         assert sec.find(string=re.compile("Why I take it")), k
         assert sec.select_one("svg[role=img]"), k
-    grid = [a["href"] for a in doc.select(".st-grid4 a")]
+    grid = [a["href"] for a in doc.select(".hw-mx a")]
     assert grid == ["#h2", "#fl2", "#l2", "#fh2"]
     assert doc.select_one("dialog#zoom")
     assert "Al Brooks" in doc.get_text()
@@ -103,3 +112,17 @@ def test_words_kept(site, url, words):
     text = page(site, url).get_text(" ", strip=True)
     for w in words:
         assert w in text, w
+
+
+def test_home_grade_graph_uses_every_post(site):
+    doc = page(site, "/awintrades/")
+    posts = sorted((site.parent / "src" / "_posts").glob("*.md")) if (site.parent / "src").exists() else []
+    pts = doc.select(".hm-graph .hm-pts .hm-pt")
+    cards = doc.select(".hm-cards .hm-card")
+    assert len(pts) == len(cards) >= 27
+    if posts:
+        assert len(pts) == len(posts)
+    text = doc.select_one(".hm-graph").find_parent("section").get_text(" ", strip=True)
+    assert "says nothing about profit" in text
+    sat = [p for p in pts if "sat out" in p.get("aria-label", "").lower()]
+    assert len(sat) == 7

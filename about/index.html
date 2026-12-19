@@ -1,59 +1,181 @@
 ---
-layout: journal
+layout: arch
 nav: about
 title: "About"
+sheet: "About"
 description: "I'm Awin, a price action trader in California taking a system I've practiced for years into live markets, and writing it all down in public."
 permalink: /about/
 ---
-  <div class="st-page"><div class="st-col">
-    <h1>From practice to live.</h1>
-    <p class="st-lead">I'm Awin, a price action trader in California. Awin Trades is my public trading journal, an honest record of every plan, trade and review as I take a system I've practiced for years and put it to work in live markets.</p>
+<div class="ab">
 
-    <div class="st-story">
-      <p>I found trading in high school through traders on YouTube. I didn't have a system back then, but I wanted a challenge, and trading seemed to have no ceiling at all. It made me feel special, like I was onto something most people would never try. Chasing that dream was the biggest high of my life, and I took risks without thinking twice.</p>
-      <p>In 2022 I discovered Al Brooks, and that's when I started learning price action properly. He talks about mastering one market before branching out, so I've spent my time on ES futures. Narrowing my focus made me calmer and more patient. Other markets will come later, but only once I've earned them.</p>
-      <p>Over the years my relationship with risk has changed. I'm more careful now, and I'd rather protect my account than chase a big day. That shift is a big part of why I feel ready for what comes next.</p>
+  <!-- Opening: the headline set large and asymmetric, the intro, and a title-block card for the author -->
+  <section class="ab-hero ar-wrap" aria-labelledby="ab-title">
+    <p class="ar-label ab-hero-tag"><span class="ar-no">Sheet · About</span> <span aria-hidden="true">/</span> Awin Trades</p>
+    <h1 class="ab-title" id="ab-title"><span class="ab-t1">From practice</span> <span class="ab-t2">to live.</span></h1>
+    <p class="ar-lead ab-intro" data-reveal>I'm Awin, a price action trader in California. Awin Trades is my public trading journal, an honest record of every plan, trade and review as I take a system I've practiced for years and put it to work in live markets.</p>
+    <aside class="ab-card ar-crop" aria-label="About the author" data-reveal style="--d:2">
+      <p class="ab-card-head"><span>Title block</span><span>Author</span></p>
+      <dl>
+        <div class="ab-card-name"><dt>Name</dt><dd>Awin</dd></div>
+        <div><dt>Based in</dt><dd>California</dd></div>
+        <div><dt>Market</dt><dd>ES futures</dd></div>
+        <div><dt>Chart</dt><dd>5-minute</dd></div>
+        <div><dt>Method</dt><dd>Price action, with the trend</dd></div>
+        <div class="ab-card-wide"><dt>Learning from</dt><dd>Al Brooks, since 2022</dd></div>
+      </dl>
+    </aside>
+  </section>
+
+  <!-- Story: an editorial spread, with a timeline set in the margin beside each paragraph -->
+  <section class="ab-story ar-wrap" aria-label="My story">
+    <p class="ar-no ab-sec">§ 01 · The story</p>
+    <ol class="ab-tl">
+      <li data-reveal>
+        <p class="ab-tl-mark"><span class="ab-tl-when">High school</span><span class="ab-tl-what">Found trading through YouTube</span></p>
+        <p class="ab-tl-text">I found trading in high school through traders on YouTube. I didn't have a system back then, but I wanted a challenge, and trading seemed to have no ceiling at all. It made me feel special, like I was onto something most people would never try. Chasing that dream was the biggest high of my life, and I took risks without thinking twice.</p>
+      </li>
+      <li data-reveal>
+        <p class="ab-tl-mark"><span class="ab-tl-when">2022</span><span class="ab-tl-what">Al Brooks · ES futures</span></p>
+        <p class="ab-tl-text">In 2022 I discovered Al Brooks, and that's when I started learning price action properly. He talks about mastering one market before branching out, so I've spent my time on ES futures. Narrowing my focus made me calmer and more patient. Other markets will come later, but only once I've earned them.</p>
+      </li>
+      <li data-reveal>
+        <p class="ab-tl-mark"><span class="ab-tl-when">Now</span><span class="ab-tl-what">From practice to live</span></p>
+        <p class="ab-tl-text">Over the years my relationship with risk has changed. I'm more careful now, and I'd rather protect my account than chase a big day. That shift is a big part of why I feel ready for what comes next.</p>
+      </li>
+    </ol>
+    <p class="ab-pull" aria-hidden="true" data-reveal style="--d:2"><span class="ab-pull-mark">“</span>I'd rather protect my account than chase a big day.</p>
+    <!-- Photo spot: when Awin has a real photo of his own desk, charts or handwritten notes,
+         add it here as a plate, for example:
+         <figure class="ar-plate ab-photo"><img src="{{ site.baseurl }}/assets/about/desk.jpg" alt="Describe the photo" width="1200" height="900"><figcaption><span><b>Plate 01</b> · My desk</span><span>Photo, a real morning</span></figcaption></figure>
+         The .ab-photo rule in assets/arch/about.css places it beside the pull quote. No stock photos. -->
+  </section>
+
+  <!-- Where I'm at: the path steps drawn as an elevation of a staircase -->
+  <section class="ab-path" aria-labelledby="ab-path-h">
+    <div class="ar-wrap">
+      <div class="ab-path-head">
+        <p class="ar-no">§ 02 · Position</p>
+        <h2 class="ar-d2" id="ab-path-h">Where I'm at right now</h2>
+      </div>
+      <div class="ab-path-text">
+        <p>I've run my setups thousands of times through backtesting and paper trading. I know them well. Knowing a setup is one thing, though. Trading it with real money, through good days and bad, without skipping the trades that scare you, is a different skill. That's the work in front of me now: building real belief in my system and staying with it through the emotions every session brings.</p>
+        <p>If I placed myself on the <a href="https://www.quantsystems.ca/article-becoming-a-professional-price-action-trader" target="_blank" rel="noopener">path to becoming a professional price action trader</a>, I'd say I'm somewhere between learning from my mistakes and finding consistency.</p>
+      </div>
+
+      <figure class="ab-stair ar-plate">
+        <div class="ar-plate-bar"><span><b>Elevation</b> · The path, steps 15 to 18</span><span>Drawing, not to scale</span></div>
+        <div class="ab-stair-in">
+          <p class="ab-here"><span class="ab-here-k">Position</span> somewhere between learning from my mistakes and finding consistency</p>
+          <svg class="ab-stair-svg ar-draw" viewBox="0 0 960 330" role="img" aria-label="Elevation drawing of a staircase with four steps, 15 Make mistakes, 16 Spot roadblocks, 17 Build routines and 18 Find consistency. A bracket spans all four steps: I'm somewhere between learning from my mistakes and finding consistency.">
+            <!-- earlier and later steps, dashed -->
+            <path class="ab-s-ghost" d="M0 300 H20 V280 H80" />
+            <path class="ab-s-ghost" d="M880 80 V40 H960" />
+            <!-- ground line -->
+            <path class="ab-s-ground" d="M0 300 H960" />
+            <!-- the four steps -->
+            <path class="ar-ink-line ab-s-line" pathLength="1" d="M80 280 V240 H280 V200 H480 V160 H680 V120 H880 V300" />
+            <path class="ab-s-riser" d="M280 240 V300 M480 200 V300 M680 160 V300" />
+            <!-- ground hatching -->
+            <path class="ab-s-hatch" d="M30 300 l-14 16 M54 300 l-14 16 M78 300 l-14 16 M102 300 l-14 16 M126 300 l-14 16 M150 300 l-14 16 M174 300 l-14 16 M198 300 l-14 16 M222 300 l-14 16 M246 300 l-14 16 M270 300 l-14 16 M294 300 l-14 16 M318 300 l-14 16 M342 300 l-14 16 M366 300 l-14 16 M390 300 l-14 16 M414 300 l-14 16 M438 300 l-14 16 M462 300 l-14 16 M486 300 l-14 16 M510 300 l-14 16 M534 300 l-14 16 M558 300 l-14 16 M582 300 l-14 16 M606 300 l-14 16 M630 300 l-14 16 M654 300 l-14 16 M678 300 l-14 16 M702 300 l-14 16 M726 300 l-14 16 M750 300 l-14 16 M774 300 l-14 16 M798 300 l-14 16 M822 300 l-14 16 M846 300 l-14 16 M870 300 l-14 16 M894 300 l-14 16 M918 300 l-14 16 M942 300 l-14 16" />
+            <!-- step numbers -->
+            <g class="ab-s-num">
+              <text class="ar-ann" style="--d:1" x="98" y="276">15</text>
+              <text class="ar-ann" style="--d:2" x="298" y="236">16</text>
+              <text class="ar-ann" style="--d:3" x="498" y="196">17</text>
+              <text class="ar-ann" style="--d:4" x="698" y="156">18</text>
+            </g>
+            <!-- riser dimensions -->
+            <g class="ab-s-dim ar-ann" style="--d:5">
+              <path d="M904 120 H920 M904 300 H920 M912 120 V300" />
+              <text transform="translate(938 210) rotate(-90)" text-anchor="middle">steps 15 to 18</text>
+            </g>
+            <!-- position bracket, spanning all four steps -->
+            <g class="ab-s-here ar-ann" style="--d:6">
+              <path d="M80 92 V80 H880 V92" />
+              <path d="M480 80 V64" />
+              <circle cx="480" cy="58" r="6" />
+            </g>
+          </svg>
+          <ol class="ab-steps" aria-label="Where I am on the path">
+            <li><span class="n">15</span>Make mistakes</li>
+            <li><span class="n">16</span>Spot roadblocks</li>
+            <li><span class="n">17</span>Build routines</li>
+            <li><span class="n">18</span>Find consistency</li>
+          </ol>
+        </div>
+        <figcaption><span>Steps from <a href="https://www.quantsystems.ca/article-becoming-a-professional-price-action-trader" target="_blank" rel="noopener"><cite>Becoming a Professional Price Action Trader</cite> →</a></span><span>Fig. 2</span></figcaption>
+      </figure>
     </div>
+  </section>
 
-    <div class="st-story">
-      <h2>Where I'm at right now</h2>
-      <p>I've run my setups thousands of times through backtesting and paper trading. I know them well. Knowing a setup is one thing, though. Trading it with real money, through good days and bad, without skipping the trades that scare you, is a different skill. That's the work in front of me now: building real belief in my system and staying with it through the emotions every session brings.</p>
-      <p>If I placed myself on the <a href="https://www.quantsystems.ca/article-becoming-a-professional-price-action-trader" target="_blank" rel="noopener">path to becoming a professional price action trader</a>, I'd say I'm somewhere between learning from my mistakes and finding consistency.</p>
-      <ol class="st-path" aria-label="Where I am on the path">
-        <li class="here"><span class="n">15</span>Make mistakes</li>
-        <li class="here"><span class="n">16</span>Spot roadblocks</li>
-        <li class="here"><span class="n">17</span>Build routines</li>
-        <li class="here"><span class="n">18</span>Find consistency</li>
-      </ol>
-      <p class="st-note">Steps from <a href="https://www.quantsystems.ca/article-becoming-a-professional-price-action-trader" target="_blank" rel="noopener"><em>Becoming a Professional Price Action Trader</em> →</a></p>
+  <!-- The page's one cobalt environment -->
+  <section class="ab-quote ar-env-cobalt" aria-label="Quote">
+    <div class="ar-wrap">
+      <p class="ar-no">Fig. 3 · On discipline</p>
+      <blockquote class="ab-quote-q" data-reveal><p>Freedom comes with a price, and the price is self-discipline.</p></blockquote>
     </div>
+  </section>
 
-    <blockquote class="st-pull">Freedom comes with a price, and the price is self-discipline.</blockquote>
-
-    <div class="st-story">
-      <h2>Two lessons that shape how I trade</h2>
-      <ul class="st-rows">
-        <li><span class="k">Losses</span><span class="v"><b>Losing trades are the most useful data I have.</b> They show the emotions underneath a decision, and why a setup did or didn't work.</span></li>
-        <li><span class="k">Repetition</span><span class="v"><b>Consistency means following your rules, every day.</b> It's often boring. That's the point.</span></li>
-      </ul>
+  <!-- Two lessons: giant numerals, set as a staggered pair -->
+  <section class="ab-lessons ar-wrap" aria-labelledby="ab-lessons-h">
+    <div class="ab-lessons-head">
+      <p class="ar-no">§ 03 · Lessons</p>
+      <h2 class="ar-d3" id="ab-lessons-h">Two lessons that shape how I trade</h2>
     </div>
+    <ul class="ab-pair">
+      <li class="ab-lesson" data-reveal>
+        <span class="ar-giant ab-lesson-n" aria-hidden="true">01</span>
+        <div class="ab-lesson-body">
+          <p class="ar-label">Losses</p>
+          <p class="ab-lesson-t"><b>Losing trades are the most useful data I have.</b> They show the emotions underneath a decision, and why a setup did or didn't work.</p>
+        </div>
+      </li>
+      <li class="ab-lesson ab-lesson--2" data-reveal style="--d:2">
+        <span class="ar-giant ab-lesson-n" aria-hidden="true">02</span>
+        <div class="ab-lesson-body">
+          <p class="ar-label">Repetition</p>
+          <p class="ab-lesson-t"><b>Consistency means following your rules, every day.</b> It's often boring. That's the point.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 
-    <div class="st-story">
-      <h2>The morning I'm building</h2>
-      <p>My goal is simple: be at the charts, calm and prepared, by 7:30.</p>
-      <ul class="st-rows">
+  <!-- The morning: a measured timeline toward 7:30, marked as a drawing under revision -->
+  <section class="ab-morning ar-wrap" aria-labelledby="ab-morning-h">
+    <div class="ab-morning-head">
+      <p class="ar-no">§ 04 · Routine</p>
+      <h2 class="ar-d2" id="ab-morning-h">The morning I'm building</h2>
+      <p class="ab-rev" aria-label="Revision: in progress"><span>Rev.</span><span>In progress</span></p>
+    </div>
+    <p class="ab-goal">My goal is simple: be at the charts, calm and prepared, by 7:30.</p>
+    <div class="ab-routine-wrap">
+      <div class="ar-dim ab-routine-dim" aria-hidden="true"><span>Toward 7:30 AM</span></div>
+      <ol class="ab-routine">
         <li><span class="k">First</span><span class="v">Make the bed</span></li>
         <li><span class="k">Then</span><span class="v">Hygiene, water and light stretching</span></li>
         <li><span class="k">Pre-market</span><span class="v">Prep the charts and write the plan</span></li>
-        <li><span class="k">7:30 AM</span><span class="v">Ready for the session</span></li>
-      </ul>
+        <li class="is-goal"><span class="k">7:30 AM</span><span class="v">Ready for the session</span></li>
+      </ol>
+    </div>
+    <div class="ab-honest" data-reveal>
+      <p class="ar-label">Revision note</p>
       <p>I'll be honest: I'm not there yet. Some mornings I get through most of it, and others I wake up and go straight to my PC, which is the habit I'm working to break. A good session starts long before the open, so this routine is part of the process too, and I'll track it in the journal like everything else.</p>
     </div>
+  </section>
 
-    <div class="st-story">
-      <h2>Who this is for</h2>
-      <p>Traders who want to share their work and learn from each other: beginners looking for a clear place to start, traders who feel stuck, and anyone who wants an honest conversation about the process. I'd like this to be a place where people get better together.</p>
-      <div class="st-acts"><a class="st-btn" href="{{ site.baseurl }}/community/">Join the community <span class="arr" aria-hidden="true">→</span></a></div>
+  <!-- Who this is for: the close -->
+  <section class="ab-who ar-wrap" aria-labelledby="ab-who-h">
+    <div class="ar-ruler" aria-hidden="true"></div>
+    <div class="ab-who-in">
+      <div>
+        <p class="ar-no">§ 05 · Readers</p>
+        <h2 class="ab-who-h" id="ab-who-h">Who this is for</h2>
+      </div>
+      <div class="ab-who-text" data-reveal>
+        <p>Traders who want to share their work and learn from each other: beginners looking for a clear place to start, traders who feel stuck, and anyone who wants an honest conversation about the process. I'd like this to be a place where people get better together.</p>
+        <div class="ar-acts"><a class="ar-btn" href="{{ site.baseurl }}/community/">Join the community <span class="arr" aria-hidden="true">→</span></a></div>
+      </div>
     </div>
-  </div></div>
+  </section>
 
+</div>

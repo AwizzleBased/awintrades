@@ -1,0 +1,199 @@
+/* home page, Market Architecture. See docs/arch-theme.md
+   Sections: masthead (h1), § 01 latest entry plate, § 02 process grade graph (carbon),
+   § 03 four setups with drawings, § 04 Discord (cobalt). */
+
+/* masthead: the h1 set small and wide, the intro offset to the right */
+.is-home .hm-mast { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 32px; align-items: end; padding-top: 56px; padding-bottom: 48px; }
+.is-home .hm-mast-no { grid-column: 1 / -1; margin: 0; }
+.is-home .hm-h1 { grid-column: 1 / 7; font-size: clamp(32px, 3.6vw, 52px); line-height: 1; font-weight: 800; letter-spacing: -0.01em; font-variation-settings: "wdth" 122; }
+.is-home .hm-mast-txt { grid-column: 8 / -1; }
+.is-home .hm-mast-txt p { margin: 0 0 10px; color: var(--ar-body); font-size: 17px; max-width: 50ch; }
+
+/* § 01 latest entry: a research plate */
+.is-home .st-latest { padding-bottom: 128px; }
+.is-home .st-lhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 10px 0; border-top: 2px solid var(--ar-ink); border-bottom: 1px solid var(--ar-ink); }
+.is-home .st-lhead .ar-label { color: var(--ar-ink); }
+.is-home .st-lhead .ar-no { margin-right: 10px; }
+.is-home .st-lhead b { font-weight: 500; }
+.is-home .hm-lead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; padding: 40px 0 48px; }
+.is-home .hm-lead .jr-num { display: block; color: var(--ar-cobalt); font-size: clamp(140px, 19vw, 280px); margin-bottom: -.06em; }
+.is-home .hm-lead-tt { padding-bottom: 10px; }
+.is-home .hm-meta { margin: 0 0 14px; }
+.is-home .hm-lead h2 { max-width: 18ch; }
+.is-home .hm-lead h2 a { text-decoration: none; }
+.is-home .hm-lead h2 a:hover { color: var(--ar-cobalt); }
+.is-home .jr-grade { display: grid; justify-items: start; gap: 6px; min-width: 180px; padding: 16px 18px 18px; border: 1px solid var(--ar-ink); background: #fff; margin-bottom: 10px; }
+.is-home .jr-grade .v { font-size: 88px; letter-spacing: -0.02em; }
+.is-home .jr-grade .why { max-width: 16ch; line-height: 1.35; }
+
+.is-home .st-split { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 56px; align-items: end; }
+.is-home .st-split.no-chart { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-left: auto; }
+.is-home .hm-plate { margin: 7px; }
+.is-home .hm-plate figcaption b { font-weight: 500; }
+.is-home .st-side { display: grid; gap: 32px; }
+.is-home .jr-take { padding-top: 18px; border-top: 2px solid var(--ar-cobalt); }
+.is-home .jr-take .q { margin: 12px 0 0; font-size: 25px; line-height: 1.3; font-weight: 600; font-variation-settings: "wdth" 104; color: var(--ar-ink); }
+.is-home .jr-take .sig { margin: 12px 0 0; }
+.is-home .st-acts { margin: 0; }
+
+/* the week strip (markup from _includes/journal-week.html) */
+.is-home .st-wk { margin-top: 64px; }
+.is-home .st-wk .jr-week-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 12px; }
+.is-home .jr-lbl { font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
+.is-home .jr-tap { display: inline-block; padding: 8px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--ar-cobalt); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.is-home .jr-tap:hover { color: var(--ar-cobalt); }
+.is-home .jr-week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.is-home .jr-day { display: flex; flex-direction: column; gap: 6px; min-height: 104px; padding: 12px 14px; border-top: 2px solid var(--ar-ink); background: #fff; text-decoration: none; color: var(--ar-ink); }
+.is-home a.jr-day:hover { border-top-color: var(--ar-cobalt); }
+.is-home a.jr-day:hover .g { color: var(--ar-cobalt); }
+.is-home .jr-day .d { font-size: 13px; color: var(--ar-muted); line-height: 1.3; }
+.is-home .jr-day .tag { color: var(--ar-cobalt); }
+.is-home .jr-day .g { font-size: 32px; font-weight: 800; line-height: 1; font-variation-settings: "wdth" 112; }
+.is-home .jr-day .s { font-size: 13px; color: var(--ar-muted); }
+.is-home .jr-day.is-sat .g { color: transparent; -webkit-text-stroke: 1.2px var(--ar-ink); }
+.is-home .jr-day.is-current { background: var(--ar-cobalt); border-top-color: var(--ar-carbon); color: #fff; }
+.is-home .jr-day.is-current .d, .is-home .jr-day.is-current .tag, .is-home .jr-day.is-current .s { color: #DDE3FF; }
+.is-home .jr-day.is-current:hover .g { color: #fff; }
+.is-home .jr-day.is-current:focus-visible { outline-color: var(--ar-carbon); }
+.is-home .jr-day.is-future, .is-home .jr-day.is-empty { background: transparent; border-top: 1px dashed var(--ar-muted); }
+
+/* § 02 process grade graph, the carbon environment */
+.is-home .hm-graph-sec { padding: 120px 0 128px; }
+.is-home .hm-gh { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 32px; align-items: end; margin-bottom: 48px; }
+.is-home .hm-gh .ar-no { grid-column: 1 / -1; margin: 0; }
+.is-home .hm-gh h2 { grid-column: 1 / 8; color: #fff; }
+.is-home .hm-gh-p { grid-column: 8 / -1; margin: 0; color: #C9CDD6; max-width: 46ch; }
+.is-home .hm-legend { grid-column: 8 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; color: var(--ar-muted-dark); }
+.is-home .hm-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.is-home .hm-key { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ar-cobalt-on-dark); }
+.is-home .hm-key.is-traded { background: var(--ar-cobalt-on-dark); }
+
+.is-home .hm-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--ar-line-dark) transparent; }
+.is-home .hm-scroll:focus { outline: none; }
+.is-home .hm-plot-wrap { display: grid; grid-template-columns: 40px minmax(0, 1fr); min-width: calc(var(--n) * 30px + 40px); }
+.is-home .hm-axis { position: relative; margin: 16px 0 52px; padding: 0; list-style: none; font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted-dark); }
+.is-home .hm-axis li { position: absolute; left: 0; top: calc(var(--k) / 11 * 100%); transform: translateY(-50%); line-height: 1; }
+.is-home .hm-axis li:nth-child(3n+1) { color: #fff; }
+.is-home .hm-plot { position: relative; height: 380px; }
+.is-home .hm-plot::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; bottom: 52px; border-bottom: 1px solid var(--ar-muted-dark); background: linear-gradient(var(--ar-line-dark), var(--ar-line-dark)) 0 0 / 100% 1px no-repeat, repeating-linear-gradient(to bottom, var(--ar-line-dark) 0 1px, transparent 1px calc(100% / 11)); }
+.is-home .hm-line { position: absolute; left: 0; top: 16px; width: 100%; height: calc(100% - 68px); overflow: visible; color: var(--ar-muted-dark); }
+.is-home .hm-line .ar-ink-line { stroke-width: 1.5; }
+.is-home .hm-pts { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.is-home .hm-pts li { position: absolute; top: 0; bottom: 0; left: calc(var(--i) / var(--n) * 100%); width: calc(100% / var(--n)); }
+.is-home .hm-pts li:has(> .hm-pt[aria-current])::before { content: ""; position: absolute; left: 50%; top: 16px; bottom: 52px; border-left: 1px dashed var(--ar-cobalt-on-dark); }
+.is-home .hm-pt { position: absolute; left: 50%; bottom: calc(52px + (var(--r) - 2) / 11 * (100% - 68px)); width: max(100%, 30px); height: 44px; transform: translate(-50%, 50%); display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.is-home .hm-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--ar-cobalt-on-dark); border: 2px solid var(--ar-cobalt-on-dark); box-shadow: 0 0 0 3px var(--ar-carbon); transition: transform .2s var(--ar-ease), background .2s; }
+.is-home .is-sat .hm-dot { background: var(--ar-carbon); }
+.is-home .hm-pt:hover .hm-dot { transform: scale(1.35); }
+.is-home .hm-pt[aria-current] .hm-dot { transform: scale(1.55); border-color: #fff; background: #fff; }
+.is-home .is-sat .hm-pt[aria-current] .hm-dot { background: var(--ar-carbon); }
+.is-home .hm-pt:focus-visible { outline: 2px solid var(--ar-cobalt-on-dark); outline-offset: -2px; }
+.is-home .hm-x { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 11px; line-height: 1.25; color: var(--ar-muted-dark); }
+.is-home .hm-x b { display: block; font-weight: 500; color: #fff; }
+.is-home .hm-pts li:has(> .hm-pt[aria-current]) .hm-x { color: #fff; }
+.is-home .hm-dim { margin: 20px 0 0 40px; color: var(--ar-muted-dark); }
+.is-home .hm-hint { margin: 14px 0 0 40px; }
+html:not(.hm-js) .is-home .hm-hint { display: none; }
+
+.is-home .hm-cards { margin-top: 48px; }
+.is-home .hm-card { display: none; grid-template-columns: 200px minmax(0, 1fr); gap: 24px 40px; padding-top: 28px; border-top: 1px solid var(--ar-line-dark); }
+.is-home .hm-card.is-on { display: grid; }
+html:not(.hm-js) .is-home .hm-card:target { display: grid; }
+html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:target) { display: none; }
+.is-home .hm-card-g { margin: 0; font-size: clamp(72px, 9vw, 128px); letter-spacing: -0.03em; }
+.is-home .hm-card-b > .ar-label { margin: 0 0 10px; }
+.is-home .hm-card h3 { color: #fff; max-width: 30ch; }
+.is-home .hm-card-q { margin: 14px 0 10px; max-width: 62ch; font-size: 18px; color: #D5D8E0; }
+
+/* § 03 setups, each with a small annotated drawing */
+.is-home .hm-setups-sec { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px 64px; padding-top: 140px; padding-bottom: 140px; }
+.is-home .hm-sh { align-self: start; position: sticky; top: 32px; }
+.is-home .hm-sh .ar-no { margin: 0 0 16px; }
+.is-home .hm-sh h2 { margin-bottom: 20px; }
+.is-home .hm-sk-note { margin: 28px 0 0; }
+.is-home .st-setups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 40px; }
+.is-home .st-setups a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ar-ink); }
+.is-home .st-setups a:nth-child(even) { margin-top: 72px; }
+.is-home .hm-sk { display: block; width: 100%; height: auto; margin-bottom: 16px; padding: 10px; background: #fff; border: 1px solid var(--ar-line); color: var(--ar-ink); transition: border-color .2s; overflow: visible; }
+.is-home .st-setups a:hover .hm-sk { border-color: var(--ar-cobalt); }
+.is-home .st-setups a:hover .n { color: var(--ar-cobalt); }
+.is-home .hm-sk text { font-family: var(--ar-mono); font-size: 11px; fill: var(--ar-cobalt); }
+.is-home .hm-sk .hm-ema { fill: none; stroke: var(--ar-cobalt); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
+.is-home .hm-sk .hm-lead-l { stroke: var(--ar-cobalt); stroke-width: 1; }
+.is-home .hm-sk .hm-x-mark { stroke: var(--ar-short); stroke-width: 1.6; fill: none; }
+.is-home .hm-sig-buy path { stroke: var(--ar-long); stroke-width: 2; fill: none; }
+.is-home .hm-sig-buy text { fill: var(--ar-long); }
+.is-home .hm-sig-sell path { stroke: var(--ar-short); stroke-width: 2; fill: none; }
+.is-home .hm-sig-sell text { fill: var(--ar-short); }
+.is-home .st-setups .c { font-size: 13px; color: var(--ar-muted); }
+.is-home .st-setups .n { font-size: 30px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; font-variation-settings: "wdth" 115; transition: color .2s; }
+.is-home .st-setups .p { color: var(--ar-body); max-width: 40ch; }
+
+/* § 04 Discord, the cobalt environment */
+.is-home .st-comm { padding: 140px 0 150px; overflow: hidden; }
+.is-home .hm-comm-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
+.is-home .hm-comm-mark { grid-column: 1 / 5; width: 100%; max-width: 360px; height: auto; color: rgba(255, 255, 255, .55); }
+.is-home .hm-comm-txt { grid-column: 6 / -1; }
+.is-home .hm-comm-txt .ar-no { margin: 0 0 18px; }
+.is-home .hm-comm-txt h2 { font-size: clamp(44px, 6vw, 92px); margin-bottom: 28px; }
+.is-home .st-comm .ar-lead { color: #fff; margin: 0 0 36px; }
+
+@media (max-width: 960px) {
+  .is-home .hm-h1 { grid-column: 1 / -1; }
+  .is-home .hm-mast-txt { grid-column: 3 / -1; }
+  .is-home .hm-lead { grid-template-columns: auto minmax(0, 1fr); }
+  .is-home .hm-lead-tt { grid-column: 1 / -1; grid-row: 2; }
+  .is-home .jr-grade { justify-self: end; align-self: end; }
+  .is-home .st-split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .is-home .st-split.no-chart { margin-left: 0; }
+  .is-home .hm-gh h2, .is-home .hm-gh-p, .is-home .hm-legend { grid-column: 1 / -1; }
+  .is-home .hm-setups-sec { grid-template-columns: minmax(0, 1fr); }
+  .is-home .hm-sh { position: static; }
+  .is-home .hm-comm-mark { grid-column: 1 / 4; }
+  .is-home .hm-comm-txt { grid-column: 4 / -1; }
+}
+@media (max-width: 760px) {
+  .is-home .hm-mast { padding-top: 36px; padding-bottom: 32px; }
+  .is-home .hm-mast-txt { grid-column: 1 / -1; }
+  .is-home .hm-mast-txt p { font-size: 16px; }
+  .is-home .st-latest { padding-bottom: 72px; }
+  .is-home .hm-lead { gap: 16px 20px; padding: 28px 0 32px; }
+  .is-home .hm-lead .jr-num { font-size: 136px; }
+  .is-home .jr-grade { min-width: 0; padding: 12px 14px 14px; }
+  .is-home .jr-grade .v { font-size: 56px; }
+  .is-home .jr-grade .why { font-size: 12px; max-width: 13ch; }
+  .is-home .jr-take .q { font-size: 21px; }
+  .is-home .st-btn { width: 100%; justify-content: center; }
+  .is-home .st-wk { margin-top: 48px; }
+  .is-home .jr-week { gap: 4px; }
+  .is-home .jr-day { min-height: 96px; padding: 10px 6px; }
+  .is-home .jr-day .d { font-size: 11px; }
+  .is-home .jr-day .d .tag { display: block; }
+  .is-home .jr-day .g { font-size: 22px; }
+  .is-home .jr-day .s { font-size: 11px; line-height: 1.25; }
+  .is-home .hm-graph-sec { padding: 72px 0 80px; }
+  .is-home .hm-gh { margin-bottom: 32px; }
+  .is-home .hm-plot { height: 320px; }
+  .is-home .hm-dim, .is-home .hm-hint { margin-left: 0; }
+  .is-home .hm-card { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .is-home .hm-card-g { font-size: 72px; }
+  .is-home .hm-setups-sec { padding-top: 80px; padding-bottom: 80px; }
+  .is-home .st-setups { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .is-home .st-setups a:nth-child(even) { margin-top: 0; }
+  .is-home .st-comm { padding: 72px 0 80px; }
+  .is-home .hm-comm-mark { grid-column: 1 / -1; max-width: 120px; }
+  .is-home .hm-comm-txt { grid-column: 1 / -1; }
+}
+
+/* drawing-on fixes.
+   1. Chromium does not restyle [pathLength] descendants when .is-in is added to the svg (attribute-selector invalidation),
+      so the shared rule never finishes the draw; a class-based selector does.
+   2. Dash-based drawing needs plain strokes (non-scaling strokes measure dashes in screen units).
+   3. The stretched graph line has no pathLength; it is revealed left to right with a clip instead. */
+.is-home .hm-sk .ar-ink-line { vector-effect: none; stroke-width: 2; }
+html.ar-motion .is-home .ar-draw.is-in .ar-ink-line { stroke-dashoffset: 0; }
+html.ar-motion .is-home .hm-line polyline { clip-path: inset(-10px 100% -10px 0); transition: clip-path 1.6s var(--ar-ease); }
+html.ar-motion .is-home .hm-line.is-in polyline { clip-path: inset(-10px 0 -10px 0); }
+/* keep the grade ladder in view while the graph scrolls sideways on small screens */
+.is-home .hm-axis { position: sticky; left: 0; z-index: 2; margin: 0; padding: 16px 0 52px; background: var(--ar-carbon); }
+.is-home .hm-axis li { top: calc(16px + var(--k) / 11 * (100% - 68px)); }

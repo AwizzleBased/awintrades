@@ -1,180 +1,473 @@
 ---
-layout: journal
+layout: arch
 nav: how
 zoom: true
+sheet: "How I Trade"
 title: "How I Trade"
 description: "Simple rules, every day: my daily loop, five rules, and the four price action setups I trade on the 5-minute ES chart."
 permalink: /how-i-trade/
 ---
-<h1>How I trade</h1>
-<p class="st-lead">Five rules and four setups on the 5-minute ES chart. The same loop every trading day, whether yesterday was green or red.</p>
+<header class="hw-hero ar-wrap">
+  <p class="ar-no hw-hero-no">Sheet 03 · Method</p>
+  <h1 class="hw-h1">How I trade</h1>
+  <p class="ar-lead hw-hero-lead">Five rules and four setups on the 5-minute ES chart. The same loop every trading day, whether yesterday was green or red.</p>
+  <nav class="hw-toc" aria-label="On this page">
+    <p class="ar-label">Contents</p>
+    <ol>
+      <li><a href="#day-title"><span class="ar-no">§ 01</span>My day</a></li>
+      <li><a href="#rules-title"><span class="ar-no">§ 02</span>The rules</a></li>
+      <li><a href="#setups-title"><span class="ar-no">§ 03</span>Four setups</a></li>
+      <li><a href="#h2"><span class="ar-no">§ 04</span>High 2</a></li>
+      <li><a href="#fl2"><span class="ar-no">§ 05</span>Failed Low 2</a></li>
+      <li><a href="#l2"><span class="ar-no">§ 06</span>Low 2</a></li>
+      <li><a href="#fh2"><span class="ar-no">§ 07</span>Failed High 2</a></li>
+    </ol>
+  </nav>
+  <div class="ar-ruler hw-hero-rule" aria-hidden="true"></div>
+</header>
 
-<section class="st-blk" aria-labelledby="day-title">
-  <h2 id="day-title">My day</h2>
-  <ol class="st-loop">
-    <li><span class="k jr-mono">Before 7:15 PT</span><b>Plan</b><p>Key levels, the context, an if/then for both sides.</p></li>
-    <li><span class="k jr-mono">7:15 PT</span><b>Execute</b><p>Only the plan's setups. Stop at the daily limit.</p></li>
-    <li><span class="k jr-mono">After</span><b>Review</b><p>Grade every trade on process, not the result.</p></li>
-    <li><span class="k jr-mono">Same day</span><b>Journal</b><p>Write it down and note one fix for tomorrow.</p></li>
+<section class="hw-day ar-wrap" aria-labelledby="day-title">
+  <div class="hw-day-head">
+    <p class="ar-no">§ 01</p>
+    <h2 id="day-title" class="ar-d2">My day</h2>
+  </div>
+  <div class="ar-dim hw-day-dim" aria-hidden="true"><span>Every trading day</span></div>
+  <ol class="hw-loop">
+    <li data-reveal><span class="hw-loop-t">Before 7:15 PT</span><b>Plan</b><p>Key levels, the context, an if/then for both sides.</p></li>
+    <li data-reveal style="--d:1"><span class="hw-loop-t">7:15 PT</span><b>Execute</b><p>Only the plan's setups. Stop at the daily limit.</p></li>
+    <li data-reveal style="--d:2"><span class="hw-loop-t">After</span><b>Review</b><p>Grade every trade on process, not the result.</p></li>
+    <li data-reveal style="--d:3"><span class="hw-loop-t">Same day</span><b>Journal</b><p>Write it down and note one fix for tomorrow.</p></li>
+  </ol>
+  <div class="hw-loop-back" aria-hidden="true"><span>Back to the plan, next trading day</span></div>
+</section>
+
+<section class="hw-rules-sec ar-wrap" aria-labelledby="rules-title">
+  <div class="hw-rules-head">
+    <p class="ar-no">§ 02</p>
+    <h2 id="rules-title" class="ar-d2">The rules</h2>
+    <p class="ar-small">Five, the same every day.</p>
+  </div>
+  <ol class="hw-rules">
+    <li data-reveal><span class="hw-r">R1</span><span class="hw-rt"><b>Trade with the trend.</b> <span>Only the side the market is already on.</span></span></li>
+    <li data-reveal><span class="hw-r">R2</span><span class="hw-rt"><b>Read the market cycle.</b> <span>Breakout, trend, range, repeat.</span></span></li>
+    <li data-reveal><span class="hw-r">R3</span><span class="hw-rt"><b>Context is king.</b> <span>A setup only counts in the right context.</span></span></li>
+    <li data-reveal><span class="hw-r">R4</span><span class="hw-rt"><b>Stay out of ranges.</b> <span>Sideways, overlapping bars mean no trade.</span></span></li>
+    <li data-reveal><span class="hw-r">R5</span><span class="hw-rt"><b>One chart.</b> <span>The 5-minute. Price action is fractal.</span></span></li>
   </ol>
 </section>
 
-<div class="st-blk st-two">
-  <section aria-labelledby="rules-title">
-    <h2 id="rules-title">The rules</h2>
-    <ol class="st-rules">
-      <li><span class="i">1</span><span><b>Trade with the trend.</b> Only the side the market is already on.</span></li>
-      <li><span class="i">2</span><span><b>Read the market cycle.</b> Breakout, trend, range, repeat.</span></li>
-      <li><span class="i">3</span><span><b>Context is king.</b> A setup only counts in the right context.</span></li>
-      <li><span class="i">4</span><span><b>Stay out of ranges.</b> Sideways, overlapping bars mean no trade.</span></li>
-      <li><span class="i">5</span><span><b>One chart.</b> The 5-minute. Price action is fractal.</span></li>
-    </ol>
-  </section>
-  <section aria-labelledby="setups-title">
-    <h2 id="setups-title">Four setups</h2>
-    <div class="st-grid4">
-      <span></span><span class="h">Pullback</span><span class="h">Failed counter-trend</span>
-      <span class="r">Bull</span><a href="#h2"><b>H2</b> <span class="st-buy">buy</span></a><a href="#fl2"><b>FL2</b> <span class="st-buy">buy</span></a>
-      <span class="r">Bear</span><a href="#l2"><b>L2</b> <span class="st-sell">sell</span></a><a href="#fh2"><b>FH2</b> <span class="st-sell">sell</span></a>
+<section class="hw-mx-sec ar-env-cobalt" aria-labelledby="setups-title">
+  <div class="ar-wrap">
+    <div class="hw-mx-head">
+      <p class="ar-no">§ 03</p>
+      <h2 id="setups-title" class="ar-d2">Four setups</h2>
     </div>
-    <p class="st-note">H2 / L2: the second leg of a pullback ends and the trend resumes. FH2 / FL2: the other side's entry fails, and I trade with the trend against them. These ideas come from Al Brooks' price action; I cover only the parts I use, in my own words.</p>
-    <ul class="st-defs">
-      <li><b>Signal bar.</b> The bar that sets up the trade. I wait for it to close before I act.</li>
-      <li><b>Entry bar.</b> The next bar, the one that gets me in. For a buy, it has to trade above the signal bar's high. For a sell, below its low.</li>
-    </ul>
-  </section>
-</div>
-
-<section class="st-play" id="h2" aria-labelledby="h2-title">
-  <div class="st-phead">
-    <div>
-      <h2 id="h2-title">High 2 <span class="st-tag jr-mono st-buy">H2 · buy</span></h2>
-      <p>A trend continuation buy. A weak two-legged pullback in a bull trend ends, and the trend resumes.</p>
+    <table class="hw-mx">
+      <caption class="hw-vh">The four setups: bull and bear, pullback and failed counter-trend</caption>
+      <thead>
+        <tr><td></td><th scope="col">Pullback<span>The trend resumes</span></th><th scope="col">Failed counter-trend<span>The other side fails</span></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span>Bull</span></th>
+          <td><a href="#h2"><b>H2</b> <span class="hw-mx-dir">buy</span><span class="hw-mx-name">High 2 <span>· § 04</span></span>
+            <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="4,132 48,65 70,92 88,73 110,100 128,5"/></svg></a></td>
+          <td><a href="#fl2"><b>FL2</b> <span class="hw-mx-dir">buy</span><span class="hw-mx-name">Failed Low 2 <span>· § 05</span></span>
+            <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="5,132 44,76 60,93 74,64 99,77 119,3"/></svg></a></td>
+        </tr>
+        <tr>
+          <th scope="row"><span>Bear</span></th>
+          <td><a href="#l2"><b>L2</b> <span class="hw-mx-dir">sell</span><span class="hw-mx-name">Low 2 <span>· § 06</span></span>
+            <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="4,5 42,86 59,62 76,74 92,56 139,135"/></svg></a></td>
+          <td><a href="#fh2"><b>FH2</b> <span class="hw-mx-dir">sell</span><span class="hw-mx-name">Failed High 2 <span>· § 07</span></span>
+            <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="7,7 45,66 56,45 78,80 94,59 133,131"/></svg></a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="hw-mx-foot">
+      <p class="hw-mx-note">H2 / L2: the second leg of a pullback ends and the trend resumes. FH2 / FL2: the other side's entry fails, and I trade with the trend against them. These ideas come from Al Brooks' price action; I cover only the parts I use, in my own words.</p>
+      <div class="hw-legend">
+        <p class="ar-label">Legend</p>
+        <ul>
+          <li><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M14 4V36"/><rect x="7" y="10" width="14" height="20"/></svg><span><b>Signal bar.</b> The bar that sets up the trade. I wait for it to close before I act.</span></li>
+          <li><svg viewBox="0 0 28 40" aria-hidden="true"><path d="M2 12H26" class="dash"/><path d="M14 6V36"/><rect x="7" y="9" width="14" height="22" class="fill"/></svg><span><b>Entry bar.</b> The next bar, the one that gets me in. For a buy, it has to trade above the signal bar's high. For a sell, below its low.</span></li>
+        </ul>
+      </div>
     </div>
-    <figure class="st-sketch"><svg aria-label="Line sketch of a High 2: a move up, a two-legged pullback marked H1 and H2, then the trend resumes" role="img" viewBox="0 0 240 140"><rect fill="var(--long)" fill-opacity=".12" height="66" width="116" x="110" y="13"></rect><rect fill="var(--short)" fill-opacity=".18" height="25" width="116" x="110" y="79"></rect><line stroke="var(--muted)" stroke-width="1" x1="110" x2="226" y1="79" y2="79"></line><polyline fill="none" points="4,132 48,65 70,92 88,73 110,100 128,5" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline><text text-anchor="middle" x="88" y="64">H1</text><text text-anchor="end" x="104" y="114">H2</text></svg></figure>
   </div>
-  <div class="st-psplit">
-    <div class="shots" aria-label="Examples from my charts">
-      <figure><a href="{{ site.baseurl }}/assets/setups/h2-1.png"><img alt="A 5-minute chart of a bull channel with a High 2 buy marked after a two-legged pullback" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-1.png"/></a><figcaption>Bull channel. Weak two-legged pullback, then H2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/h2-2.png"><img alt="A 5-minute chart of a strong bull spike with High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-2.png"/></a><figcaption>Strong bull spike. H1 fails, then H2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/h2-3.png"><img alt="A 5-minute chart of a bull trend with a weak pullback to the EMA and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-3.png"/></a><figcaption>Weak pullback to the EMA. H1, then H2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/h2-4.png"><img alt="A 5-minute chart of a strong bull spike with a weak pullback and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-4.png"/></a><figcaption>Strong bull spike, weak pullback. H1, then H2.</figcaption></figure>
+</section>
+
+<div class="hw-side hw-side--bull">
+  <div class="ar-wrap hw-side-bar"><span class="ar-no">Bull side</span><span class="ar-label">Buys · H2 and FL2</span></div>
+
+<section class="hw-play hw-play--a" id="h2" aria-labelledby="h2-title">
+  <div class="ar-wrap">
+    <div class="hw-phead">
+      <span class="hw-code" aria-hidden="true">H2</span>
+      <div class="hw-ptitle">
+        <p class="ar-no">§ 04</p>
+        <h2 id="h2-title" class="ar-d2">High 2 <span class="hw-tag hw-buy">H2 · buy</span></h2>
+        <p class="hw-sum">A trend continuation buy. A weak two-legged pullback in a bull trend ends, and the trend resumes.</p>
+      </div>
     </div>
-    <div>
-      <ol class="st-steps">
-        <li><span class="k">1 Trend</span><span><b>Bull trend.</b> Price shows the structure and character of a bull trend.</span></li>
-        <li><span class="k">2 Pullback</span><span><b>Weak, two legs.</b> The pullback is shallow and comes in two legs.</span></li>
-        <li><span class="k">3 H1</span><span><b>High 1.</b> The first attempt to resume the trend fails.</span></li>
-        <li><span class="k">4 H2</span><span><b>High 2.</b> The second attempt. Entry above the signal bar's high.</span></li>
-        <li><span class="k">5 Stop</span><span><b>Stop.</b> Under the pullback low.</span></li>
-      </ol>
-      <div class="st-why">
+    <div class="hw-study">
+      <figure class="hw-fig ar-plate">
+        <div class="ar-plate-bar"><span><b>Fig. 04</b> · High 2, step by step</span><span>Drawing, not a real session</span></div>
+        <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a High 2 forming: a bull trend, a weak two-legged pullback, a High 1 that fails, a High 2 signal bar with the entry above its high, and the stop under the pullback low. The trend resumes.">
+<path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
+<g class="hw-st" data-s="1"><path class="hw-trend" d="M50 345.7L270 110"/></g>
+<g class="hw-st" data-s="2"><rect class="hw-zone" x="255" y="95" width="156" height="75"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M60 295V335"/><rect x="53" y="300" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M86 265V305"/><rect x="79" y="270" width="14" height="30"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M112 240V280"/><rect x="105" y="245" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M138 205V250"/><rect x="131" y="210" width="14" height="35"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M164 185V225"/><rect x="157" y="195" width="14" height="15"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M190 155V200"/><rect x="183" y="160" width="14" height="35"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M216 125V170"/><rect x="209" y="130" width="14" height="30"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M242 95V140"/><rect x="235" y="100" width="14" height="30"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M268 95V125"/><rect x="261" y="100" width="14" height="20"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M294 115V145"/><rect x="287" y="120" width="14" height="20"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M320 120V145"/><rect x="313" y="125" width="14" height="15"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M346 117.5V150"/><rect x="339" y="125" width="14" height="20"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M372 140V165"/><rect x="365" y="145" width="14" height="15"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M398 140V170"/><rect x="391" y="142.5" width="14" height="17.5"/></g>
+<g class="hw-c hw-up" data-s="4"><path d="M424 115V145"/><rect x="417" y="117.5" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="5"><path d="M450 90V120"/><rect x="443" y="95" width="14" height="22.5"/></g>
+<g class="hw-st" data-s="2"><path class="hw-swing" d="M242 95L294 145L346 117.5L398 170"/><path class="hw-dim" d="M612 95V170M606 95H618M606 170H618"/><text class="hw-t hw-t-dim" x="630" y="132.5" text-anchor="middle" transform="rotate(-90 630 132.5)"><tspan x="630" dy="0.35em">Weak, two legs</tspan></text></g>
+<g class="hw-ann" data-s="2"><text class="hw-t" x="268" y="78" text-anchor="middle"><tspan x="268" dy="0.35em">Leg 1</tspan></text></g>
+<g class="hw-ann" data-s="2"><text class="hw-t" x="372" y="78" text-anchor="middle"><tspan x="372" dy="0.35em">Leg 2</tspan></text></g>
+<rect class="hw-mark" data-s="3" x="309" y="114" width="22" height="37"/>
+<g class="hw-ann" data-s="3"><path class="hw-lead" d="M310 58L319 112"/><circle class="hw-dot" cx="319" cy="112" r="2.5"/><text class="hw-t" x="306" y="46" text-anchor="middle"><tspan x="306" dy="0.35em">H1 · fails</tspan></text></g>
+<rect class="hw-mark hw-mark-sig" data-s="4" x="387" y="134" width="22" height="42"/>
+<g class="hw-st" data-s="4"><path class="hw-entry" d="M391 138.75H600"/></g>
+<g class="hw-ann" data-s="4"><path class="hw-lead" d="M398 227L398 179"/><circle class="hw-dot" cx="398" cy="179" r="2.5"/><text class="hw-t" x="398" y="240" text-anchor="middle"><tspan x="398" dy="0.35em">H2 · signal bar</tspan></text></g>
+<g class="hw-ann" data-s="4"><text class="hw-t" x="604" y="108" text-anchor="end"><tspan x="604" dy="-0.25em">Entry above</tspan><tspan x="604" dy="1.2em">its high</tspan></text></g>
+<g class="hw-st" data-s="5"><path class="hw-stop" d="M405 177.5H600"/></g>
+<g class="hw-ann" data-s="5"><text class="hw-t" x="420" y="196" text-anchor="start"><tspan x="420" dy="0.35em">Stop under low</tspan></text></g>
+<g class="hw-ann" data-s="5"><text class="hw-t" x="470" y="52" text-anchor="middle"><tspan x="470" dy="0.35em">Trend resumes</tspan></text></g>
+<g class="hw-ann" data-s="1"><path class="hw-lead" d="M84 152L136 200"/><circle class="hw-dot" cx="136" cy="200" r="2.5"/><text class="hw-t" x="44" y="140" text-anchor="start"><tspan x="44" dy="0.35em">Bull trend</tspan></text></g>
+</svg>
+      </figure>
+      <div class="hw-seq">
+        <p class="ar-label">The sequence</p>
+        <ol class="hw-steps">
+          <li><span class="k">1 Trend</span><span><b>Bull trend.</b> Price shows the structure and character of a bull trend.</span></li>
+          <li><span class="k">2 Pullback</span><span><b>Weak, two legs.</b> The pullback is shallow and comes in two legs.</span></li>
+          <li><span class="k">3 H1</span><span><b>High 1.</b> The first attempt to resume the trend fails.</span></li>
+          <li><span class="k">4 H2</span><span><b>High 2.</b> The second attempt. Entry above the signal bar's high.</span></li>
+          <li><span class="k">5 Stop</span><span><b>Stop.</b> Under the pullback low.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="hw-ev">
+      <div class="hw-why">
         <h3>Why I take it</h3>
         <p>This is a trend continuation trade. The trend is already up, and the pullback is weak.</p>
-        <p><strong>A High 2 works because the market tried to resume the trend once, failed, tried again, and is now showing that the trend is still strong enough to continue.</strong></p>
+        <p class="hw-q"><strong>A High 2 works because the market tried to resume the trend once, failed, tried again, and is now showing that the trend is still strong enough to continue.</strong></p>
         <p>That is why I take it. I am buying a pullback in a bull trend, not picking a bottom. The odds favor the trend continuing.</p>
       </div>
-      <p class="st-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      <div class="hw-plates">
+        <div class="shots hw-shots" aria-label="Examples from my charts">
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-1.png"><img alt="A 5-minute chart of a bull channel with a High 2 buy marked after a two-legged pullback" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-1.png" width="813" height="830"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.1</b> <span>Bull channel. Weak two-legged pullback, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-2.png"><img alt="A 5-minute chart of a strong bull spike with High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-2.png" width="550" height="572"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.2</b> <span>Strong bull spike. H1 fails, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-3.png"><img alt="A 5-minute chart of a bull trend with a weak pullback to the EMA and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-3.png" width="869" height="640"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.3</b> <span>Weak pullback to the EMA. H1, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-4.png"><img alt="A 5-minute chart of a strong bull spike with a weak pullback and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-4.png" width="788" height="677"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.4</b> <span>Strong bull spike, weak pullback. H1, then H2.</span></figcaption></figure>
+        </div>
+        <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="st-play" id="fl2" aria-labelledby="fl2-title">
-  <div class="st-phead">
-    <div>
-      <h2 id="fl2-title">Failed Low 2 <span class="st-tag jr-mono st-buy">FL2 · buy</span></h2>
-      <p>A buy in a bull trend. The bears try twice to reverse it, and fail twice.</p>
+<section class="hw-play hw-play--b" id="fl2" aria-labelledby="fl2-title">
+  <div class="ar-wrap">
+    <div class="hw-phead">
+      <span class="hw-code" aria-hidden="true">FL2</span>
+      <div class="hw-ptitle">
+        <p class="ar-no">§ 05</p>
+        <h2 id="fl2-title" class="ar-d2">Failed Low 2 <span class="hw-tag hw-buy">FL2 · buy</span></h2>
+        <p class="hw-sum">A buy in a bull trend. The bears try twice to reverse it, and fail twice.</p>
+      </div>
     </div>
-    <figure class="st-sketch"><svg aria-label="Line sketch of a Failed Low 2: a move up with two small dips marked FL1 and FL2, then the trend continues" role="img" viewBox="0 0 240 140"><rect fill="var(--long)" fill-opacity=".12" height="47" width="129" x="99" y="18"></rect><rect fill="var(--short)" fill-opacity=".18" height="14" width="129" x="99" y="65"></rect><line stroke="var(--muted)" stroke-width="1" x1="99" x2="228" y1="65" y2="65"></line><polyline fill="none" points="5,132 44,76 60,93 74,64 99,77 119,3" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline><text text-anchor="middle" x="60" y="107">FL1</text><text text-anchor="end" x="96" y="92">FL2</text></svg></figure>
-  </div>
-  <div class="st-psplit">
-    <div class="shots" aria-label="Examples from my charts">
-      <figure><a href="{{ site.baseurl }}/assets/setups/fl2-1.png"><img alt="A 5-minute chart of a strong bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-1.png"/></a><figcaption>Strong bull trend. FL1 fails, then FL2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/fl2-2.png"><img alt="A 5-minute chart of a bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-2.png"/></a><figcaption>Bull trend, always in long. FL1, then FL2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/fl2-3.png"><img alt="A 5-minute chart of a strong bull trend with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-3.png"/></a><figcaption>Strong bull trend. FL1 fails, then FL2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/fl2-4.png"><img alt="A 5-minute chart of a tight bull channel with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-4.png"/></a><figcaption>Tight bull channel. FL1 fails, then FL2.</figcaption></figure>
+    <div class="hw-study">
+      <figure class="hw-fig ar-plate">
+        <div class="ar-plate-bar"><span><b>Fig. 05</b> · Failed Low 2, step by step</span><span>Drawing, not a real session</span></div>
+        <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a Failed Low 2 forming: a bull trend, a first attempt down that fails, a second attempt down that fails too, the entry above the signal bar high, and the stop under the pullback low. The trend continues.">
+<path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
+<g class="hw-st" data-s="1"><path class="hw-trend" d="M50 356L250 138"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M60 305V345"/><rect x="53" y="310" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M86 275V315"/><rect x="79" y="280" width="14" height="30"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M112 250V285"/><rect x="105" y="255" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M138 220V260"/><rect x="131" y="225" width="14" height="30"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M164 195V230"/><rect x="157" y="200" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M190 165V205"/><rect x="183" y="170" width="14" height="30"/></g>
+<g class="hw-c hw-up" data-s="1"><path d="M216 140V175"/><rect x="209" y="145" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M242 140V165"/><rect x="235" y="145" width="14" height="15"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M268 145V170"/><rect x="261" y="147.5" width="14" height="12.5"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M294 125V150"/><rect x="287" y="130" width="14" height="17.5"/></g>
+<g class="hw-c hw-dn" data-s="3"><path d="M320 125V150"/><rect x="313" y="130" width="14" height="17.5"/></g>
+<g class="hw-c hw-up" data-s="3"><path d="M346 132.5V157.5"/><rect x="339" y="135" width="14" height="12.5"/></g>
+<g class="hw-c hw-up" data-s="3"><path d="M372 105V137.5"/><rect x="365" y="110" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="4"><path d="M398 85V115"/><rect x="391" y="90" width="14" height="20"/></g>
+<g class="hw-c hw-up" data-s="4"><path d="M424 65V95"/><rect x="417" y="70" width="14" height="20"/></g>
+<g class="hw-st" data-s="2"><path class="hw-other" d="M235 165H282"/></g>
+<g class="hw-st" data-s="3"><path class="hw-other" d="M313 150H360"/></g>
+<rect class="hw-mark" data-s="2" x="257" y="141" width="22" height="35"/>
+<g class="hw-ann" data-s="2"><path class="hw-lead" d="M268 222L268 178"/><circle class="hw-dot" cx="268" cy="178" r="2.5"/><text class="hw-t" x="268" y="234" text-anchor="middle"><tspan x="268" dy="0.35em">FL1 · fails</tspan></text></g>
+<rect class="hw-mark hw-mark-sig" data-s="3" x="335" y="126.5" width="22" height="37"/>
+<g class="hw-st" data-s="3"><path class="hw-entry" d="M339 131.25H600"/></g>
+<g class="hw-ann" data-s="3"><path class="hw-lead" d="M352 224L346 165"/><circle class="hw-dot" cx="346" cy="165" r="2.5"/><text class="hw-t" x="356" y="236" text-anchor="start"><tspan x="356" dy="0.35em">FL2 · fails too</tspan></text></g>
+<g class="hw-ann" data-s="3"><text class="hw-t" x="600" y="104" text-anchor="end"><tspan x="600" dy="-0.25em">Entry above</tspan><tspan x="600" dy="1.2em">its high</tspan></text></g>
+<g class="hw-st" data-s="4"><path class="hw-stop" d="M362 172.5H600"/></g>
+<g class="hw-ann" data-s="4"><text class="hw-t" x="600" y="194" text-anchor="end"><tspan x="600" dy="0.35em">Stop under low</tspan></text></g>
+<g class="hw-ann" data-s="4"><text class="hw-t" x="420" y="40" text-anchor="middle"><tspan x="420" dy="0.35em">Trend continues</tspan></text></g>
+<g class="hw-ann" data-s="1"><path class="hw-lead" d="M84 132L136 214"/><circle class="hw-dot" cx="136" cy="214" r="2.5"/><text class="hw-t" x="40" y="108" text-anchor="start"><tspan x="40" dy="-0.25em">Bull trend</tspan><tspan x="40" dy="1.2em">always in long</tspan></text></g>
+</svg>
+      </figure>
+      <div class="hw-seq">
+        <p class="ar-label">The sequence</p>
+        <ol class="hw-steps">
+          <li><span class="k">1 Trend</span><span><b>Bull trend.</b> Price shows signs of a bull trend. Always in long.</span></li>
+          <li><span class="k">2 FL1</span><span><b>Failed Low 1.</b> The first attempt down fails.</span></li>
+          <li><span class="k">3 FL2</span><span><b>Failed Low 2.</b> The second attempt fails too. Entry above the signal bar's high.</span></li>
+          <li><span class="k">4 Stop</span><span><b>Stop.</b> Under the pullback low.</span></li>
+        </ol>
+      </div>
     </div>
-    <div>
-      <ol class="st-steps">
-        <li><span class="k">1 Trend</span><span><b>Bull trend.</b> Price shows signs of a bull trend. Always in long.</span></li>
-        <li><span class="k">2 FL1</span><span><b>Failed Low 1.</b> The first attempt down fails.</span></li>
-        <li><span class="k">3 FL2</span><span><b>Failed Low 2.</b> The second attempt fails too. Entry above the signal bar's high.</span></li>
-        <li><span class="k">4 Stop</span><span><b>Stop.</b> Under the pullback low.</span></li>
-      </ol>
-      <div class="st-why">
+    <div class="hw-ev">
+      <div class="hw-why">
         <h3>Why I take it</h3>
         <p>In a bull trend the market is always in long. Every pullback is the bears trying to reverse it.</p>
-        <p><strong>A Failed Low 2 means the bears tried twice and failed twice. After two failures, most bears give up. They buy back their shorts, and bulls who were waiting buy the pullback. Both sides are buying at the same time.</strong></p>
+        <p class="hw-q"><strong>A Failed Low 2 means the bears tried twice and failed twice. After two failures, most bears give up. They buy back their shorts, and bulls who were waiting buy the pullback. Both sides are buying at the same time.</strong></p>
         <p>That is why I take it. I am not guessing at a reversal. I am trading with the trend, after the other side has shown twice that it cannot stop it. The odds favor the trend continuing.</p>
       </div>
-      <p class="st-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      <div class="hw-plates">
+        <div class="shots hw-shots" aria-label="Examples from my charts">
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-1.png"><img alt="A 5-minute chart of a strong bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-1.png" width="785" height="580"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.1</b> <span>Strong bull trend. FL1 fails, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-2.png"><img alt="A 5-minute chart of a bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-2.png" width="651" height="633"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.2</b> <span>Bull trend, always in long. FL1, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-3.png"><img alt="A 5-minute chart of a strong bull trend with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-3.png" width="605" height="554"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.3</b> <span>Strong bull trend. FL1 fails, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-4.png"><img alt="A 5-minute chart of a tight bull channel with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-4.png" width="620" height="631"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.4</b> <span>Tight bull channel. FL1 fails, then FL2.</span></figcaption></figure>
+        </div>
+        <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      </div>
     </div>
   </div>
 </section>
+</div>
 
-<section class="st-play" id="l2" aria-labelledby="l2-title">
-  <div class="st-phead">
-    <div>
-      <h2 id="l2-title">Low 2 <span class="st-tag jr-mono st-sell">L2 · sell</span></h2>
-      <p>A trend continuation sell. A weak two-legged rally in a bear trend ends, and the trend resumes down.</p>
+<div class="hw-side hw-side--bear ar-env-carbon">
+  <div class="ar-wrap hw-side-bar"><span class="ar-no">Bear side</span><span class="ar-label">Sells · L2 and FH2</span></div>
+
+<section class="hw-play hw-play--a" id="l2" aria-labelledby="l2-title">
+  <div class="ar-wrap">
+    <div class="hw-phead">
+      <span class="hw-code" aria-hidden="true">L2</span>
+      <div class="hw-ptitle">
+        <p class="ar-no">§ 06</p>
+        <h2 id="l2-title" class="ar-d2">Low 2 <span class="hw-tag hw-sell">L2 · sell</span></h2>
+        <p class="hw-sum">A trend continuation sell. A weak two-legged rally in a bear trend ends, and the trend resumes down.</p>
+      </div>
     </div>
-    <figure class="st-sketch"><svg aria-label="Line sketch of a Low 2: a move down, a weak two-legged rally marked L1 and L2, then the trend resumes down" role="img" viewBox="0 0 240 140"><rect fill="var(--short)" fill-opacity=".18" height="19" width="148" x="88" y="53"></rect><rect fill="var(--long)" fill-opacity=".12" height="54" width="148" x="88" y="72"></rect><line stroke="var(--muted)" stroke-width="1" x1="88" x2="236" y1="72" y2="72"></line><polyline fill="none" points="4,5 42,86 59,62 76,74 92,56 139,135" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline><text text-anchor="middle" x="59" y="53">L1</text><text text-anchor="start" x="100" y="66">L2</text></svg></figure>
-  </div>
-  <div class="st-psplit">
-    <div class="shots" aria-label="Examples from my charts">
-      <figure><a href="{{ site.baseurl }}/assets/setups/l2-1.png"><img alt="A 5-minute chart of a bear trend with a weak pullback to the EMA and Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-1.png"/></a><figcaption>Weak pullback to the EMA. L1, then L2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/l2-2.png"><img alt="A 5-minute chart of a strong bear spike with Low 1 and Low 2 marked near the EMA" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-2.png"/></a><figcaption>Strong bear spike. L1, then L2 at the EMA.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/l2-3.png"><img alt="A 5-minute chart of a bear trend with Low 1 and Low 2 marked after a breakout" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-3.png"/></a><figcaption>Bear trend after a breakout. L1, then L2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/l2-4.png"><img alt="A 5-minute chart of a broad bear channel with Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-4.png"/></a><figcaption>Broad bear channel. L1, then L2 at the EMA.</figcaption></figure>
+    <div class="hw-study">
+      <figure class="hw-fig ar-plate">
+        <div class="ar-plate-bar"><span><b>Fig. 06</b> · Low 2, step by step</span><span>Drawing, not a real session</span></div>
+        <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a Low 2 forming: a bear trend, a weak two-legged rally, a Low 1 that fails, a Low 2 signal bar with the entry below its low, and the stop above the rally high. The trend resumes down.">
+<path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
+<g class="hw-st" data-s="1"><path class="hw-trend" d="M50 54.3L270 290"/></g>
+<g class="hw-st" data-s="2"><rect class="hw-zone" x="255" y="230" width="156" height="75"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M60 65V105"/><rect x="53" y="75" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M86 95V135"/><rect x="79" y="100" width="14" height="30"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M112 120V160"/><rect x="105" y="130" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M138 150V195"/><rect x="131" y="155" width="14" height="35"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M164 175V215"/><rect x="157" y="190" width="14" height="15"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M190 200V245"/><rect x="183" y="205" width="14" height="35"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M216 230V275"/><rect x="209" y="240" width="14" height="30"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M242 260V305"/><rect x="235" y="270" width="14" height="30"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M268 275V305"/><rect x="261" y="280" width="14" height="20"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M294 255V285"/><rect x="287" y="260" width="14" height="20"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M320 255V280"/><rect x="313" y="260" width="14" height="15"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M346 250V282.5"/><rect x="339" y="255" width="14" height="20"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M372 235V260"/><rect x="365" y="240" width="14" height="15"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M398 230V260"/><rect x="391" y="240" width="14" height="17.5"/></g>
+<g class="hw-c hw-dn" data-s="4"><path d="M424 255V285"/><rect x="417" y="257.5" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="5"><path d="M450 280V310"/><rect x="443" y="282.5" width="14" height="22.5"/></g>
+<g class="hw-st" data-s="2"><path class="hw-swing" d="M242 305L294 255L346 282.5L398 230"/><path class="hw-dim" d="M612 305V230M606 305H618M606 230H618"/><text class="hw-t hw-t-dim" x="630" y="267.5" text-anchor="middle" transform="rotate(-90 630 267.5)"><tspan x="630" dy="0.35em">Weak, two legs</tspan></text></g>
+<g class="hw-ann" data-s="2"><text class="hw-t" x="268" y="322" text-anchor="middle"><tspan x="268" dy="0.35em">Leg 1</tspan></text></g>
+<g class="hw-ann" data-s="2"><text class="hw-t" x="372" y="322" text-anchor="middle"><tspan x="372" dy="0.35em">Leg 2</tspan></text></g>
+<rect class="hw-mark" data-s="3" x="309" y="249" width="22" height="37"/>
+<g class="hw-ann" data-s="3"><path class="hw-lead" d="M310 342L319 288"/><circle class="hw-dot" cx="319" cy="288" r="2.5"/><text class="hw-t" x="306" y="354" text-anchor="middle"><tspan x="306" dy="0.35em">L1 · fails</tspan></text></g>
+<rect class="hw-mark hw-mark-sig" data-s="4" x="387" y="224" width="22" height="42"/>
+<g class="hw-st" data-s="4"><path class="hw-entry" d="M391 261.25H600"/></g>
+<g class="hw-ann" data-s="4"><path class="hw-lead" d="M398 173L398 221"/><circle class="hw-dot" cx="398" cy="221" r="2.5"/><text class="hw-t" x="398" y="160" text-anchor="middle"><tspan x="398" dy="0.35em">L2 · signal bar</tspan></text></g>
+<g class="hw-ann" data-s="4"><text class="hw-t" x="604" y="292" text-anchor="end"><tspan x="604" dy="-0.25em">Entry below</tspan><tspan x="604" dy="1.2em">its low</tspan></text></g>
+<g class="hw-st" data-s="5"><path class="hw-stop" d="M405 222.5H600"/></g>
+<g class="hw-ann" data-s="5"><text class="hw-t" x="420" y="204" text-anchor="start"><tspan x="420" dy="0.35em">Stop above high</tspan></text></g>
+<g class="hw-ann" data-s="5"><text class="hw-t" x="470" y="348" text-anchor="middle"><tspan x="470" dy="0.35em">Trend resumes</tspan></text></g>
+<g class="hw-ann" data-s="1"><path class="hw-lead" d="M84 248L136 200"/><circle class="hw-dot" cx="136" cy="200" r="2.5"/><text class="hw-t" x="44" y="260" text-anchor="start"><tspan x="44" dy="0.35em">Bear trend</tspan></text></g>
+</svg>
+      </figure>
+      <div class="hw-seq">
+        <p class="ar-label">The sequence</p>
+        <ol class="hw-steps">
+          <li><span class="k">1 Trend</span><span><b>Bear trend.</b> Price shows the structure and character of a bear trend. Always in short.</span></li>
+          <li><span class="k">2 Rally</span><span><b>Weak, two legs.</b> The rally is shallow and comes in two legs, like a bear flag.</span></li>
+          <li><span class="k">3 L1</span><span><b>Low 1.</b> The first attempt to resume the trend down fails.</span></li>
+          <li><span class="k">4 L2</span><span><b>Low 2.</b> The second attempt. Entry below the signal bar's low.</span></li>
+          <li><span class="k">5 Stop</span><span><b>Stop.</b> Above the rally high.</span></li>
+        </ol>
+      </div>
     </div>
-    <div>
-      <ol class="st-steps">
-        <li><span class="k">1 Trend</span><span><b>Bear trend.</b> Price shows the structure and character of a bear trend. Always in short.</span></li>
-        <li><span class="k">2 Rally</span><span><b>Weak, two legs.</b> The rally is shallow and comes in two legs, like a bear flag.</span></li>
-        <li><span class="k">3 L1</span><span><b>Low 1.</b> The first attempt to resume the trend down fails.</span></li>
-        <li><span class="k">4 L2</span><span><b>Low 2.</b> The second attempt. Entry below the signal bar's low.</span></li>
-        <li><span class="k">5 Stop</span><span><b>Stop.</b> Above the rally high.</span></li>
-      </ol>
-      <div class="st-why">
+    <div class="hw-ev">
+      <div class="hw-why">
         <h3>Why I take it</h3>
         <p>This is a trend continuation trade, the mirror of the High 2. Think of it as a bear flag forming inside a bear trend.</p>
-        <p><strong>A Low 2 works because the market attempts to rally, fails to reverse the bear trend, and gives sellers another opportunity to push price lower.</strong></p>
+        <p class="hw-q"><strong>A Low 2 works because the market attempts to rally, fails to reverse the bear trend, and gives sellers another opportunity to push price lower.</strong></p>
         <p>That is why I take it. I am selling a rally in a bear trend, not picking a top. The odds favor the trend continuing.</p>
       </div>
-      <p class="st-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      <div class="hw-plates">
+        <div class="shots hw-shots" aria-label="Examples from my charts">
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-1.png"><img alt="A 5-minute chart of a bear trend with a weak pullback to the EMA and Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-1.png" width="826" height="717"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.1</b> <span>Weak pullback to the EMA. L1, then L2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-2.png"><img alt="A 5-minute chart of a strong bear spike with Low 1 and Low 2 marked near the EMA" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-2.png" width="734" height="683"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.2</b> <span>Strong bear spike. L1, then L2 at the EMA.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-3.png"><img alt="A 5-minute chart of a bear trend with Low 1 and Low 2 marked after a breakout" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-3.png" width="835" height="691"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.3</b> <span>Bear trend after a breakout. L1, then L2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-4.png"><img alt="A 5-minute chart of a broad bear channel with Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-4.png" width="735" height="557"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.4</b> <span>Broad bear channel. L1, then L2 at the EMA.</span></figcaption></figure>
+        </div>
+        <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="st-play" id="fh2" aria-labelledby="fh2-title">
-  <div class="st-phead">
-    <div>
-      <h2 id="fh2-title">Failed High 2 <span class="st-tag jr-mono st-sell">FH2 · sell</span></h2>
-      <p>A sell in a bear trend. The bulls try twice to push price up, and fail twice.</p>
+<section class="hw-play hw-play--b" id="fh2" aria-labelledby="fh2-title">
+  <div class="ar-wrap">
+    <div class="hw-phead">
+      <span class="hw-code" aria-hidden="true">FH2</span>
+      <div class="hw-ptitle">
+        <p class="ar-no">§ 07</p>
+        <h2 id="fh2-title" class="ar-d2">Failed High 2 <span class="hw-tag hw-sell">FH2 · sell</span></h2>
+        <p class="hw-sum">A sell in a bear trend. The bulls try twice to push price up, and fail twice.</p>
+      </div>
     </div>
-    <figure class="st-sketch"><svg aria-label="Line sketch of a Failed High 2: a move down with two small bounces marked FH1 and FH2, then the trend continues down" role="img" viewBox="0 0 240 140"><rect fill="var(--short)" fill-opacity=".18" height="17" width="115" x="91" y="57"></rect><rect fill="var(--long)" fill-opacity=".12" height="51" width="115" x="91" y="74"></rect><line stroke="var(--muted)" stroke-width="1" x1="91" x2="206" y1="74" y2="74"></line><polyline fill="none" points="7,7 45,66 56,45 78,80 94,59 133,131" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline><text text-anchor="middle" x="56" y="38">FH1</text><text text-anchor="start" x="100" y="52">FH2</text></svg></figure>
-  </div>
-  <div class="st-psplit">
-    <div class="shots" aria-label="Examples from my charts">
-      <figure><a href="{{ site.baseurl }}/assets/setups/fh2-1.png"><img alt="A 5-minute chart of a bear trend under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-1.png"/></a><figcaption>Bear trend under the EMA. FH1, then FH2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/fh2-2.png"><img alt="A 5-minute chart of a strong bear reversal with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-2.png"/></a><figcaption>Strong bear reversal. FH1 fails, then FH2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/fh2-3.png"><img alt="A 5-minute chart of a strong bear breakout with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-3.png"/></a><figcaption>Strong bear breakout. FH1, then FH2.</figcaption></figure>
-      <figure><a href="{{ site.baseurl }}/assets/setups/fh2-4.png"><img alt="A 5-minute chart of a tight bear channel under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-4.png"/></a><figcaption>Tight bear channel under the EMA. FH1, then FH2.</figcaption></figure>
+    <div class="hw-study">
+      <figure class="hw-fig ar-plate">
+        <div class="ar-plate-bar"><span><b>Fig. 07</b> · Failed High 2, step by step</span><span>Drawing, not a real session</span></div>
+        <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a Failed High 2 forming: a bear trend, a first attempt up that fails, a second attempt up that fails too, the entry below the signal bar low, and the stop above the bounce high. The trend continues down.">
+<path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
+<g class="hw-st" data-s="1"><path class="hw-trend" d="M50 44L250 262"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M60 55V95"/><rect x="53" y="65" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M86 85V125"/><rect x="79" y="90" width="14" height="30"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M112 115V150"/><rect x="105" y="120" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M138 140V180"/><rect x="131" y="145" width="14" height="30"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M164 170V205"/><rect x="157" y="175" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M190 195V235"/><rect x="183" y="200" width="14" height="30"/></g>
+<g class="hw-c hw-dn" data-s="1"><path d="M216 225V260"/><rect x="209" y="230" width="14" height="25"/></g>
+<g class="hw-c hw-up" data-s="2"><path d="M242 235V260"/><rect x="235" y="240" width="14" height="15"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M268 230V255"/><rect x="261" y="240" width="14" height="12.5"/></g>
+<g class="hw-c hw-dn" data-s="2"><path d="M294 250V275"/><rect x="287" y="252.5" width="14" height="17.5"/></g>
+<g class="hw-c hw-up" data-s="3"><path d="M320 250V275"/><rect x="313" y="252.5" width="14" height="17.5"/></g>
+<g class="hw-c hw-dn" data-s="3"><path d="M346 242.5V267.5"/><rect x="339" y="252.5" width="14" height="12.5"/></g>
+<g class="hw-c hw-dn" data-s="3"><path d="M372 262.5V295"/><rect x="365" y="265" width="14" height="25"/></g>
+<g class="hw-c hw-dn" data-s="4"><path d="M398 285V315"/><rect x="391" y="290" width="14" height="20"/></g>
+<g class="hw-c hw-dn" data-s="4"><path d="M424 305V335"/><rect x="417" y="310" width="14" height="20"/></g>
+<g class="hw-st" data-s="2"><path class="hw-other" d="M235 235H282"/></g>
+<g class="hw-st" data-s="3"><path class="hw-other" d="M313 250H360"/></g>
+<rect class="hw-mark" data-s="2" x="257" y="224" width="22" height="35"/>
+<g class="hw-ann" data-s="2"><path class="hw-lead" d="M268 178L268 222"/><circle class="hw-dot" cx="268" cy="222" r="2.5"/><text class="hw-t" x="268" y="166" text-anchor="middle"><tspan x="268" dy="0.35em">FH1 · fails</tspan></text></g>
+<rect class="hw-mark hw-mark-sig" data-s="3" x="335" y="236.5" width="22" height="37"/>
+<g class="hw-st" data-s="3"><path class="hw-entry" d="M339 268.75H600"/></g>
+<g class="hw-ann" data-s="3"><path class="hw-lead" d="M352 176L346 235"/><circle class="hw-dot" cx="346" cy="235" r="2.5"/><text class="hw-t" x="356" y="164" text-anchor="start"><tspan x="356" dy="0.35em">FH2 · fails too</tspan></text></g>
+<g class="hw-ann" data-s="3"><text class="hw-t" x="600" y="296" text-anchor="end"><tspan x="600" dy="-0.25em">Entry below</tspan><tspan x="600" dy="1.2em">its low</tspan></text></g>
+<g class="hw-st" data-s="4"><path class="hw-stop" d="M362 227.5H600"/></g>
+<g class="hw-ann" data-s="4"><text class="hw-t" x="600" y="206" text-anchor="end"><tspan x="600" dy="0.35em">Stop above high</tspan></text></g>
+<g class="hw-ann" data-s="4"><text class="hw-t" x="420" y="360" text-anchor="middle"><tspan x="420" dy="0.35em">Trend continues</tspan></text></g>
+<g class="hw-ann" data-s="1"><path class="hw-lead" d="M84 268L136 186"/><circle class="hw-dot" cx="136" cy="186" r="2.5"/><text class="hw-t" x="40" y="292" text-anchor="start"><tspan x="40" dy="-0.25em">Bear trend</tspan><tspan x="40" dy="1.2em">always in short</tspan></text></g>
+</svg>
+      </figure>
+      <div class="hw-seq">
+        <p class="ar-label">The sequence</p>
+        <ol class="hw-steps">
+          <li><span class="k">1 Trend</span><span><b>Bear trend.</b> Price shows signs of a bear trend. Always in short.</span></li>
+          <li><span class="k">2 FH1</span><span><b>Failed High 1.</b> The first attempt up fails.</span></li>
+          <li><span class="k">3 FH2</span><span><b>Failed High 2.</b> The second attempt fails too. Entry below the signal bar's low.</span></li>
+          <li><span class="k">4 Stop</span><span><b>Stop.</b> Above the bounce high.</span></li>
+        </ol>
+      </div>
     </div>
-    <div>
-      <ol class="st-steps">
-        <li><span class="k">1 Trend</span><span><b>Bear trend.</b> Price shows signs of a bear trend. Always in short.</span></li>
-        <li><span class="k">2 FH1</span><span><b>Failed High 1.</b> The first attempt up fails.</span></li>
-        <li><span class="k">3 FH2</span><span><b>Failed High 2.</b> The second attempt fails too. Entry below the signal bar's low.</span></li>
-        <li><span class="k">4 Stop</span><span><b>Stop.</b> Above the bounce high.</span></li>
-      </ol>
-      <div class="st-why">
+    <div class="hw-ev">
+      <div class="hw-why">
         <h3>Why I take it</h3>
-        <p><strong>A Failed High 2 happens when buyers try to push price higher and the setup fails to produce the expected move up. Price fails to rally and reverses down instead.</strong></p>
+        <p class="hw-q"><strong>A Failed High 2 happens when buyers try to push price higher and the setup fails to produce the expected move up. Price fails to rally and reverses down instead.</strong></p>
         <p>Two groups then sell at the same time: bears who see that the bull setup failed and enter short, and bulls who bought and are now forced to exit.</p>
         <p>That is why I take it. The odds favor the trend continuing.</p>
       </div>
-      <p class="st-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      <div class="hw-plates">
+        <div class="shots hw-shots" aria-label="Examples from my charts">
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-1.png"><img alt="A 5-minute chart of a bear trend under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-1.png" width="700" height="832"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.1</b> <span>Bear trend under the EMA. FH1, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-2.png"><img alt="A 5-minute chart of a strong bear reversal with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-2.png" width="598" height="680"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.2</b> <span>Strong bear reversal. FH1 fails, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-3.png"><img alt="A 5-minute chart of a strong bear breakout with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-3.png" width="627" height="705"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.3</b> <span>Strong bear breakout. FH1, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-4.png"><img alt="A 5-minute chart of a tight bear channel under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-4.png" width="654" height="679"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.4</b> <span>Tight bear channel under the EMA. FH1, then FH2.</span></figcaption></figure>
+        </div>
+        <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
+      </div>
     </div>
   </div>
 </section>
+</div>
+
+<script>
+/* Step-by-step drawings. Without this script every drawing shows complete. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.is-how .hw-fig').forEach(function (fig, f) {
+    var svg = fig.querySelector('svg'), sec = fig.closest('section');
+    var parts = svg.querySelectorAll('[data-s]'), lis = sec.querySelectorAll('.hw-steps li');
+    var n = lis.length, at = 1, name = sec.querySelector('h2').firstChild.textContent.trim();
+    if (!n) return;
+    var ctl = document.createElement('div');
+    ctl.className = 'hw-ctl';
+    ctl.setAttribute('role', 'group');
+    ctl.setAttribute('aria-label', 'Step through the ' + name + ' drawing');
+    var prev = btn('hw-ctl-pv', '<span aria-hidden="true">←</span> Previous');
+    ctl.appendChild(prev);
+    var nums = document.createElement('div'); nums.className = 'hw-ctl-nums';
+    var bs = [];
+    lis.forEach(function (li, i) {
+      var k = li.querySelector('.k'), b = btn('hw-ctl-n', String(i + 1));
+      b.setAttribute('aria-label', 'Step ' + k.textContent);
+      b.addEventListener('click', function () { go(i + 1); });
+      bs.push(b); nums.appendChild(b);
+    });
+    ctl.appendChild(nums);
+    var next = btn('hw-ctl-nx', 'Next <span aria-hidden="true">→</span>');
+    ctl.appendChild(next);
+    var live = document.createElement('p');
+    live.className = 'hw-live';
+    fig.appendChild(ctl); fig.appendChild(live);
+    prev.addEventListener('click', function () { go(at - 1); });
+    next.addEventListener('click', function () { go(at + 1); });
+    ctl.addEventListener('keydown', function (e) {
+      var to = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: 1, End: n }[e.key];
+      if (to === undefined) return;
+      e.preventDefault(); go(to);
+      if (document.activeElement && document.activeElement.classList.contains('hw-ctl-n')) bs[at - 1].focus();
+    });
+    function btn(c, h) { var b = document.createElement('button'); b.type = 'button'; b.className = c; b.innerHTML = h; return b; }
+    function go(k, quiet) {
+      at = Math.max(1, Math.min(n, k));
+      parts.forEach(function (p) {
+        var s = +p.getAttribute('data-s');
+        p.classList.toggle('is-off', s > at);
+        p.classList.toggle('is-now', s === at);
+      });
+      lis.forEach(function (li, i) { li.classList.toggle('is-now', i + 1 === at); li.classList.toggle('is-past', i + 1 < at); });
+      bs.forEach(function (b, i) { if (i + 1 === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      prev.setAttribute('aria-disabled', String(at === 1));
+      next.setAttribute('aria-disabled', String(at === n));
+      var t = lis[at - 1].querySelector('span:last-child').textContent;
+      var lab = document.createElement('span'); lab.textContent = 'Step ' + at + ' of ' + n;
+      live.textContent = ''; live.appendChild(lab); live.appendChild(document.createTextNode(' ' + t));
+    }
+    fig.classList.add('is-stepping'); sec.classList.add('is-stepping');
+    go(1);
+    live.setAttribute('aria-live', 'polite');
+  });
+});
+</script>

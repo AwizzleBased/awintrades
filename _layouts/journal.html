@@ -29,17 +29,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/journal.css">
+{%- if page.nav %}
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/site.css">
+{%- endif %}
 </head>
-<body class="jr{% if page.collection == 'posts' %} is-entry{% endif %}">
+<body class="jr{% if page.collection == 'posts' %} is-entry{% endif %}{% if page.nav %} is-{{ page.nav }}{% endif %}">
 <a class="jr-skip" href="#main">Skip to main content</a>
 <header class="jr-head jr-wrap">
   <a class="jr-brand jr-disp" href="{{ site.baseurl }}/">Awin Trades</a>
   <nav class="jr-nav" aria-label="Main">
     <div class="jr-links" id="jrLinks">
+      {%- assign cur = page.nav | default: 'journal' -%}
       {%- assign items = "journal:/journal/:Journal,learn:/learn/:Learn,how:/how-i-trade/:How I Trade,community:/community/:Community,about:/about/:About" | split: "," -%}
       {%- for it in items -%}
       {%- assign p = it | split: ":" %}
-      <a href="{{ site.baseurl }}{{ p[1] }}"{% if p[0] == 'journal' %} aria-current="page"{% endif %}>{{ p[2] }}</a>
+      <a href="{{ site.baseurl }}{{ p[1] }}"{% if p[0] == cur %} aria-current="page"{% endif %}>{{ p[2] }}</a>
       {%- endfor %}
     </div>
     <button class="jr-menu" type="button" aria-expanded="false" aria-controls="jrLinks">Menu</button>
@@ -49,7 +53,10 @@
 <main class="jr-main jr-wrap" id="main">
 {{ content }}
 </main>
-<footer class="jr-foot jr-wrap">Educational content only. Not financial advice. Futures trading involves substantial risk of loss and is not suitable for everyone.</footer>
+<footer class="jr-foot jr-wrap"><span>Educational content only. Not financial advice. Futures trading involves substantial risk of loss and is not suitable for everyone.</span><span class="jr-soc"><a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a><a href="{{ site.discord }}" target="_blank" rel="noopener">Discord</a></span></footer>
+{%- if page.zoom %}
+{% include zoom.html %}
+{%- endif %}
 <script>
 (function () {
   var b = document.querySelector('.jr-menu'), n = document.querySelector('.jr-nav');

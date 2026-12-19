@@ -40,4 +40,7 @@ def test_month_page_script(base):
     r = out["reading"]
     assert r["chartOnScreen"] and r["chartLeftOfText"] and r["chartWidth"] >= 680, r
     assert out["errors"] == []
-    assert out["overflow"] == {"day": False, "month": False}
+    assert set(out["overflow"]) == {"day", "month", "home", "how", "about", "learn", "community"}
+    assert not any(out["overflow"].values()), out["overflow"]
+    z = out["zoom"]
+    assert z["open"] and z["first"].endswith("/assets/setups/fl2-1.png") and z["next"].endswith("/assets/setups/fl2-2.png"), z

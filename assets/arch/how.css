@@ -59,9 +59,9 @@
 .is-how .hw-mx { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .is-how .hw-mx thead td { width: 140px; }
 .is-how .hw-mx thead th { padding: 0 24px 18px 0; text-align: left; vertical-align: bottom; font-size: 20px; line-height: 1.2; font-weight: 700; font-variation-settings: "wdth" 112; }
-.is-how .hw-mx thead th span { display: block; margin-top: 6px; font-family: var(--ar-mono); font-size: 13px; font-weight: 400; color: #DDE3FF; font-variation-settings: normal; }
+.is-how .hw-mx thead th span { display: block; margin-top: 6px; font-family: var(--ar-mono); font-size: 13px; font-weight: 400; color: var(--ar-muted-dark); font-variation-settings: normal; }
 .is-how .hw-mx tbody th { padding: 22px 24px 0 0; text-align: left; vertical-align: top; font-size: clamp(22px, 2vw, 30px); font-weight: 800; font-variation-settings: "wdth" 120; letter-spacing: .02em; }
-.is-how .hw-mx td { padding: 0; border: 1px solid rgba(255, 255, 255, .6); }
+.is-how .hw-mx td { padding: 0; border: 1px solid #4A4E59; }
 .is-how .hw-mx thead td, .is-how .hw-mx thead th { border: 0; }
 .is-how .hw-mx .hw-fc-front { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 280px; padding: 24px 28px 26px; color: var(--ar-on-dark); text-decoration: none; transition: background .25s, color .25s; }
 .is-how .hw-mx .hw-fc-front b { font-size: clamp(64px, 8.6vw, 140px); line-height: .84; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 118; }
@@ -108,8 +108,8 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-mx-note { grid-column: 1 / 7; margin: 0; font-size: 19px; line-height: 1.55; }
 .is-how .hw-legend { grid-column: 8 / -1; }
 .is-how .hw-legend .ar-label { margin: 0 0 12px; }
-.is-how .hw-legend ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .6); }
-.is-how .hw-legend li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .35); font-size: 15.5px; line-height: 1.5; }
+.is-how .hw-legend ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #6B7180; }
+.is-how .hw-legend li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--ar-line-dark); font-size: 15.5px; line-height: 1.5; }
 .is-how .hw-legend svg { width: 28px; height: 40px; fill: none; stroke: var(--ar-on-dark); stroke-width: 1.6; }
 .is-how .hw-legend svg .fill { fill: var(--ar-on-dark); }
 .is-how .hw-legend svg .dash { stroke-dasharray: 3 3; }

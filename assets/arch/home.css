@@ -131,7 +131,7 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 .is-home .st-setups .p { color: var(--ar-body); max-width: 40ch; }
 
 /* § 04 Discord, the cobalt environment */
-.is-home .st-comm { padding: 140px 0 150px; overflow: hidden; }
+.is-home .st-comm { padding: 104px 0 112px; overflow: hidden; }
 .is-home .hm-comm-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
 .is-home .hm-comm-mark { grid-column: 1 / 5; width: 100%; max-width: 360px; height: auto; color: var(--ar-cobalt-on-dark); opacity: .7; }
 .is-home .hm-comm-txt { grid-column: 6 / -1; }

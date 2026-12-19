@@ -83,6 +83,11 @@
 .ar-env-carbon .ar-label, .ar-env-carbon .ar-small, .ar-env-carbon .ar-sh p { color: var(--ar-muted-dark); }
 .ar-env-carbon .ar-no { color: var(--ar-cobalt-on-dark); }
 .ar-env-carbon :focus-visible { outline-color: var(--ar-cobalt-on-dark); }
+/* a paper panel set inside a dark environment */
+.ar-env-paper { background: var(--ar-surface); color: var(--ar-ink); }
+.ar-env-paper .ar-label, .ar-env-paper .ar-small, .ar-env-paper .ar-sh p { color: var(--ar-muted); }
+.ar-env-paper .ar-no { color: var(--ar-cobalt); }
+.ar-env-paper :focus-visible { outline-color: var(--ar-cobalt); }
 .ar-env-cobalt { background: var(--ar-cobalt-env); color: var(--ar-on-dark); }
 .ar-env-cobalt .ar-label, .ar-env-cobalt .ar-small, .ar-env-cobalt .ar-sh p, .ar-env-cobalt .ar-no { color: #DDE3FF; }
 .ar-env-cobalt :focus-visible { outline-color: var(--ar-on-dark); }

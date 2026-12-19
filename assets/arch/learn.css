@@ -88,18 +88,18 @@ html.ar-motion .is-learn .ar-draw.is-in .ln-ema { stroke-dashoffset: 0; }
 .is-learn .ln-src-head .ar-no { margin: 0 0 20px; }
 .is-learn .ln-src-head h2 { max-width: 9ch; }
 .is-learn .ln-src-note { margin: 28px 0 0; max-width: 32ch; font-size: 18px; line-height: 1.6; }
-.is-learn .ln-src-aff { margin: 40px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .45); max-width: 34ch; }
+.is-learn .ln-src-aff { margin: 40px 0 0; padding-top: 16px; border-top: 1px solid #4A4E59; max-width: 34ch; }
 
 .is-learn .ln-bib { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ar-on-dark); }
-.is-learn .ln-bib li { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 16px; margin: 0 -18px; padding: 30px 18px 32px; border-bottom: 1px solid rgba(255, 255, 255, .45); transition: background .2s; }
+.is-learn .ln-bib li { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 16px; margin: 0 -18px; padding: 30px 18px 32px; border-bottom: 1px solid #4A4E59; transition: background .2s; }
 @media (hover: hover) { .is-learn .ln-bib li:hover { background: var(--ar-cobalt-deep); } }
-.is-learn .ln-ref { padding-top: 8px; font-size: 15px; color: #DDE3FF; }
+.is-learn .ln-ref { padding-top: 8px; font-size: 15px; color: var(--ar-muted-dark); }
 .is-learn .ln-bib-a { display: inline; color: var(--ar-on-dark); text-decoration: none; }
 .is-learn .ln-bib-a::after { content: ""; position: absolute; inset: 0; }
-.is-learn .ln-bib-a b { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; font-variation-settings: "wdth" 112; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.is-learn .ln-bib-a b { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; font-variation-settings: "wdth" 112; text-decoration: underline; text-decoration-color: var(--ar-cobalt-on-dark); text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .is-learn .ln-bib li:hover .ln-bib-a b { text-decoration-color: var(--ar-on-dark); }
 .is-learn .ln-arr { margin-left: 4px; font-family: var(--ar-mono); font-size: 20px; white-space: nowrap; }
-.is-learn .ln-bib-s { display: block; margin-top: 12px; font-size: 13px; color: #DDE3FF; }
+.is-learn .ln-bib-s { display: block; margin-top: 12px; font-size: 13px; color: var(--ar-muted-dark); }
 .is-learn .ln-bib-b p { margin: 10px 0 0; max-width: 54ch; font-size: 17px; line-height: 1.6; color: #F1F3FF; }
 .is-learn .ln-bib-a:focus-visible { outline: 2px solid var(--ar-on-dark); outline-offset: 4px; }
 

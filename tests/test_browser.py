@@ -42,5 +42,7 @@ def test_month_page_script(base):
     assert out["errors"] == []
     assert set(out["overflow"]) == {"day", "month", "home", "how", "about", "learn", "community"}
     assert not any(out["overflow"].values()), out["overflow"]
+    assert out["wide"]["home"] >= 1300, out["wide"]
+    assert out["wide"]["about"] <= 1040, out["wide"]
     z = out["zoom"]
     assert z["open"] and z["first"].endswith("/assets/setups/fl2-1.png") and z["next"].endswith("/assets/setups/fl2-2.png"), z

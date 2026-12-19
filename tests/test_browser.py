@@ -42,7 +42,9 @@ def test_month_page_script(base):
     assert out["errors"] == []
     assert set(out["overflow"]) == {"day", "month", "home", "how", "about", "learn", "community"}
     assert not any(out["overflow"].values()), out["overflow"]
-    assert out["wide"]["home"] >= 1300, out["wide"]
-    assert out["wide"]["about"] <= 1040, out["wide"]
+    for name in ("home", "about"):
+        assert out["wide"][name]["column"] >= 1300, out["wide"]
+        assert out["wide"][name]["widestParagraph"] <= 900, out["wide"]
+    assert not any(out["drawn"].values()), out["drawn"]
     z = out["zoom"]
     assert z["open"] and z["first"].endswith("/assets/setups/fl2-1.png") and z["next"].endswith("/assets/setups/fl2-2.png"), z

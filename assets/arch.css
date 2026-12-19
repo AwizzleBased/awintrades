@@ -1,0 +1,211 @@
+/* Awin Trades · Market Architecture
+   Shared theme for Home, Learn, How I Trade, Community and About.
+   The journal keeps its own stylesheet (journal.css).
+   Page styles live in assets/arch/<page>.css. Brief: docs/arch-theme.md */
+
+:root {
+  --ar-paper: #F7F7F5;
+  --ar-paper-2: #EEEEEA;      /* a quiet second ground */
+  --ar-carbon: #101114;
+  --ar-carbon-2: #1A1C21;     /* raised surface on carbon */
+  --ar-cobalt: #2945E8;
+  --ar-cobalt-deep: #1E35BF;  /* hover on cobalt */
+  --ar-cobalt-soft: #E7EBFD;  /* cobalt wash on paper */
+  --ar-cobalt-on-dark: #8EA2FF;
+  --ar-ink: #101114;
+  --ar-body: #2B2D33;
+  --ar-muted: #5B6270;        /* 5.9:1 on paper */
+  --ar-muted-dark: #A3A9B6;   /* on carbon */
+  --ar-line: #DCDDE1;
+  --ar-line-dark: #2A2D35;
+  --ar-long: #2E7D5B;
+  --ar-short: #B03A2E;
+  --ar-sans: 'Archivo', system-ui, sans-serif;
+  --ar-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ar-ease: cubic-bezier(.2, .7, .2, 1);
+  --ar-max: 1360px;
+  --ar-pad: 40px;
+}
+
+/* base */
+.ar { margin: 0; background: var(--ar-paper); color: var(--ar-ink); font-family: var(--ar-sans); font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; font-variation-settings: "wdth" 100; }
+.ar *, .ar *::before, .ar *::after { box-sizing: border-box; }
+.ar img { max-width: 100%; height: auto; }
+.ar [hidden] { display: none !important; }
+.ar a { color: inherit; text-underline-offset: 4px; }
+.ar :focus-visible { outline: 2px solid var(--ar-cobalt); outline-offset: 3px; }
+.ar ::selection { background: var(--ar-cobalt); color: #fff; }
+.ar h1, .ar h2, .ar h3, .ar h4 { margin: 0; font-family: var(--ar-sans); color: inherit; text-wrap: balance; }
+.ar p, .ar li, .ar figcaption, .ar blockquote { text-wrap: pretty; }
+.ar-wrap { max-width: var(--ar-max); margin: 0 auto; padding-left: var(--ar-pad); padding-right: var(--ar-pad); }
+.ar-main { display: block; }
+.ar-skip { position: absolute; left: 12px; top: -60px; padding: 10px 14px; background: var(--ar-carbon); color: #fff !important; z-index: 20; }
+.ar-skip:focus { top: 12px; }
+
+/* type */
+.ar-mono { font-family: var(--ar-mono); font-variant-numeric: tabular-nums; }
+.ar-label { font-family: var(--ar-mono); font-size: 13px; line-height: 1.4; color: var(--ar-muted); letter-spacing: .01em; }
+.ar-no { font-family: var(--ar-mono); font-size: 13px; color: var(--ar-cobalt); font-weight: 500; }
+.ar-d1 { font-size: clamp(48px, 7.4vw, 112px); line-height: .92; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 108; }
+.ar-d2 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: "wdth" 110; }
+.ar-d3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; font-variation-settings: "wdth" 108; }
+.ar-wide { font-variation-settings: "wdth" 125; letter-spacing: .02em; }
+.ar-lead { font-size: 19px; line-height: 1.6; color: var(--ar-body); max-width: 56ch; }
+.ar-small { font-size: 14px; line-height: 1.55; color: var(--ar-muted); }
+.ar-giant { font-weight: 800; line-height: .8; letter-spacing: -0.05em; font-variation-settings: "wdth" 62; font-size: clamp(120px, 18vw, 280px); color: var(--ar-ink); }
+
+/* section head: a number, a title, an aside. Use it as a starting point, not on every section. */
+.ar-sh { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 32px; align-items: end; margin-bottom: 40px; }
+.ar-sh .ar-no { grid-column: 1 / -1; }
+.ar-sh p { margin: 0; max-width: 40ch; color: var(--ar-muted); font-size: 15px; }
+
+/* buttons and links */
+.ar-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--ar-carbon); color: #fff !important; text-decoration: none; font-weight: 600; font-size: 15px; border: 1px solid var(--ar-carbon); transition: background .2s, border-color .2s; }
+.ar-btn:hover { background: var(--ar-cobalt); border-color: var(--ar-cobalt); }
+.ar-btn--cobalt { background: var(--ar-cobalt); border-color: var(--ar-cobalt); }
+.ar-btn--cobalt:hover { background: var(--ar-cobalt-deep); border-color: var(--ar-cobalt-deep); }
+.ar-btn--ghost { background: transparent; color: var(--ar-ink) !important; border-color: var(--ar-ink); }
+.ar-btn--ghost:hover { background: transparent; color: var(--ar-cobalt) !important; border-color: var(--ar-cobalt); }
+.ar-btn--light { background: #fff; color: var(--ar-ink) !important; border-color: #fff; }
+.ar-btn--light:hover { background: var(--ar-paper); border-color: var(--ar-paper); color: var(--ar-cobalt) !important; }
+.ar-btn svg { width: 14px; height: 14px; }
+.ar-link { display: inline-block; padding: 12px 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--ar-cobalt); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.ar-link:hover { color: var(--ar-cobalt); }
+.ar-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+
+/* environments: most of the site is paper. Use carbon and cobalt sparingly, one or two per page. */
+.ar-env-carbon { background: var(--ar-carbon); color: #E8EAF0; }
+.ar-env-carbon .ar-label, .ar-env-carbon .ar-small, .ar-env-carbon .ar-sh p { color: var(--ar-muted-dark); }
+.ar-env-carbon .ar-no { color: var(--ar-cobalt-on-dark); }
+.ar-env-carbon :focus-visible { outline-color: var(--ar-cobalt-on-dark); }
+.ar-env-cobalt { background: var(--ar-cobalt); color: #fff; }
+.ar-env-cobalt .ar-label, .ar-env-cobalt .ar-small, .ar-env-cobalt .ar-sh p, .ar-env-cobalt .ar-no { color: #DDE3FF; }
+.ar-env-cobalt :focus-visible { outline-color: #fff; }
+.ar-env-cobalt ::selection { background: #fff; color: var(--ar-cobalt); }
+.ar-env-cobalt .ar-link { text-decoration-color: #fff; }
+.ar-env-cobalt .ar-link:hover { color: #fff; text-decoration-thickness: 3px; }
+.ar-env-carbon .ar-link { text-decoration-color: var(--ar-cobalt-on-dark); }
+.ar-env-carbon .ar-link:hover { color: var(--ar-cobalt-on-dark); }
+
+/* signature: crop marks. Put .ar-crop on any box (figure, card) to draw four cobalt corner marks. */
+.ar-crop { position: relative; }
+.ar-crop::before { content: ""; position: absolute; inset: -7px; pointer-events: none;
+  background:
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) top left / 14px 2px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) top left / 2px 14px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) top right / 14px 2px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) top right / 2px 14px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) bottom left / 14px 2px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) bottom left / 2px 14px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) bottom right / 14px 2px,
+    linear-gradient(var(--ar-crop, var(--ar-cobalt)), var(--ar-crop, var(--ar-cobalt))) bottom right / 2px 14px;
+  background-repeat: no-repeat; }
+.ar-env-cobalt .ar-crop, .ar-crop--light { --ar-crop: #fff; }
+
+/* signature: plate. A framed chart or drawing with a numbered caption bar. */
+.ar-plate { margin: 0; background: #fff; border: 1px solid var(--ar-ink); }
+.ar-plate > img, .ar-plate > a > img { display: block; width: 100%; }
+.ar-plate figcaption, .ar-plate .ar-plate-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
+.ar-plate .ar-plate-bar { border-top: 0; border-bottom: 1px solid var(--ar-ink); }
+.ar-plate b { color: var(--ar-cobalt); font-weight: 500; }
+.ar-plate-pad { padding: 14px; }
+
+/* signature: dimension line. <div class="ar-dim"><span>27 sessions</span></div> */
+.ar-dim { position: relative; display: flex; align-items: center; gap: 12px; font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
+.ar-dim::before, .ar-dim::after { content: ""; flex: 1; height: 9px; border-top: 0; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+.ar-dim::before { border-left: 1px solid currentColor; }
+.ar-dim::after { border-right: 1px solid currentColor; }
+
+/* signature: graduated rule. A ruler used as a divider; once or twice a page at most. */
+.ar-ruler { height: 14px; color: var(--ar-ink); background:
+  linear-gradient(currentColor, currentColor) bottom / 100% 1px no-repeat,
+  repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 80px) bottom / 100% 14px no-repeat,
+  repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 16px) bottom / 100% 6px no-repeat; }
+
+/* grade token */
+.ar-grade { font-weight: 800; font-variation-settings: "wdth" 112; color: var(--ar-cobalt); line-height: 1; }
+.ar-env-carbon .ar-grade { color: var(--ar-cobalt-on-dark); }
+.ar-env-cobalt .ar-grade { color: #fff; }
+
+/* setup direction */
+.ar-buy { color: var(--ar-long); }
+.ar-sell { color: var(--ar-short); }
+
+/* drawn charts: SVG paths with pathLength="1" inside .ar-draw get drawn on when they scroll in. */
+.ar-draw .ar-ink-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The script also adds .is-in to each [pathLength] element: Chromium does not restyle attribute-matched
+   children when only the parent's class changes. */
+html.ar-motion .ar-draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ar-ease); }
+html.ar-motion .ar-draw [pathLength].is-in, html.ar-motion .ar-draw.is-in .ar-trace { stroke-dashoffset: 0; }
+html.ar-motion .ar-draw .ar-ann { opacity: 0; transition: opacity .5s ease; transition-delay: calc(.9s + var(--d, 0) * 120ms); }
+html.ar-motion .ar-draw.is-in .ar-ann { opacity: 1; }
+
+/* reveal: anything with data-reveal slides up a little when it scrolls in. Visible by default without JS. */
+html.ar-motion [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ar-ease), transform .7s var(--ar-ease); transition-delay: calc(var(--d, 0) * 80ms); }
+html.ar-motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* header */
+.ar-head { position: relative; z-index: 5; background: var(--ar-paper); border-bottom: 1px solid var(--ar-ink); }
+.ar-head-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.ar-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: .05em; font-variation-settings: "wdth" 125; }
+.ar-mark { width: 22px; height: 22px; flex: none; }
+.ar-nav { display: flex; align-items: center; gap: 4px; font-size: 15px; }
+.ar-links { display: flex; align-items: center; gap: 2px; }
+.ar-links a { padding: 12px; text-decoration: none; }
+.ar-links a:hover { color: var(--ar-cobalt); }
+.ar-links a[aria-current] { color: var(--ar-cobalt); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; }
+.ar-join { margin-left: 10px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ar-cobalt); color: #fff !important; text-decoration: none; font-weight: 600; }
+.ar-join:hover { background: var(--ar-cobalt-deep); }
+.ar-links .ar-links-join { display: none; }
+.ar-menu { display: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--ar-ink); background: transparent; color: var(--ar-ink); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* footer: an architectural title block */
+.ar-foot { border-top: 2px solid var(--ar-ink); padding-bottom: 40px; background: var(--ar-paper); }
+.ar-tb { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--ar-ink); }
+.ar-tb div { padding: 14px 16px 14px 0; margin-right: 16px; border-right: 1px solid var(--ar-line); }
+.ar-tb div:last-child { border-right: 0; margin-right: 0; }
+.ar-tb dt { font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
+.ar-tb dd { margin: 2px 0 0; font-weight: 600; }
+.ar-foot-low { display: flex; justify-content: space-between; gap: 16px 40px; padding-top: 18px; font-size: 14px; color: var(--ar-muted); }
+.ar-foot-low p { margin: 0; max-width: 70ch; }
+.ar-soc { display: flex; gap: 20px; }
+.ar-soc a { display: inline-block; padding: 4px 0; color: var(--ar-ink); }
+
+/* chart zoom dialog (How I Trade) */
+.st-zoom { width: min(1200px, 94vw); max-height: 92vh; padding: 0; border: 1px solid var(--ar-ink); background: #fff; color: var(--ar-ink); }
+.st-zoom::backdrop { background: rgba(16, 17, 20, .82); }
+.st-zoom img { display: block; width: 100%; max-height: calc(92vh - 64px); object-fit: contain; background: #fff; }
+.st-zbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
+.st-zbtns { display: flex; gap: 8px; }
+.st-zbtns button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ar-ink); background: #fff; color: var(--ar-ink); font: inherit; cursor: pointer; }
+.st-zbtns button:hover { border-color: var(--ar-cobalt); color: var(--ar-cobalt); }
+
+@media (max-width: 960px) {
+  :root { --ar-pad: 24px; }
+  .ar-menu { display: inline-flex; align-items: center; }
+  .ar-links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--ar-pad) 16px; background: var(--ar-paper); border-bottom: 1px solid var(--ar-ink); }
+  .ar-nav.is-open .ar-links { display: flex; }
+  .ar-links a { padding: 14px 0; border-bottom: 1px solid var(--ar-line); }
+  .ar-links a[aria-current] { text-underline-offset: 6px; }
+  .ar-head-in { position: static; }
+  .ar-head { position: relative; }
+}
+@media (max-width: 760px) {
+  :root { --ar-pad: 18px; }
+  .ar-head-in { min-height: 64px; }
+  .ar-brand { font-size: 15px; gap: 10px; }
+  .ar-brand span { white-space: nowrap; }
+  .ar-join { margin-left: 6px; padding: 0 12px; font-size: 14px; }
+  .ar-sh { grid-template-columns: minmax(0, 1fr); }
+  .ar-lead { font-size: 17px; }
+  .ar-tb { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-tb div { border-right: 0; border-bottom: 1px solid var(--ar-line); }
+  .ar-foot-low { flex-direction: column; }
+}
+@media (max-width: 400px) {
+  .ar-join { display: none; }
+  .ar-links .ar-links-join { display: block; color: var(--ar-cobalt); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar *, .ar *::before, .ar *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}

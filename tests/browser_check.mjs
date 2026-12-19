@@ -55,15 +55,34 @@ out.overflow = {};
   out.zoom = { open: await pg.$eval('#zoom', d => d.open), first, next: await pg.$eval('#zoomImg', i => i.getAttribute('src')) };
   await pg.close();
 }
-// Wide screens: the homepage uses the wide column, reading pages keep their measure.
+// Wide screens: pages use the wide column, but paragraphs keep a reading measure.
 {
   const w = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   out.wide = {};
   for (const [name, path] of [['home', '/awintrades/'], ['about', '/awintrades/about/']]) {
     await w.goto(base + path); await w.waitForLoadState('load');
-    out.wide[name] = await w.evaluate(() => Math.round(document.querySelector('.jr-main').getBoundingClientRect().width));
+    out.wide[name] = await w.evaluate(() => ({
+      column: Math.round(document.querySelector('.ar-main .ar-wrap').getBoundingClientRect().width),
+      // body text only: not one-line labels or display-size quotes
+      widestParagraph: Math.max(...[...document.querySelectorAll('.ar-main p:not(.ar-label):not(.ar-no)')]
+        .filter(p => parseFloat(getComputedStyle(p).fontSize) < 28)
+        .map(p => { const r = document.createRange(); r.selectNodeContents(p); return Math.round(r.getBoundingClientRect().width); })),
+    }));
   }
   await w.close();
+}
+// Drawn charts finish drawing once scrolled into view (motion allowed).
+{
+  const pg = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  out.drawn = {};
+  for (const [name, path] of [['home', '/awintrades/'], ['how', '/awintrades/how-i-trade/'], ['about', '/awintrades/about/'], ['learn', '/awintrades/learn/']]) {
+    await pg.goto(base + path); await pg.waitForLoadState('load');
+    const n = await pg.$$eval('.ar-draw', d => d.length);
+    for (let i = 0; i < n; i++) { await pg.evaluate(i => document.querySelectorAll('.ar-draw')[i].scrollIntoView({ block: 'center' }), i); await pg.waitForTimeout(150); }
+    await pg.waitForTimeout(1800);
+    out.drawn[name] = await pg.$$eval('.ar-draw [pathLength]', ps => ps.filter(p => parseFloat(getComputedStyle(p).strokeDashoffset) > 0.01).length);
+  }
+  await pg.close();
 }
 const PAGES = [['day', DAY], ['month', '/awintrades/journal/'], ['home', '/awintrades/'], ['how', '/awintrades/how-i-trade/'],
   ['about', '/awintrades/about/'], ['learn', '/awintrades/learn/'], ['community', '/awintrades/community/']];

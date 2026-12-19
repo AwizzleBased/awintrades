@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{% include meta.html %}
+<meta name="theme-color" content="#F7F7F5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ar-motion")</script>
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/arch.css">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/arch/{{ page.nav }}.css">
+</head>
+<body class="ar is-{{ page.nav }}">
+<a class="ar-skip" href="#main">Skip to main content</a>
+<header class="ar-head">
+  <div class="ar-wrap ar-head-in">
+    <a class="ar-brand" href="{{ site.baseurl }}/" aria-label="Awin Trades, home">
+      <svg class="ar-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="none" stroke="var(--ar-cobalt)" stroke-width="2"/><path d="M12 0V24M0 12H24" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span>AWIN TRADES</span>
+    </a>
+    <nav class="ar-nav" aria-label="Main">
+      <div class="ar-links" id="arLinks">
+        {%- assign items = "journal:/journal/:Journal,learn:/learn/:Learn,how:/how-i-trade/:How I Trade,community:/community/:Community,about:/about/:About" | split: "," -%}
+        {%- for it in items -%}
+        {%- assign p = it | split: ":" %}
+        <a href="{{ site.baseurl }}{{ p[1] }}"{% if p[0] == page.nav %} aria-current="page"{% endif %}>{{ p[2] }}</a>
+        {%- endfor %}
+        <a class="ar-links-join" href="{{ site.discord }}" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+      <button class="ar-menu" type="button" aria-expanded="false" aria-controls="arLinks">Menu</button>
+      <a class="ar-join" href="{{ site.discord }}" target="_blank" rel="noopener">Join Discord</a>
+    </nav>
+  </div>
+</header>
+<main class="ar-main" id="main">
+{{ content }}
+</main>
+<footer class="ar-foot">
+  <div class="ar-wrap">
+    <dl class="ar-tb">
+      <div><dt>Project</dt><dd>Awin Trades</dd></div>
+      <div><dt>Drawn by</dt><dd>Awin</dd></div>
+      <div><dt>Scale</dt><dd>5-minute chart</dd></div>
+      <div><dt>Market</dt><dd>ES futures</dd></div>
+      <div><dt>Sheet</dt><dd>{{ page.sheet | default: page.title }}</dd></div>
+    </dl>
+    <div class="ar-foot-low">
+      <p>Educational content only. Not financial advice. Futures trading involves substantial risk of loss and is not suitable for everyone.</p>
+      <span class="ar-soc"><a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a><a href="{{ site.discord }}" target="_blank" rel="noopener">Discord</a></span>
+    </div>
+  </div>
+</footer>
+{%- if page.zoom %}
+{% include zoom.html %}
+{%- endif %}
+<script src="{{ site.baseurl }}/assets/arch.js" defer></script>
+</body>
+</html>

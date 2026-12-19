@@ -1,21 +1,217 @@
 ---
-layout: journal
+layout: arch
 nav: community
+sheet: "Community"
 title: "Community"
 description: "A free Discord for traders working on a plan, a process and the patience to follow it. Daily plan, live notes, recaps. Any market welcome."
 permalink: /community/
 ---
-  <div class="st-page"><div class="st-col">
-    <h1>Learn. Share. Improve.</h1>
-    <p>A free Discord for people working on the same thing: a plan, a process, and the patience to follow it. My plans and trades are ES-only, but any market and any style is welcome.</p>
-    <ul class="st-rows">
-      <li><span class="k">Daily plan</span><span class="v">The ES plan, posted by 7:15 AM PT</span></li>
-      <li><span class="k">Live notes</span><span class="v">Short notes in a thread under the plan as the session plays out</span></li>
-      <li><span class="k">Recaps</span><span class="v">Every trade graded on process, plus a week recap on Fridays</span></li>
-      <li><span class="k">Market news</span><span class="v">The economic calendar, so nothing catches you off guard</span></li>
-      <li><span class="k">Member trades</span><span class="v">Share your own trades and ideas, in any market</span></li>
-      <li><span class="k">Questions</span><span class="v">Ask anything, and introduce yourself when you join</span></li>
-    </ul>
-    <div class="st-acts"><a class="st-btn" href="https://discord.gg/bBXFQ883wz" target="_blank" rel="noopener">Join the free Discord <span class="arr" aria-hidden="true">→</span></a><a class="st-link jr-tap" href="{{ site.youtube }}" target="_blank" rel="noopener">Watch on YouTube <span class="arr" aria-hidden="true">↗</span></a></div>
-  </div></div>
+{%- capture dec8 %}{% post_url 2026-12-08-wedge-bottom-again-two-losses-rules-held %}{% endcapture -%}
 
+<section class="cm-hero" aria-labelledby="cm-title">
+  <div class="ar-wrap">
+    <p class="cm-kicker ar-label" data-reveal><span class="ar-no">Sheet · Community</span><span>Free Discord · any market, any style</span></p>
+    <h1 id="cm-title" class="cm-h1" data-reveal style="--d:1"><span>Learn.</span> <span>Share.</span> <span>Improve.</span></h1>
+    <div class="cm-hero-low">
+      <div class="cm-hero-dim ar-dim" aria-hidden="true"><span>Plan · live notes · recap</span></div>
+      <div class="cm-hero-text" data-reveal style="--d:2">
+        <p class="ar-lead">A free Discord for people working on the same thing: a plan, a process, and the patience to follow it. My plans and trades are ES-only, but any market and any style is welcome.</p>
+        <div class="ar-acts">
+          <a class="ar-btn" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord <span aria-hidden="true">→</span></a>
+          <a class="ar-link" href="#cm-day">See how a day runs</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cm-day" id="cm-day" aria-labelledby="cm-day-title">
+  <div class="ar-wrap">
+    <div class="cm-day-head">
+      <span class="ar-no">§ 01</span>
+      <h2 id="cm-day-title" class="ar-d2">A trading day in the Discord</h2>
+      <p class="ar-small">Three posts follow the session in order, every trading day. Times are Pacific.</p>
+    </div>
+
+    <ol class="cm-tl" data-reveal>
+      <li class="cm-tl-plan">
+        <span class="cm-tl-t ar-mono">By 7:15 AM PT</span>
+        <span class="cm-tl-rail" aria-hidden="true"><i class="cm-tl-pin"></i></span>
+        <div class="cm-tl-body">
+          <span class="cm-tl-k ar-mono">Pre-market</span>
+          <h3>Daily plan</h3>
+          <p>The ES plan, posted by 7:15 AM PT: key levels, the context, and an if/then for both sides.</p>
+          <a class="cm-ref" href="#fig-plan">Fig. 1</a>
+        </div>
+      </li>
+      <li class="cm-tl-live">
+        <span class="cm-tl-t ar-mono">During the session</span>
+        <span class="cm-tl-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="cm-tl-dim ar-dim"><span>as the session plays out</span></span></span>
+        <div class="cm-tl-body">
+          <span class="cm-tl-k ar-mono">The session</span>
+          <h3>Live notes</h3>
+          <p>Short notes in a thread under the plan as the session plays out.</p>
+          <a class="cm-ref" href="#fig-live">Fig. 2</a>
+        </div>
+      </li>
+      <li class="cm-tl-recap">
+        <span class="cm-tl-t ar-mono">After</span>
+        <span class="cm-tl-rail" aria-hidden="true"><i class="cm-tl-end"></i></span>
+        <div class="cm-tl-body">
+          <span class="cm-tl-k ar-mono">Review</span>
+          <h3>Recap</h3>
+          <p>Every trade graded on process, not the result.</p>
+          <a class="cm-ref" href="#fig-recap">Fig. 3</a>
+        </div>
+      </li>
+    </ol>
+
+    <div class="cm-week" data-reveal style="--d:2">
+      <p class="cm-week-k ar-label">Each week</p>
+      <ol class="cm-week-days">
+        <li><b class="ar-mono">Mon</b><span>Plan · notes · recap</span></li>
+        <li><b class="ar-mono">Tue</b><span>Plan · notes · recap</span></li>
+        <li><b class="ar-mono">Wed</b><span>Plan · notes · recap</span></li>
+        <li><b class="ar-mono">Thu</b><span>Plan · notes · recap</span></li>
+        <li class="is-fri"><b class="ar-mono">Fri</b><span>Plan · notes · recap</span><strong>+ week recap</strong></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cm-anat" aria-labelledby="cm-anat-title">
+  <div class="ar-wrap">
+    <div class="cm-anat-head">
+      <span class="ar-no">§ 02</span>
+      <h2 id="cm-anat-title" class="ar-d2">Anatomy of a post</h2>
+      <p class="ar-lead">What each post contains, drawn as a format. These are diagrams of the structure, not real messages.</p>
+    </div>
+
+    <figure class="ar-plate cm-fig cm-fig--plan ar-crop" id="fig-plan" aria-labelledby="fig-plan-cap">
+      <div class="ar-plate-bar"><span><b>Fig. 1</b> · What a daily plan contains</span><span>Format, not a real message</span></div>
+      <!-- Real example slot: a screenshot of a real daily plan could go here later. -->
+      <div class="cm-msg">
+        <div class="cm-row">
+          <div class="cm-sk cm-sk-head" aria-hidden="true"><i class="cm-av"></i><i class="cm-bar" style="--w:28%"></i><i class="cm-bar cm-bar--soft" style="--w:14%"></i></div>
+          <p class="cm-ann"><span class="cm-ann-k">A</span>The ES plan, posted by 7:15 AM PT</p>
+        </div>
+        <div class="cm-row">
+          <div class="cm-sk cm-sk-levels" aria-hidden="true"><i style="--y:18%;--w:84%"></i><i style="--y:46%;--w:62%"></i><i style="--y:78%;--w:92%"></i></div>
+          <p class="cm-ann"><span class="cm-ann-k">B</span>Key levels</p>
+        </div>
+        <div class="cm-row">
+          <div class="cm-sk" aria-hidden="true"><i class="cm-bar" style="--w:94%"></i><i class="cm-bar" style="--w:88%"></i><i class="cm-bar" style="--w:52%"></i></div>
+          <p class="cm-ann"><span class="cm-ann-k">C</span>The context</p>
+        </div>
+        <div class="cm-row">
+          <div class="cm-sk cm-sk-ifthen" aria-hidden="true">
+            <span class="cm-if cm-if--long"><em class="ar-mono">if</em><i class="cm-bar" style="--w:70%"></i><em class="ar-mono">then</em><i class="cm-bar" style="--w:48%"></i></span>
+            <span class="cm-if cm-if--short"><em class="ar-mono">if</em><i class="cm-bar" style="--w:64%"></i><em class="ar-mono">then</em><i class="cm-bar" style="--w:56%"></i></span>
+          </div>
+          <p class="cm-ann"><span class="cm-ann-k">D</span>An if/then for both sides</p>
+        </div>
+      </div>
+      <figcaption id="fig-plan-cap"><span>A, header and time · B, key levels · C, the context · D, the if/then, bull side and bear side</span><span>Daily plan</span></figcaption>
+    </figure>
+
+    <div class="cm-anat-pair">
+      <figure class="ar-plate cm-fig cm-fig--live" id="fig-live" aria-labelledby="fig-live-cap">
+        <div class="ar-plate-bar"><span><b>Fig. 2</b> · What a live-notes thread contains</span><span>Format</span></div>
+        <!-- Real example slot: a screenshot of a real live-notes thread could go here later. -->
+        <div class="cm-msg">
+          <div class="cm-row">
+            <div class="cm-sk cm-sk-head cm-sk-parent" aria-hidden="true"><i class="cm-av"></i><i class="cm-bar" style="--w:36%"></i></div>
+            <p class="cm-ann"><span class="cm-ann-k">A</span>The daily plan</p>
+          </div>
+          <div class="cm-row">
+            <div class="cm-sk cm-thread" aria-hidden="true">
+              <span><i class="cm-bar" style="--w:58%"></i></span>
+              <span><i class="cm-bar" style="--w:34%"></i></span>
+              <span><i class="cm-bar" style="--w:70%"></i></span>
+              <span><i class="cm-bar" style="--w:44%"></i></span>
+            </div>
+            <p class="cm-ann"><span class="cm-ann-k">B</span>A thread under the plan: short notes as the session plays out</p>
+          </div>
+        </div>
+        <figcaption id="fig-live-cap"><span>A, the plan · B, the thread of notes</span><span>Live notes</span></figcaption>
+      </figure>
+
+      <figure class="ar-plate cm-fig cm-fig--recap" id="fig-recap" aria-labelledby="fig-recap-cap">
+        <div class="ar-plate-bar"><span><b>Fig. 3</b> · What a recap contains</span><span>Format</span></div>
+        <!-- Real example slot: a screenshot of a real recap could go here later. -->
+        <div class="cm-msg">
+          <div class="cm-row">
+            <div class="cm-sk cm-trades" aria-hidden="true">
+              <span><em class="ar-mono">Trade</em><i class="cm-bar" style="--w:80%"></i><b class="cm-gslot"></b></span>
+              <span><em class="ar-mono">Trade</em><i class="cm-bar" style="--w:62%"></i><b class="cm-gslot"></b></span>
+              <span><em class="ar-mono">Trade</em><i class="cm-bar" style="--w:72%"></i><b class="cm-gslot"></b></span>
+            </div>
+            <p class="cm-ann"><span class="cm-ann-k">A</span>Every trade graded on process</p>
+          </div>
+          <div class="cm-row">
+            <div class="cm-sk cm-sk-week" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="is-fri"></i></div>
+            <p class="cm-ann"><span class="cm-ann-k">B</span>Plus a week recap on Fridays</p>
+          </div>
+        </div>
+        <figcaption id="fig-recap-cap"><span>A, one line and one grade per trade · B, the Friday week recap</span><span>Recaps</span></figcaption>
+      </figure>
+    </div>
+    <p class="cm-anat-note ar-small">Grades are process grades: did I follow my rules. They say nothing about profit.</p>
+  </div>
+</section>
+
+<section class="cm-use ar-env-carbon" aria-labelledby="cm-use-title">
+  <div class="ar-wrap cm-use-in">
+    <div class="cm-use-side">
+      <span class="ar-no">§ 03</span>
+      <h2 id="cm-use-title" class="cm-use-h ar-mono">Live notes, in use</h2>
+      <p class="ar-label">From my journal entry for December 8, 2026</p>
+    </div>
+    <figure class="cm-use-q">
+      <blockquote cite="{{ site.url }}{{ dec8 }}">
+        <p class="cm-q1">“In my live notes I wrote that I wasn't sure, and I went in at small size anyway.”</p>
+        <p class="cm-q2">“And if I would write "I'm not sure" in my notes, I don't take the trade. Not sure means no trade.”</p>
+      </blockquote>
+      <figcaption><span class="ar-label">Awin · Dec 8 · Wedge bottom again, two losses, rules held</span><a class="ar-link" href="{{ dec8 }}">Read the Dec 8 entry</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cm-ch" aria-labelledby="cm-ch-title">
+  <div class="ar-wrap cm-ch-in">
+    <div class="cm-ch-head">
+      <span class="ar-no">§ 04</span>
+      <h2 id="cm-ch-title" class="ar-d2">Six channels</h2>
+      <p class="ar-small">The index of the server. The first three follow my ES session, in order.</p>
+    </div>
+    <ol class="cm-ch-list">
+      <li data-reveal><span class="cm-ch-no ar-mono">01</span><h3>Daily plan</h3><p>The ES plan, posted by 7:15 AM PT</p><a class="cm-ref" href="#fig-plan">Fig. 1</a></li>
+      <li data-reveal style="--d:1"><span class="cm-ch-no ar-mono">02</span><h3>Live notes</h3><p>Short notes in a thread under the plan as the session plays out</p><a class="cm-ref" href="#fig-live">Fig. 2</a></li>
+      <li data-reveal style="--d:2"><span class="cm-ch-no ar-mono">03</span><h3>Recaps</h3><p>Every trade graded on process, plus a week recap on Fridays</p><a class="cm-ref" href="#fig-recap">Fig. 3</a></li>
+      <li data-reveal><span class="cm-ch-no ar-mono">04</span><h3>Market news</h3><p>The economic calendar, so nothing catches you off guard</p></li>
+      <li data-reveal style="--d:1"><span class="cm-ch-no ar-mono">05</span><h3>Member trades</h3><p>Share your own trades and ideas, in any market</p></li>
+      <li data-reveal style="--d:2"><span class="cm-ch-no ar-mono">06</span><h3>Questions</h3><p>Ask anything, and introduce yourself when you join</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="cm-join ar-env-cobalt" aria-labelledby="cm-join-title">
+  <div class="ar-wrap cm-join-in">
+    <p class="cm-join-big" aria-hidden="true">Free</p>
+    <div class="cm-join-body">
+      <span class="ar-no">§ 05 · Join</span>
+      <h2 id="cm-join-title" class="ar-d2">Any market, any style.</h2>
+      <p class="cm-join-p">It's free. My own plans and trades are ES-only, but you can bring whatever you trade. Ask anything, and introduce yourself when you join.</p>
+      <div class="ar-acts cm-join-acts ar-crop">
+        <a class="ar-btn ar-btn--light" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord <span aria-hidden="true">→</span></a>
+        <a class="ar-link" href="{{ site.youtube }}" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="cm-spec">
+        <div><dt>Cost</dt><dd>Free</dd></div>
+        <div><dt>Markets</dt><dd>Any</dd></div>
+        <div><dt>My trades</dt><dd>ES only</dd></div>
+        <div><dt>Daily plan</dt><dd>By 7:15 AM PT</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>

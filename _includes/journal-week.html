@@ -1,0 +1,35 @@
+{%- comment -%} Week strip, Monday to Friday, for include.date. Uses noon-PT day arithmetic. {%- endcomment -%}
+{%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
+{%- assign here = include.date | date: '%Y-%m-%d' -%}
+{%- assign noon = here | append: ' 12:00' | date: '%s' | plus: 0 -%}
+{%- assign dow = include.date | date: '%u' | plus: 0 | minus: 1 -%}
+{%- assign monday = dow | times: 86400 -%}
+{%- assign monday = noon | minus: monday -%}
+{%- assign oldest = site.posts | reverse -%}
+<section aria-label="This week">
+  <div class="jr-week-top">
+    <span class="jr-lbl">This week</span>
+    <a class="jr-tap" href="{{ site.baseurl }}/journal/#{{ include.date | date: '%Y-%m' }}">See all of {{ include.date | date: '%B' }} →</a>
+  </div>
+  <div class="jr-week">
+  {%- for i in (0..4) -%}
+    {%- assign t = i | times: 86400 | plus: monday -%}
+    {%- assign d = t | date: '%Y-%m-%d' -%}
+    {%- assign hit = nil -%}
+    {%- for p in oldest -%}
+      {%- assign pd = p.date | date: '%Y-%m-%d' -%}
+      {%- if pd == d -%}{%- assign hit = p -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- capture label -%}<span class="d jr-mono"><span class="wd">{{ t | date: '%a' }}</span> {{ t | date: '%-d' }}{% if d == here %}<span class="tag"> · this page</span>{% endif %}</span>{%- endcapture -%}
+    {%- if d == here -%}
+    <div class="jr-day is-current{% if page.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" aria-current="page">{{ label }}<span class="g jr-disp">{{ page.grade | replace: '-', '−' }}</span>{% if page.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</div>
+    {%- elsif hit -%}
+    <a class="jr-day{% if hit.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ hit.url }}">{{ label }}<span class="g jr-disp">{{ hit.grade | replace: '-', '−' }}</span>{% if hit.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
+    {%- elsif d > newest -%}
+    <div class="jr-day is-future" data-day="{{ d }}">{{ label }}<span class="s">Not written yet</span></div>
+    {%- else -%}
+    <div class="jr-day is-empty" data-day="{{ d }}">{{ label }}<span class="s">No entry</span></div>
+    {%- endif -%}
+  {%- endfor %}
+  </div>
+</section>

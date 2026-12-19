@@ -8,6 +8,6 @@ permalink: /journal/:year/:month/:day/:title/
 defaults:
   - scope: { type: posts }
     values: { layout: post }
-exclude: [README.md, POSTING.md]
+exclude: [README.md, POSTING.md, docs, tests]
 discord: "https://discord.gg/bBXFQ883wz"
 youtube: "https://www.youtube.com/@BasedAwin"

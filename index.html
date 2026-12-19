@@ -4,14 +4,6 @@ nav: home
 title: "Awin Trades"
 description: "Awin Trades: a trading journal, kept in public, and a free Discord community. ES futures, price action, with the trend. Education only, not financial advice."
 ---
-<section class="st-intro">
-  <h1>A trading journal, kept in public.</h1>
-  <div>
-    <p>I'm Awin, a price action trader in California. I trade ES futures with the trend, and write down every session: the plan, what happened, and a grade on how well I followed my rules.</p>
-    <p class="st-more"><a class="jr-tap" href="{{ site.baseurl }}/about/">Read my story →</a></p>
-  </div>
-</section>
-
 {%- assign latest = site.posts.first %}
 {%- if latest %}
 {%- assign first = latest.content | split: '</p>' | first -%}
@@ -22,61 +14,186 @@ description: "Awin Trades: a trading journal, kept in public, and a free Discord
 {%- endif %}
 <section class="st-latest" aria-labelledby="latest-title">
   <div class="st-lhead">
-    <span class="jr-lbl">Latest entry · <b>{{ latest.date | date: '%A, %B %-d' }}</b></span>
-    <a class="jr-tap st-link" href="{{ site.baseurl }}/journal/">See the whole journal →</a>
-  </div>
-  <div class="jr-title">
-    <span class="jr-num" aria-hidden="true">{{ latest.date | date: '%-d' }}</span>
-    <div class="jr-tt">
-      <h2 id="latest-title"><a href="{{ site.baseurl }}{{ latest.url }}">{{ latest.title }}</a></h2>
-      <p class="jr-meta">{{ latest.market | default: 'ES Futures' }}{% if latest.setup %} · {{ latest.setup }}{% endif %}{% if latest.status == 'sat out' %} · Sat out{% endif %}</p>
-    </div>
-    <div class="jr-grade" aria-label="Process grade {{ latest.grade }}: how well I followed my rules">
-      <span class="v">{{ latest.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules</span></span>
-    </div>
+    <span class="st-kick">Latest entry</span>
+    <span class="jr-mono">{{ latest.date | date: '%a %b %-d' }} · {{ latest.market | default: 'ES Futures' }}{% if latest.status == 'sat out' %} · sat out{% endif %}</span>
   </div>
   <div class="st-split{% unless src %} no-chart{% endunless %}">
-    {%- if src %}
-    <figure class="jr-chart">
-      <a href="{{ site.baseurl }}{{ latest.url }}" aria-label="Read the {{ latest.date | date: '%b %-d' }} entry"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></a>
-      <figcaption><span>{{ latest.date | date: '%b %-d' }} session.</span></figcaption>
-    </figure>
-    {%- endif %}
     <div class="st-side">
+      <h1 id="latest-title"><a href="{{ site.baseurl }}{{ latest.url }}">{{ latest.title }}</a></h1>
+      <table class="st-dt">
+        <tbody>
+          <tr><th scope="row">Market</th><td>{{ latest.market | default: 'ES Futures' }}</td></tr>
+          <tr><th scope="row">Setup</th><td class="jr-mono">{% if latest.status == 'sat out' %}Sat out{% else %}{{ latest.setup | default: '—' }}{% endif %}</td></tr>
+          <tr><th scope="row">Grade</th><td><div class="jr-grade" aria-label="Process grade {{ latest.grade }}: how well I followed my rules"><span class="v">{{ latest.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules, not what I made</span></span></div></td></tr>
+        </tbody>
+      </table>
       {%- if latest.takeaway %}
       <div class="jr-take">
         <span class="jr-lbl">Takeaway for tomorrow</span>
         <p class="q">{{ latest.takeaway }}</p>
-        <p class="sig">— Awin</p>
       </div>
       {%- endif %}
-      <p class="st-acts"><a class="st-btn" href="{{ site.baseurl }}{{ latest.url }}">Read the {{ latest.date | date: '%b %-d' }} entry →</a></p>
+      <p class="st-acts"><a class="st-btn" href="{{ site.baseurl }}{{ latest.url }}">Read the {{ latest.date | date: '%b %-d' }} entry</a><a class="st-btn2" href="{{ site.baseurl }}/journal/">All {{ site.posts.size }} entries</a></p>
     </div>
-  </div>
-  <div class="st-wk">
-  {% include journal-week.html date=latest.date post=latest tag='latest' %}
+    {%- if src %}
+    <figure class="jr-chart st-plate">
+      <div class="st-fh"><b>{{ latest.date | date: '%b %-d' }} session</b><span>5-minute {{ latest.market | default: 'ES Futures' }}{% if latest.setup %} · {{ latest.setup }}{% endif %}</span></div>
+      <a href="{{ site.baseurl }}{{ latest.url }}" aria-label="Read the {{ latest.date | date: '%b %-d' }} entry"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></a>
+      <figcaption><span>{{ latest.date | date: '%b %-d' }} session.</span><span>Open the entry for the full write-up.</span></figcaption>
+    </figure>
+    {%- endif %}
   </div>
 </section>
 {%- endif %}
 
-<section class="st-sec" aria-labelledby="setups-title">
+{%- if site.posts.size > 1 %}
+<section class="st-recent" aria-labelledby="recent-title">
   <div class="st-sech">
-    <h2 id="setups-title">The four setups I trade</h2>
-    <a class="jr-tap st-link" href="{{ site.baseurl }}/how-i-trade/">See how I trade them →</a>
+    <h2 id="recent-title">Recent entries</h2>
+    <p>Every session gets the chart, a grade and one takeaway, written the same day.</p>
   </div>
-  <div class="st-setups">
-    <a href="{{ site.baseurl }}/how-i-trade/#h2"><span class="c jr-mono">H2 · <span class="st-buy">buy</span></span><span class="n">High 2</span><span class="p">A weak two-legged pullback in a bull trend ends, and the trend resumes.</span></a>
-    <a href="{{ site.baseurl }}/how-i-trade/#fl2"><span class="c jr-mono">FL2 · <span class="st-buy">buy</span></span><span class="n">Failed Low 2</span><span class="p">The bears try twice to reverse the bull trend, and fail twice.</span></a>
-    <a href="{{ site.baseurl }}/how-i-trade/#l2"><span class="c jr-mono">L2 · <span class="st-sell">sell</span></span><span class="n">Low 2</span><span class="p">A weak two-legged rally in a bear trend ends, and the trend resumes down.</span></a>
-    <a href="{{ site.baseurl }}/how-i-trade/#fh2"><span class="c jr-mono">FH2 · <span class="st-sell">sell</span></span><span class="n">Failed High 2</span><span class="p">The bulls try twice to push price up in a bear trend, and fail twice.</span></a>
+  <ol class="st-cards">
+    {%- for p in site.posts offset: 1 limit: 3 %}
+    {%- assign f = p.content | split: '</p>' | first -%}
+    <li><a href="{{ site.baseurl }}{{ p.url }}">
+      {%- if f contains '<img' -%}<span class="im"><img src="{{ f | split: 'src="' | last | split: '"' | first }}" alt="" loading="lazy" decoding="async"></span>{%- endif -%}
+      <span class="m jr-mono"><span>{{ p.date | date: '%a %b %-d' }}</span><span class="g">{{ p.grade | replace: '-', '−' }}</span></span>
+      <span class="t">{{ p.title }}</span>
+      {%- if p.takeaway %}<span class="k">{{ p.takeaway }}</span>{% endif -%}
+    </a></li>
+    {%- endfor %}
+  </ol>
+  {%- if site.posts.size > 4 %}
+  <div class="st-idx">
+    <table>
+      <caption>Earlier entries, newest first<span class="hint">. Hover a row to see its chart.</span></caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Setup</th><th scope="col">Grade</th><th scope="col">Entry and takeaway</th></tr></thead>
+      <tbody>
+      {%- for p in site.posts offset: 4 limit: 9 %}
+      {%- assign f = p.content | split: '</p>' | first -%}
+        <tr><td class="d jr-mono">{{ p.date | date: '%a %b %-d' }}</td><td class="s jr-mono">{% if p.status == 'sat out' %}Sat out{% else %}{{ p.setup | default: '—' }}{% endif %}</td><td class="g jr-mono">{{ p.grade | replace: '-', '−' }}</td><td class="e"><a href="{{ site.baseurl }}{{ p.url }}">{{ p.title }}</a>{% if p.takeaway %}<span class="k">{{ p.takeaway }}</span>{% endif %}{% if f contains '<img' %}<span class="pv" aria-hidden="true"><img src="{{ f | split: 'src="' | last | split: '"' | first }}" alt="" loading="lazy" decoding="async"><span class="jr-mono">{{ p.date | date: '%b %-d' }} session</span></span>{% endif %}</td></tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  {%- assign idx = site.posts | slice: 4, 9 -%}
+  {%- assign oldest = idx | last %}
+  <details class="st-mdd">
+    <summary><span><b>Earlier entries</b><span class="jr-mono">{{ oldest.date | date: '%b %-d' }} to {{ idx.first.date | date: '%b %-d' }} · {{ idx.size }} entries</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+    <ol>
+      {%- for p in idx %}
+      <li><a href="{{ site.baseurl }}{{ p.url }}"><span class="d jr-mono">{{ p.date | date: '%a %b %-d' }}</span><span class="g jr-mono">{{ p.grade | replace: '-', '−' }}</span><span class="t">{{ p.title }}</span></a></li>
+      {%- endfor %}
+    </ol>
+  </details>
+  {%- endif %}
+  {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" %}
+  <p class="st-arch">Browse by month{% for m in months %}{% assign mf = m.items | last %} <a href="{{ site.baseurl }}/journal/#{{ m.name }}">{{ mf.date | date: '%B' }}, {{ m.size }} entries</a>{% endfor %}</p>
+  <p class="st-more"><a href="{{ site.baseurl }}/journal/">Open the full journal</a></p>
+</section>
+{%- endif %}
+
+<section class="st-about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">A trading journal, kept in public.</h2>
+    <p>I'm Awin, a price action trader in California. I trade ES futures with the trend, and write down every session: the plan, what happened, and a grade on how well I followed my rules.</p>
+    <p class="st-acts"><a class="st-btn" href="{{ site.baseurl }}/about/">Read my story</a><a class="st-btn2" href="{{ site.baseurl }}/how-i-trade/">How I trade</a></p>
+  </div>
+  <figure class="st-figwrap">
+    <figcaption class="st-figcap jr-mono"><span><b>Fig. 1</b> High 2, as I trade it</span><span>Drawing, not a real session</span></figcaption>
+    <div class="st-scr" tabindex="0" aria-label="Figure 1. Scrolls sideways on small screens.">{% include fig-h2.html %}</div>
+    <p class="st-fnote">Hover the drawing to replay it. Hover a label to bring it forward.</p>
+  </figure>
+</section>
+
+{%- assign all = site.posts | reverse %}
+{%- assign n = all.size %}
+{%- if n > 1 %}
+{%- assign satn = 0 %}{%- for p in all %}{% if p.status == 'sat out' %}{% assign satn = satn | plus: 1 %}{% endif %}{% endfor %}
+<section class="st-record" aria-labelledby="record-title">
+  <div class="st-sech">
+    <h2 id="record-title">{{ n }} sessions, graded</h2>
+    <p>Grades score process: how closely I followed my rules. They say nothing about profit. Hollow points are days I sat out.</p>
+  </div>
+  {%- capture pts %}{% for p in all %}{% case p.grade %}{% when 'A+' %}{% assign s = 12 %}{% when 'A' %}{% assign s = 11 %}{% when 'A-' %}{% assign s = 10 %}{% when 'B+' %}{% assign s = 9 %}{% when 'B' %}{% assign s = 8 %}{% when 'B-' %}{% assign s = 7 %}{% when 'C+' %}{% assign s = 6 %}{% when 'C' %}{% assign s = 5 %}{% when 'C-' %}{% assign s = 4 %}{% when 'D+' %}{% assign s = 3 %}{% else %}{% assign s = 2 %}{% endcase %}{% assign x = forloop.index0 | plus: 0.5 | times: 1000.0 | divided_by: n %}{% assign y = s | minus: 2 | times: 20 %}{{ x | round: 1 }},{{ 200 | minus: y }} {% endfor %}{% endcapture %}
+  <div class="st-mc">
+    <div class="st-mplot">
+      <span class="gl" style="bottom:100%"><i class="jr-mono">A+</i></span>
+      <span class="gl" style="bottom:60%"><i class="jr-mono">B</i></span>
+      <span class="gl" style="bottom:0%"><i class="jr-mono">D</i></span>
+      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{ pts | strip }}" fill="none" stroke="#0E0F12" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      {%- for p in all %}
+      {%- case p.grade %}{% when 'A+' %}{% assign s = 12 %}{% when 'A' %}{% assign s = 11 %}{% when 'A-' %}{% assign s = 10 %}{% when 'B+' %}{% assign s = 9 %}{% when 'B' %}{% assign s = 8 %}{% when 'B-' %}{% assign s = 7 %}{% when 'C+' %}{% assign s = 6 %}{% when 'C' %}{% assign s = 5 %}{% when 'C-' %}{% assign s = 4 %}{% when 'D+' %}{% assign s = 3 %}{% else %}{% assign s = 2 %}{% endcase %}
+      {%- assign x = forloop.index0 | plus: 0.5 | times: 100.0 | divided_by: n | round: 2 %}
+      {%- assign y = s | minus: 2 | times: 10 %}
+      {%- assign half = n | divided_by: 2 %}
+      <a class="pt{% if p.status == 'sat out' %} sat{% endif %}{% if forloop.last %} last{% endif %}{% if forloop.index0 >= half %} r{% else %} l{% endif %}" href="{{ site.baseurl }}{{ p.url }}" style="left:{{ x }}%;bottom:{{ y }}%" aria-label="{{ p.date | date: '%a %b %-d' }}, grade {{ p.grade }}{% if p.status == 'sat out' %}, sat out{% endif %}: {{ p.title | escape }}"><span class="tip"><span class="jr-mono">{{ p.date | date: '%a %b %-d' }}{% if p.status == 'sat out' %} · sat out{% endif %}</span><b>{{ p.grade | replace: '-', '−' }}</b>{{ p.title }}</span></a>
+      {%- endfor %}
+    </div>
+    <div class="st-mx jr-mono" aria-hidden="true">
+      {%- assign prev = '' %}{%- for p in all %}{% assign mo = p.date | date: '%m' %}
+      {%- if forloop.first or forloop.last or mo != prev %}{% assign x = forloop.index0 | plus: 0.5 | times: 100.0 | divided_by: n | round: 2 %}<span class="{% if forloop.first %}f{% elsif forloop.last %}z{% endif %}" style="left:{{ x }}%">{{ p.date | date: '%b %-d' }}</span>{% endif %}{% assign prev = mo %}
+      {%- endfor %}
+    </div>
+  </div>
+  <p class="st-leg"><span><i></i>Traded</span><span><i class="h"></i>Sat out</span><span>{{ n }} entries, {{ all.first.date | date: '%b %-d' }} to {{ all.last.date | date: '%b %-d' }}. On {{ satn }} of those days no setup met my rules, so I sat out.</span></p>
+</section>
+{%- endif %}
+
+<section class="st-sys" aria-labelledby="sys-title">
+  <div class="st-sech">
+    <h2 id="sys-title">The loop and the rules</h2>
+    <p>The same loop every trading day, whether yesterday was green or red.</p>
+  </div>
+  <div class="st-sysg">
+    {% include loop-cycle.html %}
+    <table class="st-rt">
+      <caption>Five rules</caption>
+      <tbody>
+        <tr><th scope="row" class="jr-mono">R1</th><td><b>Trade with the trend.</b></td><td>Only the side the market is already on.</td></tr>
+        <tr><th scope="row" class="jr-mono">R2</th><td><b>Read the market cycle.</b></td><td>Breakout, trend, range, repeat.</td></tr>
+        <tr><th scope="row" class="jr-mono">R3</th><td><b>Context is king.</b></td><td>A setup only counts in the right context.</td></tr>
+        <tr><th scope="row" class="jr-mono">R4</th><td><b>Stay out of ranges.</b></td><td>Sideways, overlapping bars mean no trade.</td></tr>
+        <tr><th scope="row" class="jr-mono">R5</th><td><b>One chart.</b></td><td>The 5-minute. Price action is fractal.</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="st-sec st-comm" aria-labelledby="comm-title">
-  <img src="{{ site.baseurl }}/assets/img/coast.jpg" alt="The California coast in morning fog" loading="lazy" decoding="async">
-  <div>
-    <h2 id="comm-title">Trade alongside me on Discord</h2>
-    <p>I post the daily plan and live notes through the session. Traders share their own charts and reviews. It's free, and any market or style is welcome.</p>
-    <a class="st-btn" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord →</a>
+<section class="st-mxs" aria-labelledby="setups-title">
+  <div class="st-sech">
+    <h2 id="setups-title">Four setups, one grid</h2>
+    <p>Every setup trades with the trend. They differ in who fails: the pullback, or the other side. <a href="{{ site.baseurl }}/how-i-trade/">See how I trade them</a></p>
+  </div>
+  <div class="st-setups">
+    <span class="h0" aria-hidden="true"></span><span class="h1">Bull trend · always in long</span><span class="h2">Bear trend · always in short</span>
+    <div class="r1"><b>The trend resumes</b><span>A weak two-legged pullback ends.</span></div>
+    <div class="r2"><b>The other side fails twice</b><span>Two attempts against the trend, two failures.</span></div>
+    <a class="c11" href="{{ site.baseurl }}/how-i-trade/#h2"><span class="c jr-mono">H2</span><span class="n">High 2</span><span class="p">A weak two-legged pullback in a bull trend ends, and the trend resumes.</span>{% include sketch-h2.html %}<span class="sd jr-mono st-buy">buy</span></a>
+    <a class="c21" href="{{ site.baseurl }}/how-i-trade/#fl2"><span class="c jr-mono">FL2</span><span class="n">Failed Low 2</span><span class="p">The bears try twice to reverse the bull trend, and fail twice.</span>{% include sketch-fl2.html %}<span class="sd jr-mono st-buy">buy</span></a>
+    <a class="c12" href="{{ site.baseurl }}/how-i-trade/#l2"><span class="c jr-mono">L2</span><span class="n">Low 2</span><span class="p">A weak two-legged rally in a bear trend ends, and the trend resumes down.</span>{% include sketch-l2.html %}<span class="sd jr-mono st-sell">sell</span></a>
+    <a class="c22" href="{{ site.baseurl }}/how-i-trade/#fh2"><span class="c jr-mono">FH2</span><span class="n">Failed High 2</span><span class="p">The bulls try twice to push price up in a bear trend, and fail twice.</span>{% include sketch-fh2.html %}<span class="sd jr-mono st-sell">sell</span></a>
+  </div>
+</section>
+
+<section class="st-comm" aria-labelledby="comm-title">
+  <div class="st-sech">
+    <h2 id="comm-title">Trade alongside me</h2>
+    <p>The Discord follows the same loop as the journal.</p>
+  </div>
+  <div class="st-schg">
+    <table class="st-sched">
+      <thead><tr><th scope="col">When</th><th scope="col">What happens in the Discord</th></tr></thead>
+      <tbody>
+        <tr><td class="jr-mono">Before 7:15 PT</td><td><b>The daily plan</b><br>Key levels and the if/then for both sides.</td></tr>
+        <tr><td class="jr-mono">During the session</td><td><b>Live notes</b><br>What I see as it happens.</td></tr>
+        <tr><td class="jr-mono">Any time</td><td><b>Your charts and reviews</b><br>Traders share their own work. Any market or style is welcome.</td></tr>
+      </tbody>
+    </table>
+    <div class="st-cta">
+      <h3>Free to join</h3>
+      <p>I post the daily plan and live notes through the session. Traders share their own charts and reviews. It's free, and any market or style is welcome.</p>
+      <a class="st-btn" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord</a>
+    </div>
   </div>
 </section>

@@ -14,7 +14,7 @@ DEC17 = "/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to
 def test_journal_shell(site):
     doc = page(site, DEC17)
     head = doc.head
-    assert any("Bricolage+Grotesque" in l.get("href", "") for l in head.find_all("link"))
+    assert any("Archivo" in l.get("href", "") for l in head.find_all("link"))
     assert head.select_one('link[href$="/awintrades/assets/journal.css"]')
     nav = doc.select_one("header.jr-head nav")
     names = [a.get_text(strip=True) for a in nav.select(".jr-links a")]

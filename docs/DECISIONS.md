@@ -1,0 +1,83 @@
+# Decisions
+
+Important creative decisions, newest first. Each says what was decided, why, who decided, and whether it still holds.
+
+**Status** is one of: *active*, *superseded* (replaced by a later decision, named), *pending* (proposed, waiting for Awin).
+**Decided by** says whether Awin asked for it, or an assistant proposed it and Awin approved it.
+
+When adding a decision: give it the next number, put it at the top, and if it replaces an older one, mark the older one superseded.
+
+---
+
+### D-016 · The `/docs` folder is the shared project memory
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** Every assistant reads `DESIGN_BRIEF.md`, `CURRENT_STATE.md`, `DECISIONS.md` and `NEXT_STEPS.md` before changing the site, and afterwards updates `CURRENT_STATE.md`, `DECISIONS.md`, `CHANGELOG.md` and `NEXT_STEPS.md`. Creative direction never changes silently; a conflict with the brief is explained before anything is built.
+- **Why:** Awin works on the site with more than one assistant (Claude, ChatGPT) and needs one shared, current record.
+- **Replaces:** the single `PROJECT_BRIEF.md` file, whose content now lives in these files.
+
+### D-015 · Dec 14 trade study marks
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude · **Status:** pending
+- **Decision:** Three marks on the real Dec 14 chart (the opening low, the skipped Low 2 at the EMA, the Low 2 taken after the wedge), each with a quote from the entry.
+- **Why pending:** the marks are placed from the entry's text, so Awin must confirm they sit on the right bars.
+
+### D-014 · Learn's market-cycle diagram is conceptual and data-driven
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** The market-cycle teaching diagram lives on Learn, not Home. Built as SVG from explicit numbers (`_data/market_cycle.yml`), labelled "Conceptual diagram, not a real trading session", with phase labels only. The old H1, H2 signal bar and "Setup" lead were removed.
+- **Why:** a conceptual illustration must never look like a real session, and must carry no trade signal.
+
+### D-013 · One editorial spacing scale on Home
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin · **Status:** active
+- **Decision:** 12 / 24 / 48 / 96px, and 128px once before the closing. Captions attach to their figures. Each section opens with a thin rule and its § number.
+- **Why:** the old uniform 160px gaps made sections feel like isolated floating blocks.
+
+### D-012 · Setup drawings show the pattern only
+- **Date:** 2026-12-20 · **Decided by:** Awin's rule (no invented markers); arrows and entry lines removal approved in the plan; leg labels (H1, H2, L1, L2, FL1, FL2, FH1, FH2) removed by Claude under the same rule and reported afterwards · **Status:** active
+- **Decision:** The four homepage drawings keep their shapes and averages, with no buy/sell arrows, entry lines or leg labels. Caption: "Drawings of each pattern, not real sessions."
+
+### D-011 · The hero shows the newest entry's real chart
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin (the automatic option rather than a fixed entry) · **Status:** active
+- **Decision:** The hero shows Awin's own chart from the newest entry that has one, cropped only to remove TradingView's frame, with date, title and grade attached below. Never the trade study's chart.
+- **Why:** a real artifact supports "kept in public" without any trading claim, and it stays current on its own.
+- **Replaces:** D-010.
+
+### D-010 · Small candlestick study in the hero
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude after Awin's correction · **Status:** superseded by D-011
+- **Decision:** Four small candle groups (breakout, trend, trading range, continuation) with one cobalt signal bar.
+- **Why rejected by Awin:** the blue candle and signal did not represent a real trade, and the figure felt like a generic instructional chart rather than part of Awin's identity.
+
+### D-009 · Market-cycle line in the hero
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude in the first homepage plan · **Status:** superseded by D-010, then D-011
+- **Decision:** An edge-to-edge line drawing of the market cycle with an H2 dot.
+- **Why rejected by Awin:** a long continuous line chart does not fit the identity; it read like a generic data visualisation.
+
+### D-008 · No invented trade markers; label every drawing
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** No invented entry, signal candle, H1, H2, stop, target or trade marker anywhere. Never imply a conceptual illustration is a real session.
+
+### D-007 · Homepage quotes are Awin's own words, verbatim
+- **Date:** 2026-12-20 · **Decided by:** Awin (preserve authentic entries) · **Status:** active
+- **Decision:** Every quote on the homepage is chosen in `_data/home.yml` and copied word for word from the entry it names; a test enforces it.
+
+### D-006 · Homepage blueprint
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** Hero, Meet Awin, featured trade study, living archive, setup atlas (H2, FL2, L2, FH2 in four quadrants), closing with a Discord invitation. The hero visual is now governed by D-011.
+
+### D-005 · Cobalt is selective
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** Cobalt only for important annotations, active states, process grades, directional marks, key transitions and one focal point. Buttons and link underlines are ink.
+
+### D-004 · New palette on Home first, rest of the site later
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin · **Status:** active
+- **Decision:** The Quiet Discovery colours are scoped to the homepage. The Journal is aligned next; the remaining pages follow in a later step.
+
+### D-003 · "Quiet Discovery" direction
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** Evolve the site (not a redesign from scratch) toward a light, airy, minimal, cool, organic, quietly interactive look inspired by Oregon and Japan. Paper `#F7F7F5`, carbon `#101114`, electric cobalt `#2945E8`. Full brief: `DESIGN_BRIEF.md`.
+
+### D-002 · "Market Architecture" theme for Home, Learn, How I Trade, Community, About
+- **Date:** before Dec 20 (pull requests #7 and #8) · **Decided by:** Awin · **Status:** active on Learn, How I Trade, Community and About; on Home, evolved by D-003
+- **Decision:** A drafting-table look: Archivo and IBM Plex Mono, ink rules, a title-block footer, the A mark, a muted cobalt. Notes: `arch-theme.md`.
+
+### D-001 · Journal in the light "Open desk" style
+- **Date:** 2026-12-19 · **Decided by:** Awin · **Status:** active on the Journal pages until they are aligned (see `NEXT_STEPS.md`)
+- **Decision:** One light page per trading day plus a month calendar; graded on process. Spec: `superpowers/specs/2026-12-19-journal-open-desk-design.md`.

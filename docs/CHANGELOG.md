@@ -4,6 +4,10 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Research: Phase 0 audit of the Market Structure Engine
+- New `docs/research/`: `source_register.md` (Zen Trading Tech sources, definitions, benchmarks, claim register), `phase0_audit.md` (repository and data audit, spec issues, proposed architecture, Phase 1A acceptance criteria), `decision_log.md` (R-000 to R-005).
+- `docs/README.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`: pointers added. No site files, tests or indicators changed; no code added.
+
 ## 2026-12-20 · Pull request #10 opened
 - From `claude/compassionate-gauss-l8qu18` into `main`, carrying D-023 to D-026. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` note it. No site changes.
 

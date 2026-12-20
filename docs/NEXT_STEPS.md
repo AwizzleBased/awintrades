@@ -23,6 +23,10 @@ What to do next, in order. Update this after every change: tick or remove what i
 - [x] **Palette rollout** (D-019). Learn, How I Trade, Community and About on the Quiet colours; cobalt trimmed to the brief's uses.
 - [x] **Align the Journal** (D-018). Month page and entries on the shared shell and Quiet Discovery colours; layouts, links and link previews kept. Awin may want to look at it before merging.
 
+## Research: Market Structure Engine (waiting on Awin)
+
+- [ ] Phase 0 gate: review `docs/research/phase0_audit.md` and `source_register.md`; decide R-001 to R-005 in `docs/research/decision_log.md`; say where the Swing Day Analyzer code is; say what ES/MES history is available. Phase 1A starts only after approval.
+
 ## Next work (approved scope)
 
 Nothing approved is waiting. Pick from the list below once Awin approves.

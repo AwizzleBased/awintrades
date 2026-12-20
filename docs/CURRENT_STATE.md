@@ -101,6 +101,10 @@ Clicking from one page to another cross-fades the page (D-021). Works in current
 - `arch-theme.md`: technical notes on the shared theme and its tokens (Market Architecture, plus a Home section).
 - `superpowers/`: older plans and specs from Dec 19 (the "Open desk" journal and site). Historical; they no longer describe the current direction.
 
+## Research (separate from the site)
+
+The Awin Market Structure Engine is in Phase 0 (audit only; no code, no market data in the repository). Documents: `docs/research/` (excluded from the site build). Decisions waiting on Awin: `docs/research/decision_log.md` (R-001 to R-005).
+
 ## Known issues
 
 - `README.md` at the repository root is out of date: it mentions `_layouts/site.html`, which no longer exists.

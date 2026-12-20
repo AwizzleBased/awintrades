@@ -50,7 +50,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 - **Replaces:** the single `PROJECT_BRIEF.md` file, whose content now lives in these files.
 
 ### D-015 · Dec 14 trade study marks
-- **Date:** 2026-12-20 · **Decided by:** proposed by Claude; positions corrected by Awin · **Status:** active
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude; positions corrected and then confirmed by Awin ("Marks look right") · **Status:** active
 - **Decision:** Three marks on the real Dec 14 chart, each with a quote from the entry. After Awin's corrections each mark touches its exact bar (a mark has a paper background, so it sits against the bar rather than on top of it): 1 beside the opening-low bar, where the "Daily Low" line starts; 2 directly on top of the L2 signal bar under the first "L2" label; 3 directly under the L2 entry bar after the wedge, below the red arrow. Positions in `_data/home.yml` under `study.marks`.
 - **Why it matters:** the page presents these as moments on Awin's real chart, so a mark on the wrong bar would misstate what he did.
 

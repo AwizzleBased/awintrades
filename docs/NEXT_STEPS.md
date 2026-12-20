@@ -8,7 +8,7 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 ## Waiting on Awin
 
-- [x] **Dec 14 trade study marks (D-015).** Corrected by Awin on Dec 20; each mark now touches its exact bar.
+- [x] **Dec 14 trade study marks (D-015).** Corrected and confirmed by Awin on Dec 20; each mark now touches its exact bar.
 - [ ] **Monthly reflection.** Optional: one line in Awin's own words per month for `_data/home.yml` → `reflections`. Leave it empty if not wanted.
 - [ ] **Merge.** The Dec 20 work is on branch `claude/compassionate-gauss-l8qu18` and not live. Pull request #9 is open (https://github.com/AwizzleBased/awintrades/pull/9); Awin reviews and merges it to make the work live.
 

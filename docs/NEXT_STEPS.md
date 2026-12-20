@@ -10,7 +10,7 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 - [x] **Dec 14 trade study marks (D-015).** Corrected and confirmed by Awin on Dec 20; each mark now touches its exact bar.
 - [x] **Merge.** Pull request #9 merged on Dec 20 at Awin's request; the site is live.
-- [ ] **Merge #10.** https://github.com/AwizzleBased/awintrades/pull/10: hero plate, Method Atlas, Home as an entrance, colour. Waiting for Awin.
+- [x] **Merge #10.** Merged on Dec 20 at Awin's request; live.
 
 ## Done recently
 

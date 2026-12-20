@@ -4,8 +4,8 @@ What is true about the site right now. Update this after every change.
 
 - **Last updated:** 2026-12-20, by Claude Code
 - **Main branch:** all Dec 20 work merged in pull request #9 (squash commit d715fee), https://github.com/AwizzleBased/awintrades/pull/9.
-- **Open:** pull request #10 (https://github.com/AwizzleBased/awintrades/pull/10) carries D-023 to D-026 (hero plate, How I Trade Method Atlas, Home as an entrance, colour). Not live until merged.
-- **Live site:** shows the #9 work. The GitHub Pages build for d715fee succeeded, and every page serves the new design.
+- **Main branch:** D-023 to D-026 merged in pull request #10 (squash commit 03505f1), https://github.com/AwizzleBased/awintrades/pull/10.
+- **Live site:** shows it. The GitHub Pages build for 03505f1 succeeded; Home (teaser, carbon Discord band) and How I Trade (Method Atlas) verified live. The GitHub Pages build for d715fee succeeded, and every page serves the new design.
 - **Design brief:** `DESIGN_BRIEF.md` confirmed by Awin as a faithful record of his direction (2026-12-20).
 
 ---

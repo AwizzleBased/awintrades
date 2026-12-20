@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · #10 merged and live
+- Pull request #10 squash-merged into `main` (03505f1) at Awin's request. GitHub Pages build succeeded; the live site serves it. No site changes.
+
 ## 2026-12-20 · Pull request #10 opened
 - From `claude/compassionate-gauss-l8qu18` into `main`, carrying D-023 to D-026. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` note it. No site changes.
 

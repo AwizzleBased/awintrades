@@ -4,6 +4,44 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Pull request #10 opened
+- From `claude/compassionate-gauss-l8qu18` into `main`, carrying D-023 to D-026. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` note it. No site changes.
+
+## 2026-12-20 · Colour back on the rule
+- `index.html`: the Discord invitation is wrapped in a full-width `ar-env-carbon` band; "on Discord" in a span; the join button uses `ar-btn--light`.
+- `assets/arch/home.css`: `.hm-close` is a band (96px margin above, 96px padding); the invitation's top rule is gone; heading accent in `--ar-cobalt-on-dark`; body text #C9CDD6 on carbon.
+- `assets/arch/how.css`: `--hw-long`, `--hw-short`, `.hw-buy` and `.hw-sell` removed, so the tags take their sheet's text colour.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-026), `NEXT_STEPS.md`, `arch-theme.md`, `DESIGN_BRIEF.md` (spacing note for the pause) updated.
+
+## 2026-12-20 · Home: the record removed
+- `index.html`: § 04 "The record" (session line, tick row, Journal link) removed at Awin's request; the setups teaser becomes its own § 04 "The method".
+- `assets/arch/home.css`: record and tick styles removed; teaser laid out as one row (heading left, codes and link right; stacked on tablet and phone).
+- `tests/test_pages.py`: record checks removed; the teaser and section labels checked.
+- `docs/DESIGN_BRIEF.md` section 7, `CURRENT_STATE.md`, `DECISIONS.md` (D-025 update), `NEXT_STEPS.md` updated.
+
+## 2026-12-20 · Home as an entrance
+- `index.html`: Meet Awin keeps its first paragraph; the study drops its takeaway block; the archive section (graph, cards, month summary), the setup quadrant, the closing quote, the routine list and the "Keep exploring" links are removed; new § 04 "The record" (session count line, tick row, Journal link, setups teaser) and § 05 Discord invitation; the archive script is removed.
+- `assets/arch/home.css`: archive, quadrant, closing-quote, routine and index styles removed; record, tick and teaser styles added; the invitation no longer has its own top margin.
+- `_data/home.yml`: unused `closing` and `reflections` removed.
+- `tests/test_pages.py`: archive, grade-graph and quadrant tests replaced by `test_home_is_an_entrance`; the closing-quote check removed.
+- `docs/DESIGN_BRIEF.md` section 7 rewritten at Awin's request; `CURRENT_STATE.md`, `DECISIONS.md` (D-025, D-006 superseded), `NEXT_STEPS.md`, `arch-theme.md` updated.
+
+## 2026-12-20 · How I Trade as the Method Atlas
+- `how-i-trade/index.html`: new opening (atlas title, split lead, contents with setup links); five-step loop; rules as numbered plates with margin notes and a conceptual SVG for rule 4; atlas grid references and a locator in each sheet's bar; sheet, figure and plate numbers to A1–B2; new § 04 trade anatomy (from `_data/how.yml` and the Dec 17 post) and closing.
+- `_data/how.yml` (new): Dec 17 entry, crop and ledger quotes.
+- `assets/arch/how.css`: opening, loop, plates, atlas references, locator, trade and closing styles; section spacing on Home's 96/48/12 scale; loop dots ink instead of cobalt.
+- `assets/arch.js`: locator links switch sheets even when their hash is already in the address bar.
+- `tests/test_pages.py`: loop steps, plate numbers, the conceptual label on the rule 4 drawing, the locator, and a new test that the trade ledger quotes the entry word for word.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-024), `NEXT_STEPS.md`, `arch-theme.md` updated.
+
+## 2026-12-20 · Hero chart as a featured plate
+- `index.html`: hero caption split into a caption line (`.hm-latest-s`) and a grade box (`.hm-latest-g`, "Process grade" plus the grade). Same words; the test's "Latest entry · Fri, Dec 18, 2026" line unchanged.
+- `assets/arch/home.css`: hero top padding 80px → `--hm-s3` (48px); intro and title block columns 1–4, chart 6–12; `.hm-latest` gets a 1px ink border and the crop loses its outline; figcaption is a two-column strip with a top rule, the grade box ruled off on the left, grade 48px (36px on phones); title 22px. Title-block rows 13px padding (9px at ≤960px). Phone: no frame, grade as a row under the caption. Meet Awin date row gap 18px → 10px.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-023), `NEXT_STEPS.md`, `arch-theme.md` updated.
+
+## 2026-12-20 · Merged and live
+- Pull request #9 squash-merged into `main` (d715fee) at Awin's request. GitHub Pages build succeeded; the live site serves the new design. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` updated. No site changes.
+
 ## 2026-12-20 · Dec 14 marks moved onto the right bars
 - `_data/home.yml`: `study.marks` positions corrected from Awin's review. Mark 1 from (792, 404) to (732, 340), beside the opening-low bar; mark 2 from (968, 238) to (881, 222), on top of the L2 signal bar; mark 3 from (1066, 778) to (1031, 726), under the L2 entry bar after the wedge. Labels and quotes unchanged.
 - `docs/DECISIONS.md` (D-015 now active), `NEXT_STEPS.md` updated.

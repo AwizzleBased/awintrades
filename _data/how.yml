@@ -1,0 +1,20 @@
+# How I Trade choices. Everything quoted here must be Awin's own words, copied from the entry it names.
+# tests/test_pages.py checks that each quote still appears in that entry.
+
+# § 04 One real trade: the chart (cropped to the session, nothing added) and a ledger of quotes.
+# crop is in image pixels.
+trade:
+  entry: 2026-12-17-breakout-above-resistance-high-2-held-to-target
+  image: /assets/journal/2026-12-17.png
+  width: 1835
+  height: 1003
+  crop: { x: 470, y: 140, w: 830, h: 802 }
+  ledger:
+    - label: "Context"
+      quote: "The market opened with a strong bull spike up to the 12/11 and 12/14 high, which had been resistance."
+    - label: "The setup"
+      quote: "It broke above the level, pulled back, and tested it. The level held, and a High 2 formed just above it. I bought the High 2 and held until my target."
+    - label: "Against it"
+      quote: "The main thing against it was that the market was far above the EMA after the spike. That weakened the trade, but it didn't invalidate it, because the breakout level was holding. I accepted it before I got in."
+    - label: "Management"
+      quote: "Once I was in, the trend was strong and part of me wanted to hold for a swing. But I'm trading 1 contract and still proving my consistency, so I followed my plan and took my target."

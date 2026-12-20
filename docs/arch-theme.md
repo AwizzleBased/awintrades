@@ -77,11 +77,11 @@ Measured as share of page area at 1440px wide:
 
 - The Quiet Discovery palette is the `.ar-quiet` class in `assets/arch.css` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon, #1A2687 for Community's blue invitation band, #E6E9FB for a blue wash on paper). A page opts in with `quiet: true`; since Dec 20 every page does.
 - Real charts on Home print onto the paper: `filter: brightness(1.226); mix-blend-mode: multiply` lifts TradingView's grey canvas (208) to white and multiplies it into the page. Tones only (D-022).
-- No invented trade markers on Home. The hero shows the newest entry's own chart (skipping the featured study's), cropped to the plot by trimming TradingView's fixed frame, with its date, title and grade attached below. The setup drawings show each pattern's shape only: no entry arrows, entry lines or leg labels.
-- Cobalt on Home is kept for: the trade study's marks and pen loop, process grades, the selected session in the archive, and hover and focus. Buttons and link underlines are ink.
-- Spacing on Home uses one scale (`--hm-cap` 12, `--hm-s2` 24, `--hm-s3` 48, `--hm-sec` 96, `--hm-pause` 128 once before the closing). Each paper section opens with a rule and its § number.
+- No invented trade markers on Home. The hero shows the newest entry's own chart (skipping the featured study's), cropped to the plot by trimming TradingView's fixed frame, and framed as a plate with a title strip (date, title, grade in a corner box) below it. The setup drawings show each pattern's shape only: no entry arrows, entry lines or leg labels.
+- Cobalt on Home is kept for: the trade study's marks and pen loop, process grades, "on Discord" in the carbon invitation band (cobalt-on-dark, D-026), and hover and focus. Buttons and link underlines are ink.
+- Spacing on Home uses one scale (`--hm-cap` 12, `--hm-s2` 24, `--hm-s3` 48, `--hm-sec` 96, `--hm-pause` 128, no longer used since the invitation became a carbon band). Each paper section opens with a rule and its § number.
 - Learn, Fig. 1 is drawn from `_data/market_cycle.yml`: every candle's open, high, low and close, the range band, the average and the four phase labels. It is labelled a conceptual diagram, not a real trading session, and carries no entry or signal.
-- `_data/home.yml` names the Meet Awin excerpt, the featured trade study (entry, crop, marks and quotes), the closing quote and any monthly reflections. Every quote must be copied from the entry it names; `tests/test_pages.py` checks this.
+- `_data/home.yml` names the Meet Awin excerpt, and the featured trade study (entry, crop, marks and quotes). Every quote must be copied from the entry it names; `tests/test_pages.py` checks this.
 
 ## Journal (Dec 20, 2026)
 
@@ -95,6 +95,6 @@ Measured as share of page area at 1440px wide:
 ## Learn, How I Trade, Community, About on the Quiet palette (Dec 20, 2026)
 
 - Each page has `quiet: true`. Layouts and content are unchanged.
-- Cobalt kept: the headline accent as each page's one focal point (Learn "Then the setup.", Community "Improve.", About's dash; confirmed by Awin), the giant setup code on each How I Trade card, active states (open question, current step, selected controls, Friday recap), the "now" and goal marks on timelines, annotation leaders and dimension labels in drawings, hover and focus.
+- Cobalt kept: the headline accent as each page's one focal point (Learn "Then the setup.", Community "Improve.", About's dash; confirmed by Awin), the giant setup code on each How I Trade card (and, since D-024, the current square in each sheet's atlas locator and the Dec 17 grade; the daily-loop dots are now ink), active states (open question, current step, selected controls, Friday recap), the "now" and goal marks on timelines, annotation leaders and dimension labels in drawings, hover and focus.
 - Moved to muted or ink: section numbers (`.ar-no`), plate numbers (`.ar-plate b`), crop marks, question and rule numbers, mono labels, About's links and revision badge, Community's "Fig." links and channel numbers.
 - Community's invitation band uses `--ar-cobalt-env` #1A2687: the new cobalt, deepened, so the band stays blue without being loud.

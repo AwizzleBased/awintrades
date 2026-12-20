@@ -9,11 +9,15 @@ What to do next, in order. Update this after every change: tick or remove what i
 ## Waiting on Awin
 
 - [x] **Dec 14 trade study marks (D-015).** Corrected and confirmed by Awin on Dec 20; each mark now touches its exact bar.
-- [ ] **Monthly reflection.** Optional: one line in Awin's own words per month for `_data/home.yml` → `reflections`. Leave it empty if not wanted.
-- [ ] **Merge.** The Dec 20 work is on branch `claude/compassionate-gauss-l8qu18` and not live. Pull request #9 is open (https://github.com/AwizzleBased/awintrades/pull/9); Awin reviews and merges it to make the work live.
+- [x] **Merge.** Pull request #9 merged on Dec 20 at Awin's request; the site is live.
+- [ ] **Merge #10.** https://github.com/AwizzleBased/awintrades/pull/10: hero plate, Method Atlas, Home as an entrance, colour. Waiting for Awin.
 
 ## Done recently
 
+- [x] **Colour rule** (D-026). Home ends in one carbon band with a cobalt-on-dark accent; How I Trade's buy/sell tags are ink. On the branch.
+- [x] **Home as an entrance** (D-025). Archive, setup atlas, closing quote, routine list and page links removed; a setups teaser added (the progress signal was tried and removed). On the branch; needs a pull request and merge to go live.
+- [x] **How I Trade as the Method Atlas** (D-024). On the branch; needs a pull request and merge to go live. Awin may want to supply his own line (and time) for the "Read" step.
+- [x] **Hero as a featured plate** (D-023). Bigger chart, less space above, a framed title strip, the grade as the one cobalt accent. On the branch; needs a pull request and merge to go live.
 - [x] **How I Trade drawings** (D-020). Pattern only; signal, entry and stop marks and the BUY/SELL stamps removed.
 - [x] **Page transitions** (D-021). Slow cross-fade between pages; off with reduced motion.
 - [x] **Palette rollout** (D-019). Learn, How I Trade, Community and About on the Quiet colours; cobalt trimmed to the brief's uses.
@@ -29,10 +33,11 @@ Nothing is waiting for approval.
 
 ## Ideas from the Dec 20 review (need Awin's approval)
 
+- **Community's if/then figure** marks long and short in green and red, outside the palette. Could become ink and cobalt like How I Trade's tags (D-026).
+
 - **Journal charts print onto the paper too,** like Home (D-022), so the entry pages match. CSS only.
-- **Three big quotes on Home** (Dec 9 in Meet Awin, Dec 14 in the study, the closing line) use similar styling. Consider making the Dec 9 line smaller, as a margin note, so the closing quote stays the one big statement.
 - **Hero intro and Meet Awin say similar things.** Awin could tighten one of them; this is his copy, so it waits for him.
-- **Learn is only linked at the very end of Home.** One link from the setup atlas or the trade study ("Read the context first") would connect it, if Awin wants that wording.
+- **Learn is linked from Home only in the header now** (D-025). If Awin wants a doorway, one line in the study ("Read the context first") could link it.
 - **Oregon and Japan** are in the brief but nowhere on the page. Only Awin can supply that (a photo, a line, a place name); nothing should be invented.
 
 ## Housekeeping

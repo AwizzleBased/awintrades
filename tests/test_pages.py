@@ -88,8 +88,6 @@ def test_home_quotes_are_awins_own_words(site):
     assert _norm(st["insight"]) in text
     for m in st["marks"]:
         assert _norm(m["quote"]) in text, m["n"]
-    about = _norm(page(site, "/awintrades/about/").get_text(" ", strip=True))
-    assert _norm(data["closing"]) in about
 
 
 def test_home_trade_study(site):
@@ -107,33 +105,20 @@ def test_home_trade_study(site):
     assert "Process grade" in st.get_text() and "A−" in st.select_one(".hm-st-meta").get_text()
 
 
-def test_home_archive_month(site):
+def test_home_is_an_entrance(site):
     doc = page(site, "/awintrades/")
-    month = doc.select_one("section.hm-archive aside.hm-month")
-    text = month.get_text(" ", strip=True)
-    assert "December 2026" in text and "13 sessions written, 1 sat out." in text
-    assert "Lowest grade this month · Dec 4 · D" in text
-    links = [a["href"] for a in month.select("a")]
-    assert "/awintrades/journal/#2026-12" in links and "/awintrades/journal/" in links
-
-
-def test_home_setups_and_community(site):
-    doc = page(site, "/awintrades/")
-    cards = doc.select(".hm-qs a")
-    assert [a["href"] for a in cards] == [
+    # the setups get a teaser that links into How I Trade, not the atlas
+    tease = doc.select_one("section.hm-tease")
+    assert "Four setups. One repeatable process." in tease.get_text()
+    assert [a["href"] for a in tease.select(".hm-tease-codes a")] == [
         f"/awintrades/how-i-trade/#{k}" for k in ("h2", "fl2", "l2", "fh2")
     ]
-    atlas = doc.select_one(".hm-atlas-sec")
-    assert "Drawings of each pattern, not real sessions." in atlas.get_text()
-    # the drawings show the pattern only: no entry arrows, entry lines or leg labels
-    for sk in atlas.select("svg.hm-sk"):
-        assert not sk.select("text, .hm-sig, .hm-entry"), sk
     join = doc.select_one(".hm-close a.st-btn")
     assert join["href"] == "https://discord.gg/bBXFQ883wz"
-    assert [a["href"] for a in doc.select("nav.hm-index a")] == [
-        "/awintrades/journal/", "/awintrades/learn/", "/awintrades/how-i-trade/", "/awintrades/about/"
-    ]
-
+    # what belongs on the deeper pages stays there
+    assert not doc.select(".hm-archive, .hm-graph, .hm-atlas-sec, .hm-day, nav.hm-index, .hm-thought, .hm-pulse")
+    assert [s.select_one(".hm-no").get_text() for s in doc.select("main section")[1:]] == [
+        "§ 02 · Meet Awin", "§ 03 · A difficult day, studied", "§ 04 · The method", "§ 05 · Discord"]
 
 def test_home_hero_follows_the_newest_chart(site_without_dec18):
     fig = page(site_without_dec18, "/awintrades/").select_one("figure.hm-latest")
@@ -163,15 +148,20 @@ def test_home_follows_the_newest_entry(tmp_path):
     # the newest entry has no chart: the hero keeps the newest chart and says it is from the journal
     hero = doc.select_one("figure.hm-latest")
     assert "From the journal" in hero.figcaption.get_text() and "zz-no-chart-day" not in str(hero)
-    on = doc.select_one(".hm-cards .hm-card.is-on")
-    assert "No chart day" in on.get_text()
 
 
 def test_how_keeps_every_setup(site):
     doc = page(site, "/awintrades/how-i-trade/")
     assert doc.h1.get_text(strip=True) == "How I trade"
-    assert len(doc.select(".hw-loop li")) == 4
-    assert len(doc.select(".hw-rules li")) == 5
+    # the daily loop: Prepare, Read, Execute, Review, Journal
+    assert [li.b.get_text() for li in doc.select(".hw-loop li")] == ["Prepare", "Read", "Execute", "Review", "Journal"]
+    rules = doc.select(".hw-rules li")
+    assert [li.select_one(".hw-pn").get_text() for li in rules] == ["1", "2", "3", "4", "5"]
+    # the one drawing among the rules is labelled conceptual, and carries no trade marks
+    rng = doc.select_one(".hw-rules .hw-range")
+    assert rng.select_one("svg")["aria-label"].startswith("Conceptual drawing, not a real session")
+    assert "Conceptual drawing, not a real session" in rng.figcaption.get_text()
+    assert not rng.select("text")
     for k in ("h2", "fl2", "l2", "fh2"):
         sec = doc.select_one(f"section.hw-play#{k}")
         assert sec, k
@@ -194,6 +184,27 @@ def test_how_keeps_every_setup(site):
     assert grid == ["#h2", "#fl2", "#l2", "#fh2"]
     assert doc.select_one("dialog#zoom")
     assert "Al Brooks" in doc.get_text()
+    # each open sheet carries the atlas locator, with its own setup marked
+    for k in ("h2", "fl2", "l2", "fh2"):
+        loc = doc.select_one(f'.hw-fc-back#fc-{k} .hw-loc')
+        assert [x["href"] for x in loc.select("a")] == ["#h2", "#fl2", "#l2", "#fh2"], k
+        assert loc.select_one("a[aria-current]")["href"] == f"#{k}", k
+
+
+def test_how_real_trade_is_awins_own_words(site):
+    data = yaml.safe_load((REPO / "_data/how.yml").read_text())["trade"]
+    doc = page(site, "/awintrades/how-i-trade/")
+    sec = doc.select_one("section.hw-trade")
+    text = _entry_text(site, data["entry"])
+    rows = sec.select(".hw-ledger div")
+    for row, want in zip(rows, data["ledger"]):
+        assert _norm(want["quote"]) in text, want["label"]
+        assert _norm(row.dd.get_text()) == _norm(want["quote"])
+    # the takeaway row is the entry's own takeaway
+    assert _norm(rows[-1].dd.get_text()) in text
+    assert sec.select_one(".hw-trade-crop img")["src"] == "/awintrades" + data["image"]
+    assert sec.select_one("a.hw-trade-more")["href"] == "/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/"
+    assert sec.select_one(".ar-grade").get_text() == "A"
 
 
 @pytest.mark.parametrize("url,words", [
@@ -205,17 +216,3 @@ def test_words_kept(site, url, words):
     text = page(site, url).get_text(" ", strip=True)
     for w in words:
         assert w in text, w
-
-
-def test_home_grade_graph_uses_every_post(site):
-    doc = page(site, "/awintrades/")
-    posts = sorted((site.parent / "src" / "_posts").glob("*.md")) if (site.parent / "src").exists() else []
-    pts = doc.select(".hm-graph .hm-pts .hm-pt")
-    cards = doc.select(".hm-cards .hm-card")
-    assert len(pts) == len(cards) >= 27
-    if posts:
-        assert len(pts) == len(posts)
-    text = doc.select_one(".hm-graph").find_parent("section").get_text(" ", strip=True)
-    assert "says nothing about profit" in text
-    sat = [p for p in pts if "sat out" in p.get("aria-label", "").lower()]
-    assert len(sat) == 7

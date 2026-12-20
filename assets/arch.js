@@ -124,4 +124,11 @@
   }
   fromHash();
   window.addEventListener('hashchange', fromHash);
+  // the atlas locator in an open sheet: a link whose hash is already in the address bar fires no hashchange
+  table.querySelectorAll('.hw-loc a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.hasAttribute('aria-current')) { e.preventDefault(); return; }
+      if (location.hash === a.getAttribute('href')) { e.preventDefault(); fromHash(); }
+    });
+  });
 })();

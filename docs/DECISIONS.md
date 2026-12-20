@@ -9,6 +9,31 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-026 · Colour back on the rule: Home's carbon band, How I Trade's tags
+- **Date:** 2026-12-20 · **Decided by:** Awin ("what happened to our color rule", then "Do both" on the proposal) · **Status:** active
+- **Decision:** (1) Home's Discord invitation becomes the page's one carbon band, full width, with "on Discord" in cobalt-on-dark (#9AA8FF) as its one accent and a light button. The band's edge replaces the section's top rule; it sits one section gap (96px) after § 04. (2) How I Trade's "H2 · buy", "L2 · sell" (and FL2, FH2) tags drop green and red: they now take the text colour of their sheet (ink on paper, light on carbon). Cobalt stays on the giant setup code beside them.
+- **Why:** D-025 removed the archive, which was Home's only carbon section, so below the hero the page was all paper and had no cobalt below the study. The green and red tags were older styling outside the paper, carbon and cobalt palette.
+- **Not changed:** Community's if/then plan figure still marks long and short in green and red (`--ar-long`, `--ar-short`); listed in `NEXT_STEPS.md`.
+
+### D-025 · The homepage is an entrance, not a sitemap
+- **Date:** 2026-12-20 · **Decided by:** Awin (the new role, sequence, what to keep and what to cut; the brief's section 7 rewritten at his request); details by Claude, approved as proposed · **Status:** active
+- **Decision:** Home keeps the hero, a shorter Meet Awin (first paragraph, the Dec 9 line, "Read my story"), the Dec 14 study (chart, marks and notes, the lesson line, a link; the takeaway block is gone), a new § 04 "The record" ("27 sessions documented · Process graded, not P&L." with one small tick per session, filled traded and hollow sat out, and a Journal link, beside the teaser "Four setups. One repeatable process." with H2 · FL2 · L2 · FH2 linking into How I Trade), and § 05, the Discord invitation (heading, the existing sentence about plan, live notes and recap, the join button). Removed: the dark archive with its grade graph, cards and month summary; the setup quadrant and drawings; the closing quote; the three-step routine list; the "Keep exploring" links.
+- **Why:** Home had started to duplicate the Journal, Learn, How I Trade, About and Community pages. The page is now 3,407px tall at 1440 wide (was 6,237px).
+- **Update, same day:** Awin removed § 04 "The record" (the session line and tick row). The setups teaser stays as its own § 04 "The method": the line, H2 · FL2 · L2 · FH2 and "How I trade →".
+- **Replaces:** D-006 (homepage blueprint). D-017's closing quote is gone too; the closing is now the invitation alone.
+
+### D-024 · How I Trade becomes the Method Atlas
+- **Date:** 2026-12-20 · **Decided by:** Awin (brief and structure; plan approved with the proposed fallbacks); layout by Claude · **Status:** active
+- **Decision:** The page follows six parts: opening statement, the daily loop (Prepare → Read → Execute → Review → Journal), five numbered rule plates, the 2×2 setup atlas, one real trade, closing and navigation. All existing content is kept word for word. New words are limited to labels (section names, grid references A1–B2, margin notes, ledger labels). "Read" reuses rules R2 and R3 because Awin supplied no line for it. The old lead is split: its first sentence opens the page and its second closes it. The real trade is Dec 17 (H2, grade A, not used elsewhere), shown with no added marks; every ledger line is quoted from the entry.
+- **Why:** the page should read as Awin's own manual and research record rather than a course. The plates point to where each rule shows on the site instead of illustrating it, so there is only one new drawing (rule 4) and no market-cycle picture beyond Learn's. The atlas keeps its open-in-place sheets because they already hold every setup without making the page long; the locator gives it an atlas's sense of place.
+- **Open:** Awin can replace the "Read" step's line and add a time for it at any point.
+
+### D-023 · The hero chart becomes a featured plate
+- **Date:** 2026-12-20 · **Decided by:** Awin's feedback (chart too small, too much space above, wants a deliberate caption or frame, one well-placed cobalt accent); the design below by Claude · **Status:** active
+- **Decision:** The hero chart spans 7 of 12 columns and sits in one ink frame with a title strip below it: date, entry title and "My chart from that session" on the left, "Process grade" and the grade large in cobalt in a corner box on the right. The hero starts 48px under the header (was 80px). Only existing words are used.
+- **Why:** the plate borrows the title-block language the site already uses (the hero title block, the footer), so the chart reads as a sheet from the journal rather than a pasted screenshot. The grade is the brief's own use of cobalt (process grades), so the accent carries meaning rather than decoration, and it says what the site is about (process) in the first view.
+- **Not changed:** the headline, intro and title-block text; the chart crop and print treatment (D-022); Meet Awin's layout, apart from tighter dots in its date row.
+
 ### D-022 · Homepage refinements from a strict review
 - **Date:** 2026-12-20 · **Decided by:** Awin asked for a strict creative review and the highest-value refinements; the choices below by Claude · **Status:** active
 - **Decision:** (1) Real charts on Home print onto the paper (grey canvas lifted and multiplied into the page; tones only). (2) Meet Awin becomes one spread, statement left and his journal line right, instead of three offset fragments. (3) The closing links become a ruled contents list instead of a four-column row.
@@ -93,7 +118,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 - **Decision:** Every quote on the homepage is chosen in `_data/home.yml` and copied word for word from the entry it names; a test enforces it.
 
 ### D-006 · Homepage blueprint
-- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** superseded by D-025
 - **Decision:** Hero, Meet Awin, featured trade study, living archive, setup atlas (H2, FL2, L2, FH2 in four quadrants), closing with a Discord invitation. The hero visual is now governed by D-011.
 
 ### D-005 · Cobalt is selective

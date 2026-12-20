@@ -1,3 +1,23 @@
+{%- if page.collection == 'posts' -%}
+{%- comment -%} A journal entry: its own chart is the preview image, its takeaway the description. {%- endcomment -%}
+{%- assign parts = page.content | split: 'assets/journal/' -%}
+{%- if parts.size > 1 -%}{%- assign shot = parts[1] | split: '"' | first | split: ')' | first -%}{%- assign img = site.baseurl | append: '/assets/journal/' | append: shot -%}{%- else -%}{%- assign img = site.baseurl | append: '/assets/og.jpg' -%}{%- endif -%}
+{%- assign u = site.url | append: site.baseurl | append: page.url -%}
+{%- assign d = page.takeaway | default: site.description %}
+<title>{{ page.title }} · {{ site.title }}</title>
+<meta name="description" content="{{ d | escape }}">
+<link rel="canonical" href="{{ u }}">
+<link rel="icon" href="{{ site.baseurl }}/assets/icon/icon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ site.baseurl }}/assets/icon/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/icon/icon-180.png">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }} · {{ page.date | date: '%b %-d, %Y' }}">
+<meta property="og:description" content="{{ d | escape }}">
+<meta property="og:url" content="{{ u }}">
+<meta property="og:image" content="{{ site.url }}{{ img }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else -%}
 {%- if page.view == 'home' -%}{%- assign t = site.title -%}{%- else -%}{%- assign t = page.title | append: ' · ' | append: site.title -%}{%- endif -%}
 {%- assign d = page.description | default: site.description -%}
 {%- assign u = page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url -%}
@@ -17,3 +37,4 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Awin Trades: With the trend. Against the noise.">
 <meta name="twitter:card" content="summary_large_image">
+{%- endif %}

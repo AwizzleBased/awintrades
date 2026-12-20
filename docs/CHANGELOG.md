@@ -1,0 +1,92 @@
+# Changelog
+
+Technical changes, newest first. One entry per change: date, what changed, the files, and the commit when there is one.
+
+---
+
+## 2026-12-20 · Dec 14 marks moved onto the right bars
+- `_data/home.yml`: `study.marks` positions corrected from Awin's review. Mark 1 from (792, 404) to (732, 340), beside the opening-low bar; mark 2 from (968, 238) to (881, 222), on top of the L2 signal bar; mark 3 from (1066, 778) to (1031, 726), under the L2 entry bar after the wedge. Labels and quotes unchanged.
+- `docs/DECISIONS.md` (D-015 now active), `NEXT_STEPS.md` updated.
+
+## 2026-12-20 · Homepage refinements after the creative review
+- `assets/arch/home.css`: hero and trade-study chart images get `filter: brightness(1.226); mix-blend-mode: multiply` on a paper background (grey TradingView canvas becomes the page); hero frame moved 14px off the chart with `outline-offset`; on phones both charts get a top and bottom rule. Meet Awin regrids to text in columns 1–6 and the excerpt in 8–12 beside it (tablet keeps it below). Closing links (`.hm-index`) become ruled rows, name and description side by side; the tablet two-column rules are removed.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-022), `NEXT_STEPS.md` (review ideas), `arch-theme.md` updated.
+
+## 2026-12-20 · Pull request opened
+- Opened pull request #9 from `claude/compassionate-gauss-l8qu18` into `main`. `docs/CURRENT_STATE.md` and `docs/NEXT_STEPS.md` note it. No site changes.
+
+## 2026-12-20 · How I Trade drawings cleaned; page transitions
+- `how-i-trade/index.html`: removed from the four drawings every `hw-mark` (including `hw-mark-sig`), `hw-entry`, `hw-stop` and `hw-other` element and the H1/H2/L1/L2/FL1/FL2/FH1/FH2, "Entry …" and "Stop …" labels (36 lines). Removed the four `hw-mx-dir` BUY/SELL stamps from the setup grid. Each drawing's `aria-label` now describes the pattern only. Written text, headings, legend, screenshots and the stepper script unchanged.
+- `assets/arch/how.css`: removed the now unused `hw-mark`, `hw-mark-sig`, `hw-entry`, `hw-stop`, `hw-other` and `hw-mx-dir` rules.
+- `assets/arch.css`: cross-document View Transitions (`@view-transition { navigation: auto; }` inside a no-preference reduced-motion query) and a slow root cross-fade.
+- `tests/test_pages.py`: `test_how_keeps_every_setup` now checks the drawings carry no marks or signal labels, the grid has no stamps, and the written sequence is still there.
+- `docs/arch-theme.md`, `CURRENT_STATE.md`, `DECISIONS.md` (D-020, D-021), `NEXT_STEPS.md` updated.
+
+## 2026-12-20 · Headline accents confirmed
+- `docs/DECISIONS.md` (D-019), `CURRENT_STATE.md`, `NEXT_STEPS.md`, `arch-theme.md`: recorded that Awin keeps the cobalt headline accents on Learn, Community and About. No site changes.
+
+## 2026-12-20 · Quiet palette on every page
+- `learn/index.html`, `how-i-trade/index.html`, `community/index.html`, `about/index.html`: added `quiet: true` to the front matter. No content or markup changed.
+- `assets/arch.css`: `.ar-quiet` gains `--ar-cobalt-env` #1A2687 and `--ar-cobalt-soft` #E6E9FB; under it, `.ar-no` and `.ar-plate b` are muted or ink, and crop marks are ink. Header comment updated.
+- `assets/arch/learn.css`: question numbers muted.
+- `assets/arch/how.css`: timeline labels ink; rule numbers, "The sequence" headings and the step counter muted.
+- `assets/arch/community.css`: "Fig." links, the plan time label and channel numbers ink.
+- `assets/arch/about.css`: link underlines ink (cobalt on hover), title-block head, step numbers and lesson and "honest" labels muted, quote mark ink, revision badge ink.
+- `tests/test_layout.py`: new test that all seven page types carry `ar-quiet` and theme-color #F7F7F5.
+- `docs/arch-theme.md`, `CURRENT_STATE.md`, `DECISIONS.md` (D-019; D-004 closed), `NEXT_STEPS.md` updated.
+
+## 2026-12-20 · Journal aligned with the shared design
+- `assets/arch.css`: the Quiet Discovery palette moved here as the `.ar-quiet` class (tokens, plus the ink Join button and ink link underlines).
+- `assets/arch/home.css`: its own palette block removed; it now only sets the `--hm-*` spacing tokens and the carbon-section link colours.
+- `_layouts/arch.html`: `quiet: true` adds `ar-quiet` to the body and sets theme-color #F7F7F5; entries get `is-entry`; the footer sheet on an entry reads "Journal · <date>".
+- `_includes/meta.html`: entries get the link-preview tags the old journal layout had (chart as image, takeaway as description, `og:type` article, canonical).
+- `_config.yml`: post defaults now `layout: post`, `nav: journal`, `quiet: true`.
+- `index.html`: `quiet: true`.
+- `journal/index.html`, `_layouts/post.html`: now `layout: arch`, content wrapped in `ar-wrap jr-wrap`. No content or markup inside changed.
+- `assets/arch/journal.css`: new; the Journal styles rebuilt on the shared tokens, scoped to `.is-journal`.
+- Removed `_layouts/journal.html` and `assets/journal.css`.
+- `tests/test_layout.py`: the Journal shell test now checks both the month page and an entry (shared header, fonts, styles, quiet palette, footer); new test for the entry's footer sheet.
+- `docs/arch-theme.md`, `CURRENT_STATE.md`, `DECISIONS.md` (D-018, D-001 and D-004 updated), `NEXT_STEPS.md` updated.
+
+## 2026-12-20 · Closing line removed from Home
+- `index.html`: removed the closing's line drawing, cobalt dot and its two labels (`hm-close-mark`).
+- `assets/arch/home.css`: removed their styles; the closing quote now has no top margin, so the section opens after exactly one 128px pause. Header comment updated (cobalt no longer used for a closing dot).
+- `tests/test_pages.py`: `test_home_follows_the_newest_entry` no longer looks for the closing link; it now checks that when the newest entry has no chart, the hero keeps the newest chart and labels it "From the journal".
+- `docs/arch-theme.md`, `docs/CURRENT_STATE.md`, `docs/DECISIONS.md` (D-017), `docs/NEXT_STEPS.md` updated.
+
+## 2026-12-20 · Design brief confirmed
+- `docs/CURRENT_STATE.md`, `docs/DECISIONS.md` (D-003): noted that Awin confirmed `DESIGN_BRIEF.md`. No site changes.
+
+## 2026-12-20 · Shared project memory in `/docs`
+- Added `docs/README.md`, `DESIGN_BRIEF.md`, `CURRENT_STATE.md`, `DECISIONS.md`, `NEXT_STEPS.md` and `CHANGELOG.md`.
+- Removed `docs/PROJECT_BRIEF.md`; its content moved into the files above.
+- No changes to the site's pages, styles, scripts, data or tests.
+
+## 2026-12-20 · Project brief (commit 1fb9ac9)
+- Added `docs/PROJECT_BRIEF.md` (since replaced, see above).
+
+## 2026-12-20 · Real chart in the hero, no invented markers, one spacing scale (commit e004c81)
+- `index.html`: the hero shows the newest entry's chart (Liquid picks the newest post with an `assets/journal/` image, skipping the trade study's entry), with a caption carrying the date, title link and grade. The title block moved under the intro. Setup drawings lost their `hm-sig` arrows, entry lines and leg labels.
+- `assets/arch/home.css`: spacing tokens `--hm-cap`, `--hm-s2`, `--hm-s3`, `--hm-sec`, `--hm-pause` replace `--hm-gap` and one-off margins. Each section opens with a rule. The chart crop trims TradingView's frame with negative margins. Candle-figure and signal styles removed.
+- `learn/index.html`: Fig. 1 is drawn by Liquid from `_data/market_cycle.yml`; H1, H2, the setup box, lead line and dimension line removed; caption "Conceptual diagram, not a real trading session".
+- `_data/market_cycle.yml`: new; 27 candles (o, h, l, c), range band, average, four phases.
+- `assets/arch/learn.css`: signal-mark styles removed; label sizes adjusted.
+- `tests/test_pages.py`: tests for the hero chart (and its fallback when the newest entry changes), drawings without markers, and the Learn diagram matching its data with no signals.
+- `docs/arch-theme.md`: Home and Learn notes updated.
+
+## 2026-12-20 · Small candle study in the hero (commit e96fcaf)
+- Replaced the hero's line drawing with a small SVG candle figure. Rejected by Awin and removed in e004c81.
+
+## 2026-12-20 · Home "Quiet Discovery" redesign (commit c12b0aa)
+- `index.html` rewritten: hero with title block, Meet Awin, the Dec 14 trade study with marks, the archive with a month summary, the setup grid, the closing and Discord invitation.
+- `assets/arch/home.css` rewritten, with the Quiet Discovery palette scoped to `.is-home`.
+- `_data/home.yml`: new; quotes, trade study crop and marks, closing line.
+- `tests/test_pages.py`, `tests/test_links.py`: homepage tests, including a check that every quote matches its entry word for word.
+- `docs/arch-theme.md`: Home section added.
+
+## Before Dec 20
+- #8: softer palette, A logo, real Discord posts, flip-card setups.
+- #7: Market Architecture theme for Home, Learn, How I Trade, Community and About.
+- #5: wide 1400px column on big screens.
+- #4: whole site in the light "Open desk" style.
+- #3: journal chart pinned beside the write-up on wide screens.

@@ -1,5 +1,5 @@
 ---
-layout: journal
+layout: arch
 ---
 {%- assign first = content | split: '</p>' | first -%}
 {%- if first contains '<img' -%}
@@ -15,6 +15,7 @@ layout: journal
 {%- comment -%} Posts write ### headings; under the page's h1 they become h2 (and #### becomes h3). {%- endcomment -%}
 {%- assign body = body | replace: '<h3', '<h2' | replace: '</h3>', '</h2>' | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' -%}
 {%- assign sat = false -%}{%- if page.status == 'sat out' -%}{%- assign sat = true -%}{%- endif -%}
+<div class="ar-wrap jr-wrap">
 {% include journal-week.html date=page.date %}
 <article>
   <div class="jr-title">
@@ -49,3 +50,4 @@ layout: journal
   </div>
   {% include journal-pager.html %}
 </article>
+</div>

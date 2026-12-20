@@ -14,7 +14,7 @@
 
 /* Fig. 1 drawing */
 .is-learn .ln-draw { display: block; width: 100%; height: auto; color: var(--ar-ink); font-family: var(--ar-mono); }
-.is-learn .ln-draw text { font-size: 14px; fill: var(--ar-muted); text-anchor: middle; }
+.is-learn .ln-draw text { font-size: 10.5px; fill: var(--ar-muted); text-anchor: middle; }
 .is-learn .ln-grid path { fill: none; stroke: var(--ar-line); stroke-width: 1; stroke-dasharray: 2 5; }
 .is-learn .ln-brk path { fill: none; stroke: var(--ar-ink); stroke-width: 1.3; }
 .is-learn .ln-brk text { fill: var(--ar-ink); }
@@ -23,13 +23,7 @@
 .is-learn .ln-up rect { fill: var(--ar-surface); stroke: var(--ar-ink); stroke-width: 1.2; }
 .is-learn .ln-dn rect { fill: var(--ar-ink); stroke: var(--ar-ink); stroke-width: 1.2; }
 .is-learn .ln-ema { fill: none; stroke: var(--ar-cobalt); stroke-width: 1.4; opacity: .55; }
-.is-learn .ln-hx text { fill: var(--ar-ink); font-size: 12px; }
 html.ar-motion .is-learn .ar-draw.is-in .ln-ema { stroke-dashoffset: 0; }
-.is-learn .ln-dimg path { fill: none; stroke: var(--ar-muted); stroke-width: 1.2; }
-.is-learn .ln-set rect { fill: none; stroke: var(--ar-cobalt); stroke-width: 2; }
-.is-learn .ln-set .ln-h2 { text-anchor: middle; font-size: 12px; }
-.is-learn .ln-set .ln-lead { fill: none; stroke: var(--ar-cobalt); stroke-width: 1.4; stroke-dasharray: 3 4; }
-.is-learn .ln-set text { fill: var(--ar-cobalt); text-anchor: end; font-weight: 500; }
 
 .is-learn .ln-rule { margin-bottom: 0; }
 
@@ -58,7 +52,7 @@ html.ar-motion .is-learn .ar-draw.is-in .ln-ema { stroke-dashoffset: 0; }
 
 /* enhanced (script running) */
 .is-learn .ln-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.is-learn .ln-btn-n { font-size: 13px; font-weight: 500; color: var(--ar-cobalt); letter-spacing: .02em; }
+.is-learn .ln-btn-n { font-size: 13px; font-weight: 500; color: var(--ar-muted); letter-spacing: .02em; }
 .is-learn .ln-btn-t { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
 .is-learn .ln-btn:hover .ln-btn-t { color: var(--ar-cobalt); text-decoration-color: var(--ar-cobalt); }
 .is-learn .ln-btn[aria-expanded="true"] .ln-btn-t { text-decoration-color: var(--ar-cobalt); }
@@ -137,7 +131,7 @@ html.ar-motion .is-learn .ar-draw.is-in .ln-ema { stroke-dashoffset: 0; }
   .is-learn .ln-t2 { margin-left: 1ch; }
   .is-learn .ln-hero-low { margin-top: 40px; }
   .is-learn .ln-hero-txt .ar-lead { font-size: 18px; }
-  .is-learn .ln-draw text { font-size: 15px; }
+  .is-learn .ln-draw text { font-size: 12.5px; }
   .is-learn .ln-qs { padding-top: 64px; padding-bottom: 72px; }
   .is-learn .ln-step { grid-template-columns: 60px minmax(0, 1fr); padding-left: 32px; }
   .is-learn .ln-giant { font-size: 84px; }

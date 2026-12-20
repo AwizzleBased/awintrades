@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {% include meta.html %}
-<meta name="theme-color" content="#F1F0EC">
+<meta name="theme-color" content="{% if page.quiet %}#F7F7F5{% else %}#F1F0EC{% endif %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/arch.css">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/arch/{{ page.nav }}.css">
 </head>
-<body class="ar is-{{ page.nav }}">
+<body class="ar is-{{ page.nav }}{% if page.quiet %} ar-quiet{% endif %}{% if page.collection == 'posts' %} is-entry{% endif %}">
 <a class="ar-skip" href="#main">Skip to main content</a>
 <header class="ar-head">
   <div class="ar-wrap ar-head-in">
@@ -44,7 +44,7 @@
       <div><dt>Drawn by</dt><dd>Awin</dd></div>
       <div><dt>Scale</dt><dd>5-minute chart</dd></div>
       <div><dt>Market</dt><dd>ES futures</dd></div>
-      <div><dt>Sheet</dt><dd>{{ page.sheet | default: page.title }}</dd></div>
+      <div><dt>Sheet</dt><dd>{% if page.collection == 'posts' %}Journal · {{ page.date | date: '%b %-d, %Y' }}{% else %}{{ page.sheet | default: page.title }}{% endif %}</dd></div>
     </dl>
     <div class="ar-foot-low">
       <p>Educational content only. Not financial advice. Futures trading involves substantial risk of loss and is not suitable for everyone.</p>

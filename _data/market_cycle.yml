@@ -1,0 +1,48 @@
+# Learn, Fig. 1: the market cycle, drawn as SVG from these numbers. Rendered by learn/index.html.
+# A conceptual diagram, not a real trading session. No entries, signals, stops or targets: context only.
+# Coordinates are SVG units (the drawing spans x 12–398, y 12–268). x is a bar's centre; o, h, l, c are y positions
+# (open, high, low, close), so a smaller y is a higher price. A bar is up when c is above o (c < o).
+body: 8
+candles:
+  # quiet start
+  - { x: 26, o: 249.1, h: 243.9, l: 254.2, c: 246.5 }
+  - { x: 40, o: 246.5, h: 241.4, l: 251.6, c: 249.1 }
+  - { x: 54, o: 249.1, h: 243.9, l: 251.6, c: 245.2 }
+  # spike
+  - { x: 68, o: 245.2, h: 221, l: 246.5, c: 223.6 }
+  - { x: 82, o: 223.6, h: 198.1, l: 226.1, c: 200.6 }
+  - { x: 96, o: 200.6, h: 177.7, l: 203.2, c: 180.2 }
+  - { x: 110, o: 180.2, h: 162.4, l: 182.8, c: 164.9 }
+  # channel
+  - { x: 124, o: 164.9, h: 159.8, l: 175.1, c: 172.6 }
+  - { x: 138, o: 172.6, h: 157.2, l: 175.1, c: 159.8 }
+  - { x: 152, o: 159.8, h: 152.2, l: 164.9, c: 154.7 }
+  - { x: 166, o: 154.7, h: 149.6, l: 162.4, c: 159.8 }
+  - { x: 180, o: 159.8, h: 147.1, l: 162.4, c: 149.6 }
+  - { x: 194, o: 149.6, h: 139.4, l: 154.7, c: 142 }
+  - { x: 208, o: 142, h: 136.9, l: 149.6, c: 147.1 }
+  - { x: 222, o: 147.1, h: 131.8, l: 149.6, c: 134.3 }
+  # trading range
+  - { x: 236, o: 134.3, h: 126.7, l: 142, c: 139.4 }
+  - { x: 250, o: 139.4, h: 134.3, l: 147.1, c: 144.5 }
+  - { x: 264, o: 144.5, h: 131.8, l: 147.1, c: 133 }
+  - { x: 278, o: 133, h: 126.7, l: 139.4, c: 136.9 }
+  - { x: 292, o: 136.9, h: 134.3, l: 145.8, c: 143.2 }
+  - { x: 306, o: 143.2, h: 129.2, l: 144.5, c: 130.5 }
+  - { x: 320, o: 130.5, h: 126.7, l: 139.4, c: 138.1 }
+  - { x: 334, o: 138.1, h: 131.8, l: 142, c: 133 }
+  - { x: 348, o: 133, h: 126.7, l: 136.9, c: 127.9 }
+  # breakout
+  - { x: 362, o: 127.9, h: 108.8, l: 129.2, c: 110.1 }
+  - { x: 376, o: 110.1, h: 93.5, l: 111.4, c: 94.8 }
+  - { x: 390, o: 94.8, h: 80.8, l: 96.1, c: 82 }
+# the trading range, as a band behind its bars
+range: { x: 227, y: 125.4, w: 130, h: 22.2 }
+# a 20-bar average under the bars: points along the line
+average: "26,246.5 40,246.9 54,246.6 68,243.1 82,236.5 96,227.9 110,218.2 124,211.2 138,203.3 152,195.8 166,190.3 180,184 194,177.5 208,172.8 222,166.9 236,162.7 250,159.9 264,155.8 278,152.8 292,151.4 306,148.1 320,146.6 334,144.5 348,142 362,137.1 376,130.6 390,123.1"
+# the phases, read left to right: a bracket over the bars from `from` to `to`, with its label above
+phases:
+  - { label: "Spike", from: 62, to: 116, ty: 26 }
+  - { label: "Channel", from: 118, to: 228, ty: 26 }
+  - { label: "Trading range", from: 230, to: 354, ty: 26 }
+  - { label: "Breakout", from: 356, to: 396, ty: 26 }

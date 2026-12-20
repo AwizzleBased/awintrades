@@ -31,7 +31,7 @@
 .is-how .hw-loop li:last-child::before { right: 50%; }
 .is-how .hw-loop li::after { content: ""; position: absolute; left: 0; top: 37px; width: 16px; height: 16px; border: 2px solid var(--ar-cobalt); border-radius: 50%; background: var(--ar-paper); }
 .is-how .hw-loop li:first-child::after { background: var(--ar-cobalt); }
-.is-how .hw-loop-t { position: absolute; left: 0; top: 0; font-family: var(--ar-mono); font-size: 14px; color: var(--ar-cobalt); font-weight: 500; }
+.is-how .hw-loop-t { position: absolute; left: 0; top: 0; font-family: var(--ar-mono); font-size: 14px; color: var(--ar-ink); font-weight: 500; }
 .is-how .hw-loop b { display: block; font-size: clamp(30px, 3vw, 44px); line-height: 1; font-weight: 800; letter-spacing: -0.015em; font-variation-settings: "wdth" 114; }
 .is-how .hw-loop b::before { content: "0" counter(hw); display: block; margin-bottom: 14px; font-family: var(--ar-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ar-muted); }
 .is-how .hw-loop p { margin: 14px 0 0; max-width: 26ch; font-size: 16px; color: var(--ar-body); }
@@ -48,7 +48,7 @@
 .is-how .hw-rules { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ar-ink); }
 .is-how .hw-rules li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 30px 0 32px; border-top: 1px solid var(--ar-ink); }
 .is-how .hw-rules li:first-child { border-top-width: 2px; }
-.is-how .hw-r { font-family: var(--ar-mono); font-size: 16px; font-weight: 500; color: var(--ar-cobalt); padding-top: .5em; }
+.is-how .hw-r { font-family: var(--ar-mono); font-size: 16px; font-weight: 500; color: var(--ar-muted); padding-top: .5em; }
 .is-how .hw-rt b { display: block; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: "wdth" 112; color: var(--ar-ink); }
 .is-how .hw-rt > span { display: block; margin-top: 12px; font-size: 18px; color: var(--ar-body); max-width: 46ch; }
 
@@ -65,7 +65,6 @@
 .is-how .hw-mx thead td, .is-how .hw-mx thead th { border: 0; }
 .is-how .hw-mx .hw-fc-front { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 280px; padding: 24px 28px 26px; color: var(--ar-on-dark); text-decoration: none; transition: background .25s, color .25s; }
 .is-how .hw-mx .hw-fc-front b { font-size: clamp(64px, 8.6vw, 140px); line-height: .84; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 118; }
-.is-how .hw-mx-dir { margin-top: 14px; padding: 3px 10px; border: 1px solid currentColor; font-family: var(--ar-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .is-how .hw-mx-name { margin-top: auto; padding-top: 24px; font-family: var(--ar-mono); font-size: 13px; }
 .is-how .hw-mx-sk { position: absolute; right: 24px; bottom: 22px; width: 42%; max-width: 220px; height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .9; }
 .is-how .hw-mx .hw-fc-front:hover { background: var(--ar-surface); color: var(--ar-cobalt); }
@@ -162,13 +161,6 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-svg .hw-zone { fill: var(--zone); }
 .is-how .hw-svg .hw-swing { fill: none; stroke: var(--cob); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .is-how .hw-svg .hw-dim { fill: none; stroke: var(--cob); stroke-width: 1.2; }
-.is-how .hw-svg .hw-mark { fill: none; stroke: var(--cob); stroke-width: 1.5; stroke-dasharray: 4 3; }
-.is-how .hw-svg .hw-mark-sig { fill: var(--cob); fill-opacity: .14; stroke-dasharray: none; stroke-width: 2; }
-.is-how .hw-svg .hw-entry { fill: none; stroke: var(--hw-long); stroke-width: 2; }
-.is-how .hw-side--bear .hw-svg .hw-entry { stroke: var(--hw-short); }
-.is-how .hw-svg .hw-stop { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
-.is-how .hw-svg .hw-other { fill: none; stroke: var(--hw-short); stroke-width: 1.6; stroke-dasharray: 3 3; }
-.is-how .hw-side--bear .hw-svg .hw-other { stroke: var(--hw-long); }
 .is-how .hw-svg .hw-lead { fill: none; stroke: var(--cob); stroke-width: 1; }
 .is-how .hw-svg .hw-dot { fill: var(--cob); }
 .is-how .hw-svg .hw-t { font-family: var(--ar-mono); font-size: 14px; fill: var(--cob); }
@@ -189,7 +181,7 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-ctl button[aria-disabled="true"] { opacity: .35; cursor: default; }
 .is-how .hw-ctl button[aria-disabled="true"]:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
 .is-how .hw-live { margin: 0; padding: 0 14px 14px; font-size: 15px; line-height: 1.5; color: var(--ar-body); }
-.is-how .hw-live span { margin-right: 6px; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-cobalt); }
+.is-how .hw-live span { margin-right: 6px; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
 
 /* why I take it, and the plates */
 .is-how .hw-ev { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; margin-top: 96px; align-items: start; }
@@ -197,7 +189,7 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-plates { grid-column: 5 / -1; grid-row: 1; }
 .is-how .hw-play--b .hw-why { grid-column: 9 / -1; }
 .is-how .hw-play--b .hw-plates { grid-column: 1 / 9; }
-.is-how .hw-why h3 { margin: 0 0 18px; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; color: var(--ar-cobalt); letter-spacing: .02em; }
+.is-how .hw-why h3 { margin: 0 0 18px; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; color: var(--ar-muted); letter-spacing: .02em; }
 .is-how .hw-why p { margin: 0 0 16px; font-size: 16.5px; color: var(--ar-body); }
 .is-how .hw-why .hw-q { margin: 6px 0 22px; }
 .is-how .hw-why .hw-q strong { display: block; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.28; font-weight: 700; letter-spacing: -0.005em; font-variation-settings: "wdth" 104; color: var(--ar-ink); }
@@ -299,7 +291,6 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
   .is-how .hw-mx tbody th span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); }
   .is-how .hw-mx .hw-fc-front { min-height: 168px; padding: 14px 14px 16px; }
   .is-how .hw-mx .hw-fc-front b { font-size: clamp(44px, 13vw, 64px); }
-  .is-how .hw-mx-dir { margin-top: 10px; font-size: 11.5px; padding: 2px 7px; }
   .is-how .hw-mx-name { font-size: 11.5px; padding-top: 20px; }
   .is-how .hw-mx-name span { display: block; }
   .is-how .hw-mx-sk { display: none; }

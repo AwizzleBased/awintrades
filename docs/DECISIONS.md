@@ -50,9 +50,9 @@ When adding a decision: give it the next number, put it at the top, and if it re
 - **Replaces:** the single `PROJECT_BRIEF.md` file, whose content now lives in these files.
 
 ### D-015 · Dec 14 trade study marks
-- **Date:** 2026-12-20 · **Decided by:** proposed by Claude · **Status:** pending
-- **Decision:** Three marks on the real Dec 14 chart (the opening low, the skipped Low 2 at the EMA, the Low 2 taken after the wedge), each with a quote from the entry.
-- **Why pending:** the marks are placed from the entry's text, so Awin must confirm they sit on the right bars.
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude; positions corrected by Awin · **Status:** active
+- **Decision:** Three marks on the real Dec 14 chart, each with a quote from the entry. After Awin's corrections each mark touches its exact bar (a mark has a paper background, so it sits against the bar rather than on top of it): 1 beside the opening-low bar, where the "Daily Low" line starts; 2 directly on top of the L2 signal bar under the first "L2" label; 3 directly under the L2 entry bar after the wedge, below the red arrow. Positions in `_data/home.yml` under `study.marks`.
+- **Why it matters:** the page presents these as moments on Awin's real chart, so a mark on the wrong bar would misstate what he did.
 
 ### D-014 · Learn's market-cycle diagram is conceptual and data-driven
 - **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active

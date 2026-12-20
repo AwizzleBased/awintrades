@@ -4,6 +4,10 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Dec 14 marks moved onto the right bars
+- `_data/home.yml`: `study.marks` positions corrected from Awin's review. Mark 1 from (792, 404) to (732, 340), beside the opening-low bar; mark 2 from (968, 238) to (881, 222), on top of the L2 signal bar; mark 3 from (1066, 778) to (1031, 726), under the L2 entry bar after the wedge. Labels and quotes unchanged.
+- `docs/DECISIONS.md` (D-015 now active), `NEXT_STEPS.md` updated.
+
 ## 2026-12-20 · Homepage refinements after the creative review
 - `assets/arch/home.css`: hero and trade-study chart images get `filter: brightness(1.226); mix-blend-mode: multiply` on a paper background (grey TradingView canvas becomes the page); hero frame moved 14px off the chart with `outline-offset`; on phones both charts get a top and bottom rule. Meet Awin regrids to text in columns 1–6 and the excerpt in 8–12 beside it (tablet keeps it below). Closing links (`.hm-index`) become ruled rows, name and description side by side; the tablet two-column rules are removed.
 - `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-022), `NEXT_STEPS.md` (review ideas), `arch-theme.md` updated.

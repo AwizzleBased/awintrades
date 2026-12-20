@@ -20,18 +20,18 @@ study:
   insight: "Looking back, the context supporting the short was much stronger than the risk I was focused on."
   marks:
     - n: 1
-      x: 792
-      y: 404
+      x: 732
+      y: 340
       label: "The opening low"
       quote: "I hesitated because I was concerned that the opening low might act as support."
     - n: 2
-      x: 968
-      y: 238
+      x: 881
+      y: 222
       label: "Low 2 at the EMA · skipped"
       quote: "Unsure whether the risk was worth taking, I skipped the trade. Price eventually broke through the opening low and reached my target without me."
     - n: 3
-      x: 1066
-      y: 778
+      x: 1031
+      y: 726
       label: "Low 2 after the wedge · taken"
       quote: "Despite the wedge, the bearish momentum was still strong, and I expected another leg down. I took the short, got stopped out, and ended my day after one loss."
 

@@ -23,11 +23,6 @@ What to do next, in order. Update this after every change: tick or remove what i
 - [x] **Palette rollout** (D-019). Learn, How I Trade, Community and About on the Quiet colours; cobalt trimmed to the brief's uses.
 - [x] **Align the Journal** (D-018). Month page and entries on the shared shell and Quiet Discovery colours; layouts, links and link previews kept. Awin may want to look at it before merging.
 
-## Research: Market Structure Engine (waiting on Awin)
-
-- [x] Phase 0 gate conditionally approved (R-006). R-001, R-002 and R-005 (amended) approved.
-- [ ] Review the D1–D8 table (`docs/research/definitions.md`) and the data-source comparison (`docs/research/data_sources.md`). Phase 1A (synthetic data) starts after both are approved, in a new private repository.
-
 ## Next work (approved scope)
 
 Nothing approved is waiting. Pick from the list below once Awin approves.

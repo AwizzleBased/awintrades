@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Research documents moved out of this repository
+- `docs/research/` removed; the research project now lives in a separate private repository. Pointers removed from `docs/README.md` and `NEXT_STEPS.md`; `CURRENT_STATE.md` keeps one line saying it is separate. No site files changed.
+
 ## 2026-12-20 · Research: D1–D8 table and data comparison
 - New `docs/research/definitions.md` (D1–D8 decision table) and `docs/research/data_sources.md` (ES data comparison). `decision_log.md`: Awin's decisions recorded (R-001, R-002 and R-005 approved; R-003 revised; R-006 to R-009 added). `phase0_audit.md`: validation note points to amended R-005. `CURRENT_STATE.md` and `NEXT_STEPS.md` updated. Docs only.
 

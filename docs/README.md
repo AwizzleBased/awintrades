@@ -37,6 +37,5 @@ This folder is the shared memory for the Awin Trades website. Any assistant (Cla
 | `CHANGELOG.md` | Technical changes by date, with files and commits |
 | `arch-theme.md` | Technical notes on the shared theme and its CSS tokens |
 | `superpowers/` | Older plans and specs from Dec 19 (historical) |
-| `research/` | The Market Structure Engine research project (source register, audit, its own decision log). Separate from the website. |
 
 How to post a journal entry is in `POSTING.md` at the repository root.

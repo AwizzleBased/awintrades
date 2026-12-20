@@ -1,8 +1,16 @@
 /* Home, "Quiet Discovery". See docs/arch-theme.md for the shared system.
-   Sections: arrival (h1, title block, Fig. 1 a small candle study), § 02 meet Awin, § 03 a trade study on a real chart,
+   Sections: arrival (h1, intro, title block, the newest entry's real chart), § 02 meet Awin, § 03 a trade study on a real chart,
    § 04 the archive (the page's one carbon environment), § 05 the four setups as a quadrant, § 06 closing and Discord.
-   Cobalt is kept for: the signal bar in Fig. 1, the study's marks and pen loop, process grades, the selected session,
-   the setups' entry arrows, the latest-entry dot in the closing line, and hover and focus states. */
+   No invented trade markers: charts are Awin's own, and the setup drawings show the pattern only.
+   Cobalt is kept for: the study's marks and pen loop, process grades, the selected session,
+   the latest-entry dot in the closing line, and hover and focus states.
+
+   Spacing scale (use these, not one-off values):
+   --hm-cap 12px   a figure and its caption
+   --hm-s2  24px   a label and its heading, a heading and its text
+   --hm-s3  48px   parts of one section
+   --hm-sec 96px   between sections on paper; each opens with a rule and its § number
+   --hm-pause 128px  once, before the closing */
 
 /* palette for this page: paper, carbon and an electric cobalt, used sparingly */
 .is-home {
@@ -21,7 +29,11 @@
   --ar-on-dark: #EDEDEA;
   --ar-muted-dark: #9DA1AB;
   --ar-line-dark: #2A2C33;
-  --hm-gap: 160px;
+  --hm-cap: 12px;
+  --hm-s2: 24px;
+  --hm-s3: 48px;
+  --hm-sec: 96px;
+  --hm-pause: 128px;
 }
 .is-home .ar-join { background: var(--ar-carbon); }
 .is-home .ar-join:hover { background: var(--ar-cobalt); }
@@ -31,45 +43,42 @@
 .is-home .ar-env-carbon .ar-link:hover { color: var(--ar-cobalt-on-dark); text-decoration-color: var(--ar-cobalt-on-dark); }
 .is-home .hm-no { margin: 0; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ar-muted); letter-spacing: .01em; }
 .is-home .ar-env-carbon .hm-no { color: var(--ar-muted-dark); }
+/* a section opens with a rule and its number */
+.is-home .hm-meet > .hm-no, .is-home .hm-st-head > .hm-no, .is-home .hm-ah > .hm-no { padding-top: 14px; border-top: 1px solid var(--ar-ink); }
 .is-home .hm-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ———————————— 1. arrival ———————————— */
-.is-home .hm-arrive { padding-top: 96px; }
-.is-home .hm-arrive-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; }
+.is-home .hm-arrive { padding-top: 80px; }
+.is-home .hm-arrive-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
 .is-home .hm-h1 { grid-column: 1 / 10; grid-row: 1; font-size: clamp(44px, 6.5vw, 104px); line-height: .94; font-weight: 760; letter-spacing: -0.035em; font-variation-settings: "wdth" 112; }
-.is-home .hm-intro { grid-column: 1 / 6; grid-row: 2; margin: 40px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.6; color: var(--ar-body); }
-.is-home .hm-tb { grid-column: 10 / -1; grid-row: 1 / 3; align-self: end; margin: 0; border-top: 2px solid var(--ar-ink); }
+.is-home .hm-intro { grid-column: 1 / 6; grid-row: 2; margin: var(--hm-s3) 0 0; max-width: 44ch; font-size: 18px; line-height: 1.6; color: var(--ar-body); }
+.is-home .hm-tb { grid-column: 1 / 6; grid-row: 3; align-self: end; margin: var(--hm-s3) 0 0; border-top: 2px solid var(--ar-ink); }
 .is-home .hm-tb div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--ar-line); }
 .is-home .hm-tb dt { font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
 .is-home .hm-tb dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
 .is-home .hm-tb .hm-tb-name dd { font-size: 26px; font-weight: 760; line-height: 1; letter-spacing: -0.01em; font-variation-settings: "wdth" 118; }
 
-/* Fig. 1: a compact market study, set to the right of a side caption. Quieter than the headline on purpose. */
-.is-home .hm-fig { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; margin-top: 88px; margin-bottom: 0; }
-.is-home .hm-fig-svg { grid-column: 7 / -1; grid-row: 1; display: block; width: 100%; max-width: 600px; height: auto; overflow: visible; color: var(--ar-ink); }
-.is-home .hm-fig-cap { grid-column: 4 / 7; margin-bottom: 4px; grid-row: 1; display: flex; flex-direction: column; gap: 12px; max-width: 30ch; padding-top: 12px; border-top: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 13px; line-height: 1.4; color: var(--ar-muted); }
-.is-home .hm-cap-k { color: var(--ar-ink); font-weight: 500; }
-.is-home .hm-fig-key { display: grid; gap: 2px; }
-.is-home .hm-fig-key i { display: inline-block; width: 1.4em; font-style: normal; color: var(--ar-ink); }
-.is-home .hm-k path { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
-.is-home .hm-k rect { fill: currentColor; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
-.is-home .hm-k.is-up rect { fill: var(--ar-paper); }
-.is-home .hm-k.is-sig { color: var(--ar-cobalt); }
-.is-home .hm-k.is-sig rect { fill: var(--ar-cobalt); }
-.is-home .hm-k-g text { font-family: var(--ar-mono); font-size: 12px; fill: var(--ar-muted); text-anchor: middle; }
-/* the bars arrive one at a time, group by group: a slow read from left to right */
-html.ar-motion .is-home .hm-k { animation: hm-k-in .8s var(--ar-ease) both; animation-delay: calc(.3s + var(--d, 0) * .32s + var(--i, 0) * .07s); }
-html.ar-motion .is-home .hm-k-g text { animation: hm-k-in .8s ease both; animation-delay: calc(.6s + var(--d, 0) * .32s); }
-@keyframes hm-k-in { from { opacity: 0; transform: translateY(4px); } }
+/* the newest entry's chart, as Awin posted it, cropped to the plot (TradingView's title bar, logo strip,
+   price scale and time row are trimmed; the chart itself is untouched). Caption attached directly below. */
+.is-home .hm-latest { grid-column: 7 / -1; grid-row: 2 / 4; align-self: end; margin: var(--hm-s3) 0 0; }
+.is-home .hm-latest-crop { overflow: hidden; background: #D2D2D2; outline: 1px solid var(--ar-ink); }
+/* TradingView's frame is fixed in pixels: 28px title bar, 10px left edge, 78px price scale, 87px time row and logo strip.
+   Negative margins in % of the plot width trim exactly that, whatever the screenshot's height. */
+.is-home .hm-latest-crop img { display: block; width: calc(100% * 1835 / 1747); max-width: none; height: auto; margin: calc(-28% / 1747 * 100) 0 calc(-87% / 1747 * 100) calc(-10% / 1747 * 100); }
+.is-home .hm-latest figcaption { display: grid; gap: 4px; padding-top: var(--hm-cap); }
+.is-home .hm-latest-k { margin: 0; }
+.is-home .hm-latest-t { justify-self: start; font-size: 19px; font-weight: 650; line-height: 1.3; color: var(--ar-ink); text-decoration: none; }
+.is-home .hm-latest-t:hover { color: var(--ar-cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.is-home .hm-latest .ar-grade { font-family: var(--ar-sans); font-size: 15px; }
 
 /* ———————————— 2. meet Awin ———————————— */
-.is-home .hm-meet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-top: var(--hm-gap); }
+.is-home .hm-meet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-top: var(--hm-sec); }
 .is-home .hm-meet > .hm-no { grid-column: 3 / -1; }
-.is-home .hm-meet-text { grid-column: 3 / 10; grid-row: 2; margin-top: 28px; }
+.is-home .hm-meet-text { grid-column: 3 / 10; grid-row: 2; margin-top: var(--hm-s2); }
 .is-home .hm-meet-text p { margin: 0 0 .75em; font-size: clamp(23px, 2.3vw, 32px); line-height: 1.32; font-weight: 500; letter-spacing: -0.012em; color: var(--ar-ink); }
 .is-home .hm-meet-text p:last-child { margin-bottom: 0; color: var(--ar-body); }
-.is-home .hm-meet-more { grid-column: 3 / 10; grid-row: 3; margin: 20px 0 0; }
-.is-home .hm-excerpt { grid-column: 6 / 12; grid-row: 4; margin: 80px 0 0; }
+.is-home .hm-meet-more { grid-column: 3 / 10; grid-row: 3; margin: 12px 0 0; }
+.is-home .hm-excerpt { grid-column: 6 / 12; grid-row: 4; margin: var(--hm-s3) 0 0; }
 .is-home .hm-ex-when { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; }
 .is-home .hm-ex-when span + span::before { content: "·"; margin-right: 18px; }
 .is-home .hm-excerpt blockquote { position: relative; margin: 16px 0 0; padding-top: 18px; }
@@ -80,14 +89,14 @@ html.ar-motion .is-home .hm-k-g text { animation: hm-k-in .8s ease both; animati
 .is-home .hm-excerpt figcaption { margin-top: 6px; }
 
 /* ———————————— 3. a trade study ———————————— */
-.is-home .hm-study { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; padding-top: var(--hm-gap); }
+.is-home .hm-study { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; padding-top: var(--hm-sec); }
 .is-home .hm-st-head { grid-column: 1 / -1; }
-.is-home .hm-st-title { max-width: 22ch; margin-top: 18px; font-size: clamp(30px, 3.4vw, 50px); line-height: 1.04; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: "wdth" 108; }
+.is-home .hm-st-title { max-width: 22ch; margin-top: var(--hm-s2); font-size: clamp(30px, 3.4vw, 50px); line-height: 1.04; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: "wdth" 108; }
 .is-home .hm-st-title a { text-decoration: none; }
 .is-home .hm-st-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--ar-cobalt); }
 .is-home .hm-st-meta { margin: 16px 0 0; }
 .is-home .hm-st-meta .ar-grade { font-family: var(--ar-sans); font-size: 17px; }
-.is-home .hm-st-fig { grid-column: 1 / 9; margin: 40px 0 0; }
+.is-home .hm-st-fig { grid-column: 1 / 9; margin: var(--hm-s3) 0 0; }
 .is-home .hm-crop { position: relative; aspect-ratio: var(--cw) / var(--ch); overflow: hidden; background: #D2D2D2; outline: 1px solid var(--ar-ink); }
 .is-home .hm-canvas { position: absolute; width: calc(var(--iw) / var(--cw) * 100%); aspect-ratio: var(--iw) / var(--ih); left: calc(var(--cx) / var(--cw) * -100%); top: calc(var(--cy) / var(--ch) * -100%); }
 .is-home .hm-canvas img { display: block; width: 100%; height: auto; }
@@ -97,11 +106,11 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
 .is-home .hm-mk { position: absolute; left: calc(var(--x) / var(--iw) * 100%); top: calc(var(--y) / var(--ih) * 100%); width: 30px; height: 30px; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--ar-cobalt); background: var(--ar-paper); color: var(--ar-cobalt); font: 500 13px/1 var(--ar-mono); text-decoration: none; transition: background .2s, color .2s; }
 .is-home .hm-mk::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
 .is-home .hm-mk:hover, .is-home .hm-mk.is-on { background: var(--ar-cobalt); color: var(--ar-paper); }
-.is-home .hm-st-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 12px; }
+.is-home .hm-st-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: var(--hm-cap); }
 .is-home .hm-st-fig figcaption a { display: inline-block; padding: 2px 0; color: var(--ar-ink); text-underline-offset: 4px; }
 .is-home .hm-st-fig figcaption a:hover { color: var(--ar-cobalt); }
 
-.is-home .hm-notes { grid-column: 9 / -1; align-self: start; margin: 40px 0 0; padding: 0; list-style: none; }
+.is-home .hm-notes { grid-column: 9 / -1; align-self: start; margin: var(--hm-s3) 0 0; padding: 0; list-style: none; }
 .is-home .hm-note { padding: 14px 0 20px; border-top: 1px solid var(--ar-line); scroll-margin: 24px; }
 .is-home .hm-note:last-child { border-bottom: 1px solid var(--ar-line); }
 .is-home .hm-note-h, .is-home .hm-note-b { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; line-height: 1.3; }
@@ -112,7 +121,7 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
 .is-home .hm-study.is-live .hm-note:not(.is-on) p { color: var(--ar-muted); }
 .is-home .hm-note.is-on .hm-note-n { background: var(--ar-cobalt); border-color: var(--ar-cobalt); color: var(--ar-paper); }
 
-.is-home .hm-st-end { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; align-items: start; margin-top: 88px; }
+.is-home .hm-st-end { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 40px; align-items: start; margin-top: var(--hm-s3); }
 .is-home .hm-st-insight { grid-column: 1 / 8; margin: 0; }
 .is-home .hm-st-insight p { margin: 0; font-size: clamp(25px, 2.5vw, 36px); line-height: 1.22; font-weight: 650; letter-spacing: -0.015em; font-variation-settings: "wdth" 104; text-indent: -.42em; }
 .is-home .hm-st-insight p::before { content: "“"; }
@@ -123,8 +132,8 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
 .is-home .hm-st-take .ar-acts { margin: 24px 0 0; }
 
 /* ———————————— 4. the archive (carbon) ———————————— */
-.is-home .hm-archive { margin-top: var(--hm-gap); padding: 120px 0 120px; }
-.is-home .hm-gh { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 32px; align-items: end; margin-bottom: 48px; }
+.is-home .hm-archive { margin-top: var(--hm-sec); padding: var(--hm-sec) 0; }
+.is-home .hm-gh { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 32px; align-items: end; margin-bottom: var(--hm-s3); }
 .is-home .hm-gh .hm-no { grid-column: 1 / -1; }
 .is-home .hm-gh-h { grid-column: 1 / 7; color: var(--ar-on-dark); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.04; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: "wdth" 110; }
 .is-home .hm-gh-p { grid-column: 8 / -1; margin: 0; color: #C9CCD4; max-width: 46ch; }
@@ -161,7 +170,7 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
 .is-home .hm-hint { margin: 14px 0 0 40px; }
 html:not(.hm-js) .is-home .hm-hint { display: none; }
 
-.is-home .hm-arc-low { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; margin-top: 64px; }
+.is-home .hm-arc-low { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; margin-top: var(--hm-s3); }
 .is-home .hm-cards { grid-column: 1 / 8; }
 .is-home .hm-card { display: none; grid-template-columns: 150px minmax(0, 1fr); gap: 20px 32px; padding-top: 28px; border-top: 1px solid var(--ar-line-dark); }
 .is-home .hm-card.is-on { display: grid; }
@@ -191,12 +200,12 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 .is-home .hm-month-links .ar-link { padding: 8px 0; }
 
 /* ———————————— 5. the four setups, as a quadrant ———————————— */
-.is-home .hm-atlas-sec { padding-top: var(--hm-gap); }
+.is-home .hm-atlas-sec { padding-top: var(--hm-sec); }
 .is-home .hm-ah { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; }
-.is-home .hm-ah .hm-no { grid-column: 1 / -1; margin-bottom: 16px; }
+.is-home .hm-ah .hm-no { grid-column: 1 / -1; margin-bottom: var(--hm-s2); }
 .is-home .hm-ah-h { grid-column: 1 / 8; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.04; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: "wdth" 110; }
 .is-home .hm-ah-link { grid-column: 9 / -1; justify-self: end; margin: 0; }
-.is-home .hm-atlas { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto; margin-top: 56px; }
+.is-home .hm-atlas { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto; margin-top: var(--hm-s3); }
 .is-home .hm-ax { display: flex; margin: 0; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
 .is-home .hm-ax b { font-weight: 500; color: var(--ar-ink); }
 .is-home .hm-ax-c1, .is-home .hm-ax-c2 { grid-row: 1; flex-direction: column; gap: 2px; padding: 0 44px 20px; }
@@ -223,16 +232,10 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 .is-home .hm-sk text { font-family: var(--ar-mono); font-size: 11px; fill: var(--ar-muted); }
 .is-home .hm-sk .hm-ema { fill: none; stroke: var(--ar-muted); stroke-width: 1; stroke-dasharray: 2 4; opacity: .7; }
 .is-home .hm-sk .hm-lead-l { stroke: var(--ar-muted); stroke-width: 1; }
-.is-home .hm-sig path { stroke: var(--ar-cobalt); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.is-home .hm-sig .hm-entry { stroke-width: 1; stroke-dasharray: 3 3; }
-.is-home .hm-sk .hm-sig text { fill: var(--ar-cobalt); }
-.is-home .hm-sig { transition: transform .35s var(--ar-ease); }
-.is-home .hm-q:nth-child(-n+2) a:hover .hm-sig { transform: translateY(-3px); }
-.is-home .hm-q:nth-child(n+3) a:hover .hm-sig { transform: translateY(3px); }
-.is-home .hm-atlas-note { grid-column: 2 / 4; grid-row: 4; margin: 20px 0 0 44px; }
+.is-home .hm-atlas-note { grid-column: 2 / 4; grid-row: 4; margin: var(--hm-cap) 0 0 44px; }
 
 /* ———————————— 6. closing ———————————— */
-.is-home .hm-close { padding: var(--hm-gap) 0 120px; }
+.is-home .hm-close { padding: var(--hm-pause) 0 var(--hm-sec); }
 .is-home .hm-close-mark { position: relative; height: 104px; }
 .is-home .hm-close-line { display: block; width: 100%; height: 72px; overflow: visible; }
 .is-home .hm-close-line path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
@@ -245,15 +248,15 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 .is-home .hm-cl-now a { display: inline-block; padding: 4px 0; color: var(--ar-muted); text-underline-offset: 4px; }
 .is-home .hm-cl-now a:hover { color: var(--ar-cobalt); }
 .is-home .hm-cl-next-t { left: calc(1080 / 1280 * 100%); top: 22px; }
-.is-home .hm-thought { margin: 64px 0 0; }
+.is-home .hm-thought { margin: var(--hm-s3) 0 0; }
 .is-home .hm-thought blockquote { margin: 0; }
 .is-home .hm-thought blockquote p { max-width: 15.5em; margin: 0; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.1; font-weight: 760; letter-spacing: -0.025em; font-variation-settings: "wdth" 108; }
-.is-home .hm-thought figcaption { margin-top: 18px; }
+.is-home .hm-thought figcaption { margin-top: var(--hm-cap); }
 
-.is-home .hm-invite { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; margin-top: 128px; padding-top: 40px; border-top: 1px solid var(--ar-line); }
+.is-home .hm-invite { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; margin-top: var(--hm-sec); padding-top: 14px; border-top: 1px solid var(--ar-ink); }
 .is-home .hm-inv-text { grid-column: 1 / 7; }
-.is-home .hm-inv-h { margin-top: 16px; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.04; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: "wdth" 110; }
-.is-home .hm-inv-p { margin: 22px 0 32px; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--ar-body); }
+.is-home .hm-inv-h { margin-top: var(--hm-s2); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.04; font-weight: 760; letter-spacing: -0.02em; font-variation-settings: "wdth" 110; }
+.is-home .hm-inv-p { margin: var(--hm-s2) 0 32px; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--ar-body); }
 .is-home .hm-inv-text .ar-acts { margin: 0; }
 .is-home .hm-day { grid-column: 8 / -1; margin: 0; padding: 0; list-style: none; }
 .is-home .hm-day li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 20px; padding: 16px 0 18px; border-bottom: 1px solid var(--ar-line); }
@@ -262,7 +265,7 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 .is-home .hm-day b { font-size: 17px; font-weight: 650; }
 .is-home .hm-day li > span:last-child { font-size: 15px; color: var(--ar-body); }
 
-.is-home .hm-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 120px; border-top: 1px solid var(--ar-ink); }
+.is-home .hm-index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--hm-sec); border-top: 1px solid var(--ar-ink); }
 .is-home .hm-index a { display: flex; flex-direction: column; gap: 6px; padding: 20px 28px 8px 0; text-decoration: none; color: var(--ar-ink); }
 .is-home .hm-index a + a { padding-left: 24px; border-left: 1px solid var(--ar-line); }
 .is-home .hm-index b { font-size: 22px; font-weight: 700; line-height: 1.15; font-variation-settings: "wdth" 112; transition: color .2s; }
@@ -272,9 +275,7 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 
 /* ———————————— responsive ———————————— */
 @media (max-width: 1100px) {
-  .is-home .hm-fig-cap { grid-column: 1 / 5; }
-  .is-home .hm-fig-svg { grid-column: 5 / -1; }
-  .is-home { --hm-gap: 128px; }
+  .is-home { --hm-sec: 80px; --hm-pause: 104px; }
   .is-home .hm-q a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 32px 28px 36px; }
   .is-home .hm-sk { grid-column: 1; grid-row: auto; order: -1; max-width: 320px; margin-bottom: 20px; }
   .is-home .hm-q-code, .is-home .hm-q-n, .is-home .hm-q-p { grid-row: auto; }
@@ -283,8 +284,9 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 }
 @media (max-width: 960px) {
   .is-home .hm-h1 { grid-column: 1 / -1; }
-  .is-home .hm-intro { grid-column: 1 / 8; }
-  .is-home .hm-tb { grid-column: 1 / -1; grid-row: 3; margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .is-home .hm-intro { grid-column: 1 / 9; }
+  .is-home .hm-latest { grid-column: 3 / -1; grid-row: 3; align-self: start; }
+  .is-home .hm-tb { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .is-home .hm-meet > .hm-no, .is-home .hm-meet-text, .is-home .hm-meet-more { grid-column: 1 / 11; }
   .is-home .hm-excerpt { grid-column: 3 / -1; }
   .is-home .hm-st-fig, .is-home .hm-notes { grid-column: 1 / -1; }
@@ -294,43 +296,38 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
   .is-home .hm-st-take { margin-top: 32px; }
   .is-home .hm-gh-h, .is-home .hm-gh-p, .is-home .hm-legend { grid-column: 1 / -1; }
   .is-home .hm-cards, .is-home .hm-month { grid-column: 1 / -1; }
-  .is-home .hm-month { margin-top: 56px; }
+  .is-home .hm-month { margin-top: var(--hm-s3); }
   .is-home .hm-ah-h { grid-column: 1 / -1; }
   .is-home .hm-ah-link { grid-column: 1 / -1; justify-self: start; margin-top: 8px; }
   .is-home .hm-inv-text, .is-home .hm-day { grid-column: 1 / -1; }
-  .is-home .hm-day { margin-top: 48px; }
+  .is-home .hm-day { margin-top: var(--hm-s3); }
   .is-home .hm-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .is-home .hm-index a:nth-child(3) { padding-left: 0; border-left: 0; }
   .is-home .hm-index a:nth-child(n+3) { border-top: 1px solid var(--ar-line); margin-top: 12px; }
 }
 @media (max-width: 760px) {
-  .is-home { --hm-gap: 96px; }
-  .is-home .hm-arrive { padding-top: 48px; }
+  .is-home { --hm-s3: 40px; --hm-sec: 64px; --hm-pause: 88px; }
+  .is-home .hm-arrive { padding-top: 40px; }
   .is-home .hm-h1 { font-size: clamp(40px, 12vw, 56px); }
-  .is-home .hm-intro { grid-column: 1 / -1; margin-top: 24px; font-size: 17px; }
-  .is-home .hm-tb { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .is-home .hm-fig { display: block; margin-top: 56px; }
-  .is-home .hm-fig-svg { max-width: none; }
-  .is-home .hm-k-g text { font-size: 16px; }
-  .is-home .hm-fig-cap { max-width: none; margin-top: 20px; }
+  .is-home .hm-intro { grid-column: 1 / -1; margin-top: var(--hm-s2); font-size: 17px; }
+  .is-home .hm-latest { grid-column: 1 / -1; }
+  .is-home .hm-latest-crop { margin: 0 calc(var(--ar-pad) * -1); outline: 0; }
+  .is-home .hm-latest-t { font-size: 17px; }
+  .is-home .hm-tb { grid-template-columns: minmax(0, 1fr); }
   .is-home .hm-meet { display: block; }
-  .is-home .hm-meet-text { margin-top: 20px; }
-  .is-home .hm-excerpt { margin-top: 56px; }
   .is-home .hm-study { display: block; }
   .is-home .hm-crop { margin: 0 calc(var(--ar-pad) * -1); outline: 0; }
   .is-home .hm-mk { width: 26px; height: 26px; font-size: 12px; }
-  .is-home .hm-notes { display: block; margin-top: 32px; }
+  .is-home .hm-notes { display: block; }
   .is-home .hm-note:last-child { border-bottom: 1px solid var(--ar-line); }
-  .is-home .hm-st-end { display: block; margin-top: 56px; }
+  .is-home .hm-st-end { display: block; }
   .is-home .hm-st-take .ar-btn { width: 100%; justify-content: center; }
-  .is-home .hm-archive { padding: 72px 0 80px; }
-  .is-home .hm-gh { margin-bottom: 32px; }
   .is-home .hm-plot { height: 260px; }
   .is-home .hm-dim, .is-home .hm-hint { margin-left: 0; }
-  .is-home .hm-arc-low { display: block; margin-top: 40px; }
+  .is-home .hm-arc-low { display: block; }
   .is-home .hm-card { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .is-home .hm-card-g { font-size: 64px; }
-  .is-home .hm-atlas { display: block; margin-top: 32px; }
+  .is-home .hm-atlas { display: block; }
   .is-home .hm-ax { display: none; }
   .is-home .hm-qs { display: block; }
   .is-home .hm-q, .is-home .hm-q:nth-child(2n), .is-home .hm-q:nth-child(n+3) { border-left: 0; border-top: 1px solid var(--ar-ink); }
@@ -338,12 +335,11 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
   .is-home .hm-q .hm-vh { position: static; width: auto; height: auto; overflow: visible; clip-path: none; grid-row: auto; order: -2; margin-bottom: 12px; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
   .is-home .hm-sk { max-width: 260px; }
   .is-home .hm-atlas-note { margin: 12px 0 0; }
-  .is-home .hm-thought { margin-top: 48px; }
-  .is-home .hm-invite { display: block; margin-top: 80px; }
+  .is-home .hm-invite { display: block; }
   .is-home .hm-day li { grid-template-columns: minmax(0, 1fr); }
   .is-home .hm-day-t { grid-row: auto; }
   .is-home .hm-inv-text .ar-acts .ar-btn { width: 100%; justify-content: center; }
-  .is-home .hm-index { grid-template-columns: minmax(0, 1fr); margin-top: 80px; }
+  .is-home .hm-index { grid-template-columns: minmax(0, 1fr); }
   .is-home .hm-index a, .is-home .hm-index a + a { padding: 16px 0; border-left: 0; margin-top: 0; }
   .is-home .hm-index a + a { border-top: 1px solid var(--ar-line); }
   .is-home .hm-close-mark { height: auto; }

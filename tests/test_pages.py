@@ -63,14 +63,17 @@ def test_home_arrival(site):
     tb = doc.select_one("section.hm-arrive dl.hm-tb").get_text(" ", strip=True)
     for w in ("Awin", "California", "ES futures", "5-minute", "Public trading journal", "27 sessions since Nov 10, 2026"):
         assert w in tb, w
-    fig = doc.select_one("figure.hm-fig svg[role=img]")
-    assert "Drawing, not a real session" in fig.title.get_text()
-    cap = doc.select_one("figure.hm-fig figcaption").get_text(" ", strip=True)
-    for w in ("Fig. 1", "Breakout", "Trend", "Trading range", "Continuation", "Drawing, not a real session"):
-        assert w in cap, w
-    # a compact study of candles, not a line across the page
-    assert len(fig.select(".hm-k rect")) == 25 and len(fig.select(".hm-k.is-sig")) == 1
-    assert not fig.select("polyline, circle") and not fig.select("path[pathLength]")
+    hero = doc.select_one("section.hm-arrive")
+    # a real chart from the newest entry, never a drawn or invented one
+    assert not hero.select("svg")
+    fig = hero.select_one("figure.hm-latest")
+    assert fig.img["src"] == "/awintrades/assets/journal/2026-12-18.png"
+    assert fig.img["alt"].startswith("My chart for the day")
+    cap = fig.figcaption
+    assert "Latest entry · Fri, Dec 18, 2026" in cap.get_text(" ", strip=True)
+    link = cap.select_one("a.hm-latest-t")
+    assert link["href"] == "/awintrades/journal/2026/12/18/breakout-above-yesterdays-high-high-2-at-the-ema/"
+    assert link.get_text(strip=True) == "Breakout above yesterday's high, High 2 at the EMA"
     assert doc.select_one('section.hm-meet a[href="/awintrades/about/"]')
 
 
@@ -120,12 +123,37 @@ def test_home_setups_and_community(site):
     assert [a["href"] for a in cards] == [
         f"/awintrades/how-i-trade/#{k}" for k in ("h2", "fl2", "l2", "fh2")
     ]
-    assert "Drawings, not real sessions." in doc.select_one(".hm-atlas-sec").get_text()
+    atlas = doc.select_one(".hm-atlas-sec")
+    assert "Drawings of each pattern, not real sessions." in atlas.get_text()
+    # the drawings show the pattern only: no entry arrows, entry lines or leg labels
+    for sk in atlas.select("svg.hm-sk"):
+        assert not sk.select("text, .hm-sig, .hm-entry"), sk
     join = doc.select_one(".hm-close a.st-btn")
     assert join["href"] == "https://discord.gg/bBXFQ883wz"
     assert [a["href"] for a in doc.select("nav.hm-index a")] == [
         "/awintrades/journal/", "/awintrades/learn/", "/awintrades/how-i-trade/", "/awintrades/about/"
     ]
+
+
+def test_home_hero_follows_the_newest_chart(site_without_dec18):
+    fig = page(site_without_dec18, "/awintrades/").select_one("figure.hm-latest")
+    assert fig.img["src"] == "/awintrades/assets/journal/2026-12-17.png"
+    assert "Breakout above resistance, High 2, held to target" in fig.figcaption.get_text()
+
+
+def test_learn_market_cycle_is_conceptual(site):
+    data = yaml.safe_load((REPO / "_data/market_cycle.yml").read_text())
+    fig = page(site, "/awintrades/learn/").select_one("figure.ln-fig")
+    svg = fig.select_one("svg[role=img]")
+    assert svg.title.get_text().startswith("Conceptual diagram, not a real trading session")
+    assert "Conceptual diagram, not a real trading session" in fig.figcaption.get_text()
+    # every bar comes from the data file, and nothing marks an entry or signal
+    assert len(svg.select(".ln-up, .ln-dn")) == len(data["candles"]) == 27
+    assert [t.get_text() for t in svg.select("text")] == [p["label"] for p in data["phases"]]
+    assert [p["label"] for p in data["phases"]] == ["Spike", "Channel", "Trading range", "Breakout"]
+    assert not svg.select(".ln-set, .ln-hx, .ln-dimg")
+    for k in data["candles"]:
+        assert k["h"] <= min(k["o"], k["c"]) and k["l"] >= max(k["o"], k["c"]), k
 
 
 def test_home_follows_the_newest_entry(tmp_path):

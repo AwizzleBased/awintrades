@@ -15,6 +15,12 @@ Everything else is built from the posts; nothing about a session is hard-coded.
 {%- assign oldest = site.posts | last -%}
 {%- assign latest = site.posts.first -%}
 
+{%- comment -%} The hero shows the newest entry that has a chart (never the featured study's), cropped to the plot. {%- endcomment -%}
+{%- assign hero = nil -%}
+{%- for p in site.posts -%}
+  {%- if p.path contains hd.study.entry -%}{%- continue -%}{%- endif -%}
+  {%- if p.content contains 'assets/journal/' -%}{%- assign hero = p -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
 <section class="hm-arrive" aria-labelledby="hm-h1">
   <div class="ar-wrap hm-arrive-in">
     <h1 id="hm-h1" class="hm-h1">A trading journal, kept in public.</h1>
@@ -29,22 +35,21 @@ Everything else is built from the posts; nothing about a session is hard-coded.
       <div><dt>Written</dt><dd>{{ total }} sessions since {{ oldest.date | date: '%b %-d, %Y' }}</dd></div>
       {%- endif %}
     </dl>
+    {%- if hero %}
+    {%- assign hparts = hero.content | split: 'assets/journal/' -%}
+    {%- assign hshot = hparts[1] | split: '"' | first | split: ')' | first -%}
+    {%- assign hfirst = hero.content | split: '</p>' | first -%}
+    {%- assign halt = hfirst | split: 'alt="' | last | split: '"' | first %}
+    <figure class="hm-latest">
+      <div class="hm-latest-crop"><img src="{{ site.baseurl }}/assets/journal/{{ hshot }}" alt="{{ halt }}" width="1835" height="1045" decoding="async" fetchpriority="high"></div>
+      <figcaption>
+        <span class="hm-latest-k ar-label">{% if hero == latest %}Latest entry{% else %}From the journal{% endif %} · {{ hero.date | date: '%a, %b %-d, %Y' }}</span>
+        <a class="hm-latest-t" href="{{ site.baseurl }}{{ hero.url }}">{{ hero.title }}</a>
+        <span class="ar-label">My chart from that session · Process grade <b class="ar-grade">{{ hero.grade | replace: '-', '−' }}</b></span>
+      </figcaption>
+    </figure>
+    {%- endif %}
   </div>
-
-  <figure class="hm-fig ar-wrap">
-    <svg class="hm-fig-svg" viewBox="0 30 484 214" role="img" aria-labelledby="hm-fig-t">
-      <title id="hm-fig-t">Drawing, not a real session: four small groups of candles. (a) A few quiet bars, then two strong bull bars break out. (b) A trend of rising bars with one small pause. (c) A trading range of overlapping bars. (d) A two-bar pullback, a bull signal bar in blue, and the move continues higher.</title>
-      <g class="hm-k-g" style="--d:0"><g class="hm-k" style="--i:0"><path d="M8.5 194V200M8.5 204V210"/><rect x="4" y="200" width="9" height="4"/></g><g class="hm-k is-up" style="--i:1"><path d="M23.5 195V198M23.5 203V209"/><rect x="19" y="198" width="9" height="5"/></g><g class="hm-k" style="--i:2"><path d="M38.5 193V198M38.5 203V207"/><rect x="34" y="198" width="9" height="5"/></g><g class="hm-k is-up" style="--i:3"><path d="M53.5 194V197M53.5 202V208"/><rect x="49" y="197" width="9" height="5"/></g><g class="hm-k is-up" style="--i:4"><path d="M68.5 156V158M68.5 198V200"/><rect x="64" y="158" width="9" height="40"/></g><g class="hm-k is-up" style="--i:5"><path d="M83.5 128V131M83.5 160V164"/><rect x="79" y="131" width="9" height="29"/></g><text x="46" y="232">a</text></g>
-      <g class="hm-k-g" style="--d:1"><g class="hm-k is-up" style="--i:0"><path d="M132.5 122V125M132.5 136V142"/><rect x="128" y="125" width="9" height="11"/></g><g class="hm-k is-up" style="--i:1"><path d="M147.5 110V113M147.5 126V129"/><rect x="143" y="113" width="9" height="13"/></g><g class="hm-k" style="--i:2"><path d="M162.5 108V113M162.5 124V128"/><rect x="158" y="113" width="9" height="11"/></g><g class="hm-k is-up" style="--i:3"><path d="M177.5 98V100M177.5 123V126"/><rect x="173" y="100" width="9" height="23"/></g><g class="hm-k is-up" style="--i:4"><path d="M192.5 86V89M192.5 101V107"/><rect x="188" y="89" width="9" height="12"/></g><g class="hm-k is-up" style="--i:5"><path d="M207.5 78V82M207.5 90V98"/><rect x="203" y="82" width="9" height="8"/></g><text x="170" y="164">b</text></g>
-      <g class="hm-k-g" style="--d:2"><g class="hm-k" style="--i:0"><path d="M260.5 76V84M260.5 94V98"/><rect x="256" y="84" width="9" height="10"/></g><g class="hm-k is-up" style="--i:1"><path d="M275.5 80V84M275.5 94V102"/><rect x="271" y="84" width="9" height="10"/></g><g class="hm-k" style="--i:2"><path d="M290.5 74V85M290.5 92V96"/><rect x="286" y="85" width="9" height="7"/></g><g class="hm-k is-up" style="--i:3"><path d="M305.5 78V82M305.5 92V104"/><rect x="301" y="82" width="9" height="10"/></g><g class="hm-k" style="--i:4"><path d="M320.5 72V82M320.5 93V96"/><rect x="316" y="82" width="9" height="11"/></g><g class="hm-k is-up" style="--i:5"><path d="M335.5 84V88M335.5 93V106"/><rect x="331" y="88" width="9" height="5"/></g><g class="hm-k" style="--i:6"><path d="M350.5 76V88M350.5 97V99"/><rect x="346" y="88" width="9" height="9"/></g><g class="hm-k is-up" style="--i:7"><path d="M365.5 80V83M365.5 97V103"/><rect x="361" y="83" width="9" height="14"/></g><text x="313" y="128">c</text></g>
-      <g class="hm-k-g" style="--d:3"><g class="hm-k" style="--i:0"><path d="M414.5 82V86M414.5 100V104"/><rect x="410" y="86" width="9" height="14"/></g><g class="hm-k" style="--i:1"><path d="M429.5 94V100M429.5 108V112"/><rect x="425" y="100" width="9" height="8"/></g><g class="hm-k is-up is-sig" style="--i:2"><path d="M444.5 92V94M444.5 108V111"/><rect x="440" y="94" width="9" height="14"/></g><g class="hm-k is-up" style="--i:3"><path d="M459.5 58V60M459.5 95V97"/><rect x="455" y="60" width="9" height="35"/></g><g class="hm-k is-up" style="--i:4"><path d="M474.5 40V44M474.5 61V66"/><rect x="470" y="44" width="9" height="17"/></g><text x="444.5" y="134">d</text></g>
-    </svg>
-    <figcaption class="hm-fig-cap">
-      <span class="hm-cap-k">Fig. 1 · Price action, simplified</span>
-      <span class="hm-fig-key"><span><i>a</i> Breakout</span><span><i>b</i> Trend</span><span><i>c</i> Trading range</span><span><i>d</i> Continuation</span></span>
-      <span class="hm-fig-note">Drawing, not a real session.</span>
-    </figcaption>
-  </figure>
 </section>
 
 {%- assign ex = nil -%}
@@ -251,9 +256,6 @@ Everything else is built from the posts; nothing about a session is hard-coded.
           <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
             <path class="hm-ema" d="M10 118 L210 46"/>
             <path class="ar-ink-line" pathLength="1" d="M10 112 L44 84 L56 92 L96 40 L112 64 L122 54 L138 74 L206 12"/>
-            <g class="ar-ann" style="--d:1"><text x="92" y="79">H1</text><path class="hm-lead-l" d="M112 66 V71"/></g>
-            <g class="ar-ann" style="--d:2"><text x="130" y="92">H2</text><path class="hm-lead-l" d="M138 76 V82"/></g>
-            <g class="ar-ann hm-sig" style="--d:3"><path d="M150 96 L150 82 M145 87 L150 82 L155 87"/><text x="158" y="98">buy</text></g>
           </svg>
         </a>
       </li>
@@ -265,9 +267,6 @@ Everything else is built from the posts; nothing about a session is hard-coded.
           <span class="hm-q-p">The bears try twice to reverse the bull trend, and fail twice.</span>
           <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
             <path class="ar-ink-line" pathLength="1" d="M10 116 L80 58 L92 72 L106 52 L122 64 L132 50 L206 10"/>
-            <g class="ar-ann" style="--d:1"><path class="hm-lead-l" d="M85 72 H99"/><text x="92" y="86" text-anchor="middle">FL1</text></g>
-            <g class="ar-ann" style="--d:2"><path class="hm-lead-l" d="M115 64 H129"/><text x="122" y="78" text-anchor="middle">FL2</text></g>
-            <g class="ar-ann hm-sig" style="--d:3"><path class="hm-entry" d="M112 49 H150"/><path d="M152 76 L152 62 M147 67 L152 62 L157 67"/><text x="160" y="76">buy</text></g>
           </svg>
         </a>
       </li>
@@ -280,9 +279,6 @@ Everything else is built from the posts; nothing about a session is hard-coded.
           <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
             <path class="hm-ema" d="M10 12 L210 84"/>
             <path class="ar-ink-line" pathLength="1" d="M10 18 L44 46 L56 38 L96 90 L112 66 L122 76 L138 56 L206 118"/>
-            <g class="ar-ann" style="--d:1"><text x="92" y="64">L1</text><path class="hm-lead-l" d="M112 64 V58"/></g>
-            <g class="ar-ann" style="--d:2"><text x="130" y="46">L2</text><path class="hm-lead-l" d="M138 54 V48"/></g>
-            <g class="ar-ann hm-sig" style="--d:3"><path d="M150 26 L150 40 M145 35 L150 40 L155 35"/><text x="158" y="34">sell</text></g>
           </svg>
         </a>
       </li>
@@ -294,14 +290,11 @@ Everything else is built from the posts; nothing about a session is hard-coded.
           <span class="hm-q-p">The bulls try twice to push price up in a bear trend, and fail twice.</span>
           <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
             <path class="ar-ink-line" pathLength="1" d="M10 14 L80 72 L92 58 L106 78 L122 66 L132 80 L206 120"/>
-            <g class="ar-ann" style="--d:1"><path class="hm-lead-l" d="M85 58 H99"/><text x="92" y="50" text-anchor="middle">FH1</text></g>
-            <g class="ar-ann" style="--d:2"><path class="hm-lead-l" d="M115 66 H129"/><text x="122" y="58" text-anchor="middle">FH2</text></g>
-            <g class="ar-ann hm-sig" style="--d:3"><path class="hm-entry" d="M112 81 H150"/><path d="M152 54 L152 68 M147 63 L152 68 L157 63"/><text x="160" y="62">sell</text></g>
           </svg>
         </a>
       </li>
     </ul>
-    <p class="hm-atlas-note ar-label">Drawings, not real sessions.</p>
+    <p class="hm-atlas-note ar-label">Drawings of each pattern, not real sessions.</p>
   </div>
 </section>
 

@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Pull request #10 opened
+- From `claude/compassionate-gauss-l8qu18` into `main`, carrying D-023 to D-026. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` note it. No site changes.
+
 ## 2026-12-20 · Colour back on the rule
 - `index.html`: the Discord invitation is wrapped in a full-width `ar-env-carbon` band; "on Discord" in a span; the join button uses `ar-btn--light`.
 - `assets/arch/home.css`: `.hm-close` is a band (96px margin above, 96px padding); the invitation's top rule is gone; heading accent in `--ar-cobalt-on-dark`; body text #C9CDD6 on carbon.

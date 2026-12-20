@@ -21,7 +21,7 @@ What is true about the site right now. Update this after every change.
 | Community | `/community/` | `community/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 | About | `/about/` | `about/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 
-Every page now uses the shared shell (`_layouts/arch.html`: header with the A mark, title-block footer, Archivo and IBM Plex Mono). Every page also uses the Quiet Discovery colours (the `.ar-quiet` class, switched on with `quiet: true` in each page's front matter). The older, muted palette (cobalt `#3A4C9E`, paper `#F1F0EC`) is still in `assets/arch.css` but no page uses it. How cobalt is used on each page: `arch-theme.md`, last section.
+Every page now uses the shared shell (`_layouts/arch.html`: header with the A mark, title-block footer, Archivo and IBM Plex Mono). Every page also uses the Quiet Discovery colours (the `.ar-quiet` class, switched on with `quiet: true` in each page's front matter). The older, muted palette (cobalt `#3A4C9E`, paper `#F1F0EC`) is still in `assets/arch.css` but no page uses it. How cobalt is used on each page: `arch-theme.md`, last section. Awin confirmed the cobalt headline accents on Learn, Community and About (D-019).
 
 ## Homepage, top to bottom
 

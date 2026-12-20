@@ -10,7 +10,6 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 - [ ] **Dec 14 trade study marks (D-015).** Confirm the three marks sit on the right bars. If not, give the corrections; the positions are in `_data/home.yml` under `study.marks`.
 - [ ] **Monthly reflection.** Optional: one line in Awin's own words per month for `_data/home.yml` → `reflections`. Leave it empty if not wanted.
-- [ ] **Headline accents (D-019).** Optional: keep the cobalt words in the Learn, Community and About headlines, or make them ink like Home's.
 - [ ] **Merge.** The Dec 20 work is on branch `claude/compassionate-gauss-l8qu18` and not live. Awin decides when to open a pull request and merge.
 
 ## Done recently

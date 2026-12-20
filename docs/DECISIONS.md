@@ -13,7 +13,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 - **Date:** 2026-12-20 · **Decided by:** approved by Awin ("Roll out palette"); the details below proposed by Claude · **Status:** active
 - **Decision:** Learn, How I Trade, Community and About move onto the Quiet Discovery colours, so the whole site now shares one palette. Layouts and content are unchanged. Cobalt follows the brief: kept for each page's one focal point (the headline accent), active states, grades, timeline "now" and goal marks, annotations in drawings, hover and focus. Section numbers, plate numbers, labels, link underlines and badges go muted or ink, as on Home. Crop marks are ink. Community's invitation band is a deep cobalt (#1A2687) rather than the electric one.
 - **Why:** with the brighter cobalt, the old habit of colouring every number and label blue made the pages loud and broke the "cobalt used sparingly" rule. A full band of #2945E8 (or #1E34BD, also tried) read as a saturated block competing with the headline; the old palette had kept this band "deep, not bright", and #1A2687 carries that over.
-- **Open for Awin:** whether the cobalt headline accents should stay (they are each page's focal point) or go ink like Home's headline.
+- **Headline accents confirmed:** Awin chose to keep the cobalt headline accents on Learn, Community and About ("Keep blue headlines", 2026-12-20). Home's headline stays all ink.
 
 ### D-018 · The Journal joins the shared design
 - **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin ("Align the Journal next", then "continue with the website") · **Status:** active

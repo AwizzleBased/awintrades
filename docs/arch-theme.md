@@ -93,6 +93,6 @@ Measured as share of page area at 1440px wide:
 ## Learn, How I Trade, Community, About on the Quiet palette (Dec 20, 2026)
 
 - Each page has `quiet: true`. Layouts and content are unchanged.
-- Cobalt kept: the headline accent as each page's one focal point (Learn "Then the setup.", Community "Improve.", About's dash), the giant setup code on each How I Trade card, active states (open question, current step, selected controls, Friday recap), the "now" and goal marks on timelines, annotation leaders and dimension labels in drawings, hover and focus.
+- Cobalt kept: the headline accent as each page's one focal point (Learn "Then the setup.", Community "Improve.", About's dash; confirmed by Awin), the giant setup code on each How I Trade card, active states (open question, current step, selected controls, Friday recap), the "now" and goal marks on timelines, annotation leaders and dimension labels in drawings, hover and focus.
 - Moved to muted or ink: section numbers (`.ar-no`), plate numbers (`.ar-plate b`), crop marks, question and rule numbers, mono labels, About's links and revision badge, Community's "Fig." links and channel numbers.
 - Community's invitation band uses `--ar-cobalt-env` #1A2687: the new cobalt, deepened, so the band stays blue without being loud.

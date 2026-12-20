@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Headline accents confirmed
+- `docs/DECISIONS.md` (D-019), `CURRENT_STATE.md`, `NEXT_STEPS.md`, `arch-theme.md`: recorded that Awin keeps the cobalt headline accents on Learn, Community and About. No site changes.
+
 ## 2026-12-20 · Quiet palette on every page
 - `learn/index.html`, `how-i-trade/index.html`, `community/index.html`, `about/index.html`: added `quiet: true` to the front matter. No content or markup changed.
 - `assets/arch.css`: `.ar-quiet` gains `--ar-cobalt-env` #1A2687 and `--ar-cobalt-soft` #E6E9FB; under it, `.ar-no` and `.ar-plate b` are muted or ink, and crop marks are ink. Header comment updated.

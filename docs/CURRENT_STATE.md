@@ -103,7 +103,7 @@ Clicking from one page to another cross-fades the page (D-021). Works in current
 
 ## Research (separate from the site)
 
-The Awin Market Structure Engine is in Phase 0 (audit only; no code, no market data in the repository). Documents: `docs/research/` (excluded from the site build). Decisions waiting on Awin: `docs/research/decision_log.md` (R-001 to R-005).
+The Awin Market Structure Engine is in Phase 0 (audit only; no code, no market data in the repository). Documents: `docs/research/` (excluded from the site build). Phase 0 conditionally approved (R-006). Waiting on Awin: the D1–D8 table (`definitions.md`) and the data comparison (`data_sources.md`). The code will live in a separate private repository (R-001).
 
 ## Known issues
 

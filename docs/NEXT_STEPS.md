@@ -25,7 +25,8 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 ## Research: Market Structure Engine (waiting on Awin)
 
-- [ ] Phase 0 gate: review `docs/research/phase0_audit.md` and `source_register.md`; decide R-001 to R-005 in `docs/research/decision_log.md`; say where the Swing Day Analyzer code is; say what ES/MES history is available. Phase 1A starts only after approval.
+- [x] Phase 0 gate conditionally approved (R-006). R-001, R-002 and R-005 (amended) approved.
+- [ ] Review the D1–D8 table (`docs/research/definitions.md`) and the data-source comparison (`docs/research/data_sources.md`). Phase 1A (synthetic data) starts after both are approved, in a new private repository.
 
 ## Next work (approved scope)
 

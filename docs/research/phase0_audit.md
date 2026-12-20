@@ -116,7 +116,7 @@ research_tests/           # pytest, synthetic fixtures; separate from the site's
 
 **Not in 1A:** legs, swings, levels, charts, events.
 
-**Proposed replication tolerance (for Phase 1E; to be agreed now):** for categories with at least 300 days, our share within ±2.0 percentage points of the published share, and the same ordering of categories. Anything outside that is explained (data vendor, roll, session, origin, tie policy) before the gate passes.
+**Replication validation (for Phase 1E; R-005 as amended):** aggregate comparison is one of six required checks (see `decision_log.md` R-005). Preliminary aggregate benchmark: for categories with at least 300 days, our share within ±2.0 percentage points of the published share, and the same ordering of categories. Anything outside that is explained (data vendor, roll, session, origin, tie policy) before the gate passes.
 
 ## 8. Decisions needed from Awin
 

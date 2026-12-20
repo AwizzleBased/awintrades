@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Research: D1–D8 table and data comparison
+- New `docs/research/definitions.md` (D1–D8 decision table) and `docs/research/data_sources.md` (ES data comparison). `decision_log.md`: Awin's decisions recorded (R-001, R-002 and R-005 approved; R-003 revised; R-006 to R-009 added). `phase0_audit.md`: validation note points to amended R-005. `CURRENT_STATE.md` and `NEXT_STEPS.md` updated. Docs only.
+
 ## 2026-12-20 · Research: Phase 0 audit of the Market Structure Engine
 - New `docs/research/`: `source_register.md` (Zen Trading Tech sources, definitions, benchmarks, claim register), `phase0_audit.md` (repository and data audit, spec issues, proposed architecture, Phase 1A acceptance criteria), `decision_log.md` (R-000 to R-005).
 - `docs/README.md`, `CURRENT_STATE.md`, `NEXT_STEPS.md`: pointers added. No site files, tests or indicators changed; no code added.

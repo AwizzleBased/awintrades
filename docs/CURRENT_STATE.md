@@ -25,7 +25,7 @@ Every page now uses the shared shell (`_layouts/arch.html`: header with the A ma
 
 ## Homepage, top to bottom
 
-1. **Hero.** Headline, intro and title block on the left. On the right, the newest journal entry's own chart (now Dec 18), cropped to the plot, with its date, title (link) and process grade directly under it. It follows new posts automatically, skips entries without a chart, and never repeats the trade study's chart.
+1. **Hero.** Headline, intro and title block on the left (columns 1–4). On the right (columns 6–12), the newest journal entry's own chart (now Dec 18), cropped to the plot and shown as a framed plate: the chart, then a title strip with the date, title (link) and "My chart from that session", and the process grade large in cobalt in the strip's corner box (D-023). It follows new posts automatically, skips entries without a chart, and never repeats the trade study's chart.
 2. **§ 02 Meet Awin.** Awin's two paragraphs, "Read my story →", and one quote from the Dec 9 entry.
 3. **§ 03 A difficult day, studied.** The Dec 14 chart with three numbered marks and a pen loop, a note per mark quoting the entry, the insight, the takeaway and a link.
 4. **§ 04 The archive** (dark). Grade graph of all sessions, a card for the selected one, and the latest month's summary.
@@ -36,9 +36,16 @@ Spacing follows the scale in `DESIGN_BRIEF.md` section 8. Measured on desktop: e
 
 ### Homepage refinements after the creative review (D-022)
 
-- The two real charts (hero and trade study) print onto the paper: TradingView's grey canvas is lifted to white and multiplied into the page, so the chart reads as ink on the journal's paper. Tones only; nothing is added or removed. The hero frame sits 14px off the chart.
+- The two real charts (hero and trade study) print onto the paper: TradingView's grey canvas is lifted to white and multiplied into the page, so the chart reads as ink on the journal's paper. Tones only; nothing is added or removed. (The hero's frame is now the plate border, D-023.)
 - § 02 Meet Awin is one spread: Awin's two paragraphs on the left, the Dec 9 journal line beside them on the right.
 - The closing links (Journal, Learn, How I Trade, About) are a ruled contents list instead of four columns.
+
+### Hero as a featured plate (D-023)
+
+- Less space above: the hero starts 48px under the header instead of 80px.
+- The chart is wider: 7 of 12 columns instead of 5 (about 703×374px at 1440px wide, was 596×317). Intro and title block take columns 1–4; the title-block rows have a little more room so both columns end on the same line.
+- The chart, its caption and the grade sit in one ink frame, like a drawing sheet with its title strip. The grade, at 48px in cobalt, is the one accent in the first view. On phones the frame drops away, the chart runs edge to edge, and the grade becomes a row under the caption.
+- The Meet Awin journal line's date row is spaced tighter, so it matches the hero's caption.
 
 ## Learn, Fig. 1
 
@@ -68,7 +75,7 @@ Clicking from one page to another cross-fades the page (D-021). Works in current
 
 27 entries, Nov 10 to Dec 18, 2026 (20 traded, 7 sat out). How to post: `POSTING.md`. New entries are posted to Discord automatically.
 
-## Checks (last run 2026-12-20)
+## Checks (last run 2026-12-20, after D-023)
 
 - 54 tests pass (`python3 -m pytest -q`), including one that every page carries the Quiet palette and one that the How I Trade drawings carry no signal, entry or stop marks.
 - Page transitions checked in Chromium: they run on every page change and are off with reduced motion; no script errors.

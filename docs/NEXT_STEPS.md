@@ -14,6 +14,7 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 ## Done recently
 
+- [x] **Hero as a featured plate** (D-023). Bigger chart, less space above, a framed title strip, the grade as the one cobalt accent. On the branch; needs a pull request and merge to go live.
 - [x] **How I Trade drawings** (D-020). Pattern only; signal, entry and stop marks and the BUY/SELL stamps removed.
 - [x] **Page transitions** (D-021). Slow cross-fade between pages; off with reduced motion.
 - [x] **Palette rollout** (D-019). Learn, How I Trade, Community and About on the Quiet colours; cobalt trimmed to the brief's uses.

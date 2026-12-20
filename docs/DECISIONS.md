@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-023 · The hero chart becomes a featured plate
+- **Date:** 2026-12-20 · **Decided by:** Awin's feedback (chart too small, too much space above, wants a deliberate caption or frame, one well-placed cobalt accent); the design below by Claude · **Status:** active
+- **Decision:** The hero chart spans 7 of 12 columns and sits in one ink frame with a title strip below it: date, entry title and "My chart from that session" on the left, "Process grade" and the grade large in cobalt in a corner box on the right. The hero starts 48px under the header (was 80px). Only existing words are used.
+- **Why:** the plate borrows the title-block language the site already uses (the hero title block, the footer), so the chart reads as a sheet from the journal rather than a pasted screenshot. The grade is the brief's own use of cobalt (process grades), so the accent carries meaning rather than decoration, and it says what the site is about (process) in the first view.
+- **Not changed:** the headline, intro and title-block text; the chart crop and print treatment (D-022); Meet Awin's layout, apart from tighter dots in its date row.
+
 ### D-022 · Homepage refinements from a strict review
 - **Date:** 2026-12-20 · **Decided by:** Awin asked for a strict creative review and the highest-value refinements; the choices below by Claude · **Status:** active
 - **Decision:** (1) Real charts on Home print onto the paper (grey canvas lifted and multiplied into the page; tones only). (2) Meet Awin becomes one spread, statement left and his journal line right, instead of three offset fragments. (3) The closing links become a ruled contents list instead of a four-column row.

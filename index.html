@@ -46,7 +46,8 @@ Everything else is built from the posts; nothing about a session is hard-coded.
       <figcaption>
         <span class="hm-latest-k ar-label">{% if hero == latest %}Latest entry{% else %}From the journal{% endif %} · {{ hero.date | date: '%a, %b %-d, %Y' }}</span>
         <a class="hm-latest-t" href="{{ site.baseurl }}{{ hero.url }}">{{ hero.title }}</a>
-        <span class="ar-label">My chart from that session · Process grade <b class="ar-grade">{{ hero.grade | replace: '-', '−' }}</b></span>
+        <span class="hm-latest-s ar-label">My chart from that session</span>
+        <span class="hm-latest-g"><span class="ar-label">Process grade</span> <b class="ar-grade">{{ hero.grade | replace: '-', '−' }}</b></span>
       </figcaption>
     </figure>
     {%- endif %}

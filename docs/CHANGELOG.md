@@ -4,6 +4,11 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Hero chart as a featured plate
+- `index.html`: hero caption split into a caption line (`.hm-latest-s`) and a grade box (`.hm-latest-g`, "Process grade" plus the grade). Same words; the test's "Latest entry · Fri, Dec 18, 2026" line unchanged.
+- `assets/arch/home.css`: hero top padding 80px → `--hm-s3` (48px); intro and title block columns 1–4, chart 6–12; `.hm-latest` gets a 1px ink border and the crop loses its outline; figcaption is a two-column strip with a top rule, the grade box ruled off on the left, grade 48px (36px on phones); title 22px. Title-block rows 13px padding (9px at ≤960px). Phone: no frame, grade as a row under the caption. Meet Awin date row gap 18px → 10px.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-023), `NEXT_STEPS.md`, `arch-theme.md` updated.
+
 ## 2026-12-20 · Merged and live
 - Pull request #9 squash-merged into `main` (d715fee) at Awin's request. GitHub Pages build succeeded; the live site serves the new design. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` updated. No site changes.
 

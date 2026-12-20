@@ -32,7 +32,13 @@ Every page now uses the shared shell (`_layouts/arch.html`: header with the A ma
 5. **§ 05 The four setups.** H2, FL2, L2, FH2 in a grid. Drawings show the pattern's shape only.
 6. **Closing.** After one 128px pause: Awin's closing quote, then (96px below) the Discord invitation with the daily routine, and links to Journal, Learn, How I Trade and About. The wavy line that used to open this section was removed (D-017).
 
-Spacing follows the scale in `DESIGN_BRIEF.md` section 8. Measured on desktop: every section gap 96px, parts inside sections 48px, captions 12px, one 128px pause before the closing. Page height 6,164px at 1440 wide.
+Spacing follows the scale in `DESIGN_BRIEF.md` section 8. Measured on desktop: every section gap 96px, parts inside sections 48px, captions 12px, one 128px pause before the closing. Page height 6,185px at 1440 wide.
+
+### Homepage refinements after the creative review (D-022)
+
+- The two real charts (hero and trade study) print onto the paper: TradingView's grey canvas is lifted to white and multiplied into the page, so the chart reads as ink on the journal's paper. Tones only; nothing is added or removed. The hero frame sits 14px off the chart.
+- § 02 Meet Awin is one spread: Awin's two paragraphs on the left, the Dec 9 journal line beside them on the right.
+- The closing links (Journal, Learn, How I Trade, About) are a ruled contents list instead of four columns.
 
 ## Learn, Fig. 1
 

@@ -4,6 +4,10 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Homepage refinements after the creative review
+- `assets/arch/home.css`: hero and trade-study chart images get `filter: brightness(1.226); mix-blend-mode: multiply` on a paper background (grey TradingView canvas becomes the page); hero frame moved 14px off the chart with `outline-offset`; on phones both charts get a top and bottom rule. Meet Awin regrids to text in columns 1–6 and the excerpt in 8–12 beside it (tablet keeps it below). Closing links (`.hm-index`) become ruled rows, name and description side by side; the tablet two-column rules are removed.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-022), `NEXT_STEPS.md` (review ideas), `arch-theme.md` updated.
+
 ## 2026-12-20 · Pull request opened
 - Opened pull request #9 from `claude/compassionate-gauss-l8qu18` into `main`. `docs/CURRENT_STATE.md` and `docs/NEXT_STEPS.md` note it. No site changes.
 

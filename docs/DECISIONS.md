@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-022 · Homepage refinements from a strict review
+- **Date:** 2026-12-20 · **Decided by:** Awin asked for a strict creative review and the highest-value refinements; the choices below by Claude · **Status:** active
+- **Decision:** (1) Real charts on Home print onto the paper (grey canvas lifted and multiplied into the page; tones only). (2) Meet Awin becomes one spread, statement left and his journal line right, instead of three offset fragments. (3) The closing links become a ruled contents list instead of a four-column row.
+- **Why:** the grey TradingView boxes read as pasted screenshots and were the heaviest things on a light page; printed, they read as plates in Awin's journal. Meet Awin floated in an indented column with the quote stepped below it, which read as empty rather than spacious. The four equal columns at the end were the one card row left on the page and repeated the header nav.
+- **Not done, proposed instead:** see `NEXT_STEPS.md` ("Ideas from the Dec 20 review").
+
 ### D-021 · Pages cross-fade into each other
 - **Date:** 2026-12-20 · **Decided by:** approved by Awin ("both"); details by Claude · **Status:** active
 - **Decision:** Moving between pages uses cross-document View Transitions: a plain, slow cross-fade of the whole page (out 0.24s, in 0.36s). The header is not animated separately, because it is not sticky and would slide in from above when a link low on a page is clicked. Off with reduced motion.

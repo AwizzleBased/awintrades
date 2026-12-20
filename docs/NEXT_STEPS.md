@@ -27,6 +27,14 @@ Nothing approved is waiting. Pick from the list below once Awin approves.
 
 Nothing is waiting for approval.
 
+## Ideas from the Dec 20 review (need Awin's approval)
+
+- **Journal charts print onto the paper too,** like Home (D-022), so the entry pages match. CSS only.
+- **Three big quotes on Home** (Dec 9 in Meet Awin, Dec 14 in the study, the closing line) use similar styling. Consider making the Dec 9 line smaller, as a margin note, so the closing quote stays the one big statement.
+- **Hero intro and Meet Awin say similar things.** Awin could tighten one of them; this is his copy, so it waits for him.
+- **Learn is only linked at the very end of Home.** One link from the setup atlas or the trade study ("Read the context first") would connect it, if Awin wants that wording.
+- **Oregon and Japan** are in the brief but nowhere on the page. Only Awin can supply that (a photo, a line, a place name); nothing should be invented.
+
 ## Housekeeping
 
 - [ ] Update the root `README.md` (it mentions `_layouts/site.html`, which no longer exists).

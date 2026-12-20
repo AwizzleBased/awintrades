@@ -38,7 +38,7 @@ Measured as share of page area at 1440px wide:
 - **Plates**: charts and drawings framed like plates in a research publication, with a numbered caption bar ("Plate 18.12 · 5-min MES"). `.ar-plate`, with `figcaption` or `.ar-plate-bar`.
 - **Crop marks**: four corner marks around a featured figure (ink under the Quiet palette, cobalt in the older one). Add `.ar-crop`.
 - **Section numbering**: "§ 01", "Sheet 03", "Fig. 2". Publication numbering in mono, muted (cobalt in the older palette).
-- **Annotated drawings**: hand-built SVG candlestick or line drawings of price action, labelled like an architectural drawing (leader lines, dimension marks, H1/H2 labels, "Signal bar · wait for the close"). Every drawing is labelled "Drawing, not a real session" when it is not a real chart.
+- **Annotated drawings**: hand-built SVG candlestick or line drawings of price action, labelled like an architectural drawing (leader lines, dimension marks, phase labels such as "Bull trend", "Leg 1", "Weak, two legs", "Trend resumes"). No signal bar, H1/H2 or L1/L2 label, entry, stop or buy/sell mark on any drawing (D-008, D-020). Every drawing is labelled "Drawing, not a real session" when it is not a real chart.
 - **Dimension lines**: `.ar-dim` with a centred label, to measure things ("27 sessions", "7:15 to 1:00 PT").
 - **Graduated ruler**: `.ar-ruler`, a divider used once or twice a page at most.
 - **Title block**: the footer is an architectural title block (in the layout).
@@ -57,6 +57,7 @@ Measured as share of page area at 1440px wide:
 - `data-reveal` on an element: it slides up a little when scrolled to. `style="--d:2"` staggers it.
 - `.ar-draw` on an SVG: every element with `pathLength="1"` inside it draws on when scrolled to; `.ar-ann` children fade in after, staggered by `--d`.
 - Everything must work by keyboard (real `<button>`, `<a href>`, visible focus), on phones (touch targets 44px or more, no hover-only information), and with reduced motion (the shared script shows everything at once; any page script must check `matchMedia('(prefers-reduced-motion: reduce)')`).
+- Moving between pages cross-fades the whole page (cross-document View Transitions, `@view-transition` at the end of `assets/arch.css`): the old page fades out in 0.24s, the new one fades in over 0.36s. Nothing slides. Off with reduced motion; browsers without support load the page normally.
 - No content may depend on JavaScript to be readable. Interactive pieces enhance content that is already in the HTML.
 
 ## Content rules

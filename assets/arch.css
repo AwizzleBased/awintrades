@@ -251,3 +251,13 @@ html.ar-motion [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .ar *, .ar *::before, .ar *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }
 }
+
+/* Page-to-page transitions (DESIGN_BRIEF.md 9: little and slow). Moving between pages of the site cross-fades the whole page;
+   nothing slides. Browsers without cross-document view transitions just load the next page. Off when reduced motion is on. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root) { animation: .24s ease both ar-vt-out; }
+::view-transition-new(root) { animation: .36s ease .08s both ar-vt-in; }
+@keyframes ar-vt-out { to { opacity: 0; } }
+@keyframes ar-vt-in { from { opacity: 0; } }

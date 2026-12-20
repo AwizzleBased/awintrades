@@ -4,6 +4,13 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · How I Trade drawings cleaned; page transitions
+- `how-i-trade/index.html`: removed from the four drawings every `hw-mark` (including `hw-mark-sig`), `hw-entry`, `hw-stop` and `hw-other` element and the H1/H2/L1/L2/FL1/FL2/FH1/FH2, "Entry …" and "Stop …" labels (40 lines). Removed the four `hw-mx-dir` BUY/SELL stamps from the setup grid. Each drawing's `aria-label` now describes the pattern only. Written text, headings, legend, screenshots and the stepper script unchanged.
+- `assets/arch/how.css`: removed the now unused `hw-mark`, `hw-mark-sig`, `hw-entry`, `hw-stop`, `hw-other` and `hw-mx-dir` rules.
+- `assets/arch.css`: cross-document View Transitions (`@view-transition { navigation: auto; }` inside a no-preference reduced-motion query) and a slow root cross-fade.
+- `tests/test_pages.py`: `test_how_keeps_every_setup` now checks the drawings carry no marks or signal labels, the grid has no stamps, and the written sequence is still there.
+- `docs/arch-theme.md`, `CURRENT_STATE.md`, `DECISIONS.md` (D-020, D-021), `NEXT_STEPS.md` updated.
+
 ## 2026-12-20 · Headline accents confirmed
 - `docs/DECISIONS.md` (D-019), `CURRENT_STATE.md`, `NEXT_STEPS.md`, `arch-theme.md`: recorded that Awin keeps the cobalt headline accents on Learn, Community and About. No site changes.
 

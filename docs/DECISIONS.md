@@ -9,6 +9,17 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-021 · Pages cross-fade into each other
+- **Date:** 2026-12-20 · **Decided by:** approved by Awin ("both"); details by Claude · **Status:** active
+- **Decision:** Moving between pages uses cross-document View Transitions: a plain, slow cross-fade of the whole page (out 0.24s, in 0.36s). The header is not animated separately, because it is not sticky and would slide in from above when a link low on a page is clicked. Off with reduced motion.
+- **Why:** the brief asks for motion that is little and slow (`DESIGN_BRIEF.md` section 9). Now that every page shares the shell and palette, a cross-fade makes the site feel like one publication without drawing attention to itself.
+
+### D-020 · How I Trade drawings show the pattern only
+- **Date:** 2026-12-20 · **Decided by:** approved by Awin ("both", on the proposal to remove the marks and buy/sell labels and keep the pattern shapes) · **Status:** active
+- **Decision:** Removed from the four step-by-step drawings: signal-bar boxes, H1/L1 boxes, the "H1 · fails", "H2 · signal bar", "FL2 · fails too" style labels, entry and stop lines with their labels, and the other side's entry levels (dashed lines in FL2 and FH2). Removed the BUY/SELL stamps from the four sketches in the setup grid. Kept: candles, trend line, pullback zone, swing line, "Leg 1 / Leg 2", "Weak, two legs", trend labels. Each drawing's description for screen readers now describes the pattern only.
+- **Kept on purpose:** the written sequence beside each drawing, the headings ("High 2 · H2 · buy"), "Bull side · buy", the legend defining signal bar and entry bar, and Awin's own chart screenshots. These are Awin's text and real charts, not marks on a drawing.
+- **Why:** D-008 and `DESIGN_BRIEF.md` section 5: no invented entry, signal candle, H1, H2, stop or trade marker on a drawing. In High 2 and Low 2, step 3 now changes only the text, not the drawing; revealing a bar at that step would point at the H1 bar again.
+
 ### D-019 · Quiet palette on every page
 - **Date:** 2026-12-20 · **Decided by:** approved by Awin ("Roll out palette"); the details below proposed by Claude · **Status:** active
 - **Decision:** Learn, How I Trade, Community and About move onto the Quiet Discovery colours, so the whole site now shares one palette. Layouts and content are unchanged. Cobalt follows the brief: kept for each page's one focal point (the headline accent), active states, grades, timeline "now" and goal marks, annotations in drawings, hover and focus. Section numbers, plate numbers, labels, link underlines and badges go muted or ink, as on Home. Crop marks are ink. Community's invitation band is a deep cobalt (#1A2687) rather than the electric one.

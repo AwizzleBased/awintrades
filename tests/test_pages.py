@@ -178,7 +178,16 @@ def test_how_keeps_every_setup(site):
         assert len(sec.select(".shots figure img")) == 4, k
         assert sec.select(".hw-steps li"), k
         assert sec.find(string=re.compile("Why I take it")), k
-        assert sec.select_one("svg[role=img]"), k
+        svg = sec.select_one("svg[role=img]")
+        assert svg and svg["aria-label"].startswith("Drawing, not a real session"), k
+        # the drawing shows the pattern only: no signal bar, H1/H2 label, entry or stop (D-008, D-020)
+        assert not svg.select(".hw-mark, .hw-entry, .hw-stop, .hw-other"), k
+        words = svg.get_text(" ")
+        for banned in ("fails", "signal bar", "Entry", "Stop", "H1", "H2", "L1", "L2"):
+            assert banned not in words and banned not in svg["aria-label"], (k, banned)
+        # the written sequence stays, word for word
+        assert sec.select(".hw-steps li .k")[-1].get_text() in ("5 Stop", "4 Stop"), k
+    assert not doc.select(".hw-mx-dir")
     grid = [a["href"] for a in doc.select(".hw-mx .hw-fc-front")]
     # each card's back is filled with its section by the script; without it the sections stay in the page
     assert [b["data-for"] for b in doc.select(".hw-mx .hw-fc-body")] == [g[1:] for g in grid]

@@ -14,6 +14,8 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 ## Done recently
 
+- [x] **How I Trade drawings** (D-020). Pattern only; signal, entry and stop marks and the BUY/SELL stamps removed.
+- [x] **Page transitions** (D-021). Slow cross-fade between pages; off with reduced motion.
 - [x] **Palette rollout** (D-019). Learn, How I Trade, Community and About on the Quiet colours; cobalt trimmed to the brief's uses.
 - [x] **Align the Journal** (D-018). Month page and entries on the shared shell and Quiet Discovery colours; layouts, links and link previews kept. Awin may want to look at it before merging.
 
@@ -23,8 +25,7 @@ Nothing approved is waiting. Pick from the list below once Awin approves.
 
 ## Needs Awin's approval before starting
 
-2. [ ] **How I Trade drawings.** Its drawn setups carry four signal marks and buy/sell labels. Under D-008 these should go, but the page has not been touched. Proposal: remove the marks and labels and keep the pattern shapes, as on Home (D-012).
-3. [ ] **Cross-page transitions.** Page-to-page View Transitions. No longer blocked: every page now shares the shell and palette.
+Nothing is waiting for approval.
 
 ## Housekeeping
 

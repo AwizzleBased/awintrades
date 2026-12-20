@@ -17,7 +17,7 @@ What is true about the site right now. Update this after every change.
 | Journal, month calendar | `/journal/` | `journal/index.html` | Quiet Discovery | Aligned with the shared design (D-018); same calendar and list |
 | Journal, one entry | `/journal/YYYY/MM/DD/title/` | `_layouts/post.html` | Quiet Discovery | Aligned (D-018); same layout, week strip, pager and pinned chart |
 | Learn | `/learn/` | `learn/index.html` | Quiet Discovery | Fig. 1 is a conceptual diagram with no signals; palette moved over (D-019) |
-| How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Quiet Discovery | Palette moved over (D-019); its drawn setups still carry signal marks (see `NEXT_STEPS.md`) |
+| How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Quiet Discovery | Palette moved over (D-019); drawings show the pattern only, no signal or trade marks (D-020) |
 | Community | `/community/` | `community/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 | About | `/about/` | `about/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 
@@ -45,6 +45,14 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 - Charts on entry pages show the whole TradingView image, as before; only the homepage hero crops it.
 - Link previews (chart image, takeaway) and every old address work as before.
 
+## How I Trade drawings
+
+The four step-by-step drawings (H2, FL2, L2, FH2) show candles, the trend line, the pullback zone, "Leg 1 / Leg 2", "Weak, two legs" and the trend labels. The signal-bar boxes, H1/H2 and L1/L2 labels, entry and stop lines, the other side's entry levels, and the BUY/SELL stamps on the grid are gone (D-020). The written sequence beside each drawing ("1 Trend … 5 Stop"), the headings ("High 2 · H2 · buy"), the "Why I take it" text, the legend and Awin's chart screenshots are unchanged. In High 2 and Low 2, step 3 now highlights the text only; the drawing adds nothing at that step.
+
+## Motion between pages
+
+Clicking from one page to another cross-fades the page (D-021). Works in current Chrome, Edge and Safari; other browsers load the page as before. Off when reduced motion is on.
+
 ## Data files
 
 - `_data/home.yml`: the homepage's choices (Meet Awin quote, trade study with crop and marks, the closing quote, empty `reflections`). Every quote is copied word for word from its entry; a test checks this.
@@ -56,7 +64,8 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 
 ## Checks (last run 2026-12-20)
 
-- 54 tests pass (`python3 -m pytest -q`), including one that every page carries the Quiet palette.
+- 54 tests pass (`python3 -m pytest -q`), including one that every page carries the Quiet palette and one that the How I Trade drawings carry no signal, entry or stop marks.
+- Page transitions checked in Chromium: they run on every page change and are off with reduced motion; no script errors.
 - Browser checks pass (`tests/browser_check.mjs`): no sideways scrolling on any page on a phone, journal routing and pinned chart work.
 - Accessibility scan (axe): no problems on any page (Home, Journal month and entry, Learn, How I Trade, Community, About), desktop and phone. Keyboard: every link and button on the Journal pages shows the cobalt focus ring.
 

@@ -52,7 +52,7 @@ html.ar-motion .is-learn .ar-draw.is-in .ln-ema { stroke-dashoffset: 0; }
 
 /* enhanced (script running) */
 .is-learn .ln-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.is-learn .ln-btn-n { font-size: 13px; font-weight: 500; color: var(--ar-cobalt); letter-spacing: .02em; }
+.is-learn .ln-btn-n { font-size: 13px; font-weight: 500; color: var(--ar-muted); letter-spacing: .02em; }
 .is-learn .ln-btn-t { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: color .2s, text-decoration-color .2s; }
 .is-learn .ln-btn:hover .ln-btn-t { color: var(--ar-cobalt); text-decoration-color: var(--ar-cobalt); }
 .is-learn .ln-btn[aria-expanded="true"] .ln-btn-t { text-decoration-color: var(--ar-cobalt); }

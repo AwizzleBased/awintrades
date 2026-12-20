@@ -31,7 +31,7 @@
 .is-how .hw-loop li:last-child::before { right: 50%; }
 .is-how .hw-loop li::after { content: ""; position: absolute; left: 0; top: 37px; width: 16px; height: 16px; border: 2px solid var(--ar-cobalt); border-radius: 50%; background: var(--ar-paper); }
 .is-how .hw-loop li:first-child::after { background: var(--ar-cobalt); }
-.is-how .hw-loop-t { position: absolute; left: 0; top: 0; font-family: var(--ar-mono); font-size: 14px; color: var(--ar-cobalt); font-weight: 500; }
+.is-how .hw-loop-t { position: absolute; left: 0; top: 0; font-family: var(--ar-mono); font-size: 14px; color: var(--ar-ink); font-weight: 500; }
 .is-how .hw-loop b { display: block; font-size: clamp(30px, 3vw, 44px); line-height: 1; font-weight: 800; letter-spacing: -0.015em; font-variation-settings: "wdth" 114; }
 .is-how .hw-loop b::before { content: "0" counter(hw); display: block; margin-bottom: 14px; font-family: var(--ar-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ar-muted); }
 .is-how .hw-loop p { margin: 14px 0 0; max-width: 26ch; font-size: 16px; color: var(--ar-body); }
@@ -48,7 +48,7 @@
 .is-how .hw-rules { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ar-ink); }
 .is-how .hw-rules li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 30px 0 32px; border-top: 1px solid var(--ar-ink); }
 .is-how .hw-rules li:first-child { border-top-width: 2px; }
-.is-how .hw-r { font-family: var(--ar-mono); font-size: 16px; font-weight: 500; color: var(--ar-cobalt); padding-top: .5em; }
+.is-how .hw-r { font-family: var(--ar-mono); font-size: 16px; font-weight: 500; color: var(--ar-muted); padding-top: .5em; }
 .is-how .hw-rt b { display: block; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: "wdth" 112; color: var(--ar-ink); }
 .is-how .hw-rt > span { display: block; margin-top: 12px; font-size: 18px; color: var(--ar-body); max-width: 46ch; }
 
@@ -189,7 +189,7 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-ctl button[aria-disabled="true"] { opacity: .35; cursor: default; }
 .is-how .hw-ctl button[aria-disabled="true"]:hover { border-color: var(--ar-ink); color: var(--ar-ink); }
 .is-how .hw-live { margin: 0; padding: 0 14px 14px; font-size: 15px; line-height: 1.5; color: var(--ar-body); }
-.is-how .hw-live span { margin-right: 6px; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-cobalt); }
+.is-how .hw-live span { margin-right: 6px; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-muted); }
 
 /* why I take it, and the plates */
 .is-how .hw-ev { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; margin-top: 96px; align-items: start; }
@@ -197,7 +197,7 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-plates { grid-column: 5 / -1; grid-row: 1; }
 .is-how .hw-play--b .hw-why { grid-column: 9 / -1; }
 .is-how .hw-play--b .hw-plates { grid-column: 1 / 9; }
-.is-how .hw-why h3 { margin: 0 0 18px; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; color: var(--ar-cobalt); letter-spacing: .02em; }
+.is-how .hw-why h3 { margin: 0 0 18px; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; color: var(--ar-muted); letter-spacing: .02em; }
 .is-how .hw-why p { margin: 0 0 16px; font-size: 16.5px; color: var(--ar-body); }
 .is-how .hw-why .hw-q { margin: 6px 0 22px; }
 .is-how .hw-why .hw-q strong { display: block; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.28; font-weight: 700; letter-spacing: -0.005em; font-variation-settings: "wdth" 104; color: var(--ar-ink); }

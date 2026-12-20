@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-019 · Quiet palette on every page
+- **Date:** 2026-12-20 · **Decided by:** approved by Awin ("Roll out palette"); the details below proposed by Claude · **Status:** active
+- **Decision:** Learn, How I Trade, Community and About move onto the Quiet Discovery colours, so the whole site now shares one palette. Layouts and content are unchanged. Cobalt follows the brief: kept for each page's one focal point (the headline accent), active states, grades, timeline "now" and goal marks, annotations in drawings, hover and focus. Section numbers, plate numbers, labels, link underlines and badges go muted or ink, as on Home. Crop marks are ink. Community's invitation band is a deep cobalt (#1A2687) rather than the electric one.
+- **Why:** with the brighter cobalt, the old habit of colouring every number and label blue made the pages loud and broke the "cobalt used sparingly" rule. A full band of #2945E8 (or #1E34BD, also tried) read as a saturated block competing with the headline; the old palette had kept this band "deep, not bright", and #1A2687 carries that over.
+- **Open for Awin:** whether the cobalt headline accents should stay (they are each page's focal point) or go ink like Home's headline.
+
 ### D-018 · The Journal joins the shared design
 - **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin ("Align the Journal next", then "continue with the website") · **Status:** active
 - **Decision:** The month page and every entry use the shared header, title-block footer, Archivo and IBM Plex Mono, and the Quiet Discovery colours. The layouts stay as they were (week strip, title row, pinned chart, takeaway, pager, calendar, entry list); their look is translated into the drafting style: ink rules instead of boxes, hatching for days without an entry, mono labels. The orange accent is gone; cobalt marks only grades, the current day, today, hover and focus. Entry charts still show the whole image.
@@ -80,7 +86,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 ### D-004 · New palette on Home first, rest of the site later
 - **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin · **Status:** active
 - **Decision:** The Quiet Discovery colours are scoped to the homepage. The Journal is aligned next; the remaining pages follow in a later step.
-- **Update:** the Journal now uses them too (D-018). Learn, How I Trade, Community and About are still to come.
+- **Update:** the Journal now uses them too (D-018), and since D-019 every page does. This decision is complete.
 
 ### D-003 · "Quiet Discovery" direction
 - **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active

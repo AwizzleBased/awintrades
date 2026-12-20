@@ -4,6 +4,16 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Quiet palette on every page
+- `learn/index.html`, `how-i-trade/index.html`, `community/index.html`, `about/index.html`: added `quiet: true` to the front matter. No content or markup changed.
+- `assets/arch.css`: `.ar-quiet` gains `--ar-cobalt-env` #1A2687 and `--ar-cobalt-soft` #E6E9FB; under it, `.ar-no` and `.ar-plate b` are muted or ink, and crop marks are ink. Header comment updated.
+- `assets/arch/learn.css`: question numbers muted.
+- `assets/arch/how.css`: timeline labels ink; rule numbers, "The sequence" headings and the step counter muted.
+- `assets/arch/community.css`: "Fig." links, the plan time label and channel numbers ink.
+- `assets/arch/about.css`: link underlines ink (cobalt on hover), title-block head, step numbers and lesson and "honest" labels muted, quote mark ink, revision badge ink.
+- `tests/test_layout.py`: new test that all seven page types carry `ar-quiet` and theme-color #F7F7F5.
+- `docs/arch-theme.md`, `CURRENT_STATE.md`, `DECISIONS.md` (D-019; D-004 closed), `NEXT_STEPS.md` updated.
+
 ## 2026-12-20 · Journal aligned with the shared design
 - `assets/arch.css`: the Quiet Discovery palette moved here as the `.ar-quiet` class (tokens, plus the ink Join button and ink link underlines).
 - `assets/arch/home.css`: its own palette block removed; it now only sets the `--hm-*` spacing tokens and the carbon-section link colours.

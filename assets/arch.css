@@ -33,7 +33,8 @@
 }
 
 /* "Quiet Discovery" palette (docs/DESIGN_BRIEF.md): paper, carbon and an electric cobalt used sparingly.
-   Pages opt in with `quiet: true` in their front matter (Home and the Journal so far); the layout adds .ar-quiet. */
+   Every page opts in with `quiet: true` in its front matter; the layout adds .ar-quiet. The older palette in :root above
+   is what a page gets without it. */
 .ar-quiet {
   --ar-paper: #F7F7F5;
   --ar-paper-2: #EDEDEA;
@@ -46,6 +47,8 @@
   --ar-line: #DADAD6;
   --ar-cobalt: #2945E8;
   --ar-cobalt-deep: #1E34BD;
+  --ar-cobalt-env: #1A2687;   /* the one large blue section (Community's invitation): deep, not bright */
+  --ar-cobalt-soft: #E6E9FB;
   --ar-cobalt-on-dark: #9AA8FF;
   --ar-on-dark: #EDEDEA;
   --ar-muted-dark: #9DA1AB;
@@ -55,6 +58,11 @@
 .ar-quiet .ar-join:hover { background: var(--ar-cobalt); }
 .ar-quiet .ar-link { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
 .ar-quiet .ar-link:hover { color: var(--ar-cobalt); text-decoration-color: var(--ar-cobalt); text-decoration-thickness: 2px; }
+/* Cobalt is kept for focal points, active states, grades and marks (DESIGN_BRIEF.md 3); labels and numbers are muted or ink. */
+.ar-quiet .ar-no, .ar-quiet .ar-env-paper .ar-no { color: var(--ar-muted); }
+.ar-quiet .ar-env-carbon .ar-no { color: var(--ar-muted-dark); }
+.ar-quiet .ar-plate b { color: var(--ar-ink); }
+.ar-quiet { --ar-crop: var(--ar-ink); }   /* crop marks are drafting marks, not accents */
 
 /* base */
 .ar { margin: 0; background: var(--ar-paper); color: var(--ar-ink); font-family: var(--ar-sans); font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; font-variation-settings: "wdth" 100; }

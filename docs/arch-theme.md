@@ -10,9 +10,11 @@ It is a public trading journal by Awin, a price action trader in California who 
 
 ## Palette (tokens in assets/arch.css)
 
-- Paper `--ar-paper` #F1F0EC (warm off-white, softened so it doesn't glare): the ground.
-- Carbon `--ar-carbon` #1E2025 / ink: text, rules and the dark environments.
-- Cobalt `--ar-cobalt` #3A4C9E (muted): the accent.
+Since Dec 20, 2026 every page uses the Quiet Discovery values from the `.ar-quiet` class (see the Home section below and `DESIGN_BRIEF.md` section 3). The older values in `:root`, listed here, only apply to a page without `quiet: true`.
+
+- Paper `--ar-paper` #F1F0EC (warm off-white, softened so it doesn't glare): the ground. Quiet: #F7F7F5.
+- Carbon `--ar-carbon` #1E2025 / ink: text, rules and the dark environments. Quiet: #101114.
+- Cobalt `--ar-cobalt` #3A4C9E (muted): the accent. Quiet: #2945E8, used only as the brief allows.
 - No pure white. Light surfaces use `--ar-surface`, light text on dark uses `--ar-on-dark`.
 
 ### Visual hierarchy: 60 / 30 / 10
@@ -21,7 +23,7 @@ Measured as share of page area at 1440px wide:
 
 - **About 60% paper.** The dominant ground. Never under half a page.
 - **About 30% ink.** Text, rules, and carbon environments (`.ar-env-carbon`). These are the sections that should feel weighty, such as the grade graph, the Four setups grid, the sources index and the quote.
-- **About 10% cobalt, at most.** Only what should draw the eye: buttons, links, section numbers, setup labels, chart annotations. A full cobalt environment (`.ar-env-cobalt`) is kept for the "Join the Discord" moment only, at most one per page (Home and Community).
+- **About 10% cobalt, at most.** Only what should draw the eye. Under the Quiet palette that means focal points, active states, grades, hover and focus, and annotation marks; section numbers, labels, buttons and link underlines are muted or ink. A full cobalt environment (`.ar-env-cobalt`) is kept for the "Join the Discord" moment only, at most one per page (Home and Community).
 - A paper panel inside a dark section uses `.ar-env-paper` so its labels read correctly.
 - Long/short green and red (`--ar-long`, `--ar-short`) only for buy/sell and stops on charts.
 
@@ -34,8 +36,8 @@ Measured as share of page area at 1440px wide:
 ## Signature graphic language (use these, they are the brand)
 
 - **Plates**: charts and drawings framed like plates in a research publication, with a numbered caption bar ("Plate 18.12 · 5-min MES"). `.ar-plate`, with `figcaption` or `.ar-plate-bar`.
-- **Crop marks**: four cobalt corner marks around a featured figure. Add `.ar-crop`.
-- **Section numbering**: "§ 01", "Sheet 03", "Fig. 2". Publication numbering in mono, cobalt.
+- **Crop marks**: four corner marks around a featured figure (ink under the Quiet palette, cobalt in the older one). Add `.ar-crop`.
+- **Section numbering**: "§ 01", "Sheet 03", "Fig. 2". Publication numbering in mono, muted (cobalt in the older palette).
 - **Annotated drawings**: hand-built SVG candlestick or line drawings of price action, labelled like an architectural drawing (leader lines, dimension marks, H1/H2 labels, "Signal bar · wait for the close"). Every drawing is labelled "Drawing, not a real session" when it is not a real chart.
 - **Dimension lines**: `.ar-dim` with a centred label, to measure things ("27 sessions", "7:15 to 1:00 PT").
 - **Graduated ruler**: `.ar-ruler`, a divider used once or twice a page at most.
@@ -72,7 +74,7 @@ Measured as share of page area at 1440px wide:
 
 ## Home, "Quiet Discovery" (Dec 20, 2026)
 
-- The Quiet Discovery palette is the `.ar-quiet` class in `assets/arch.css` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon). A page opts in with `quiet: true`; Home and the Journal do. Learn, How I Trade, Community and About keep the tokens above until they are moved over.
+- The Quiet Discovery palette is the `.ar-quiet` class in `assets/arch.css` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon, #1A2687 for Community's blue invitation band, #E6E9FB for a blue wash on paper). A page opts in with `quiet: true`; since Dec 20 every page does.
 - No invented trade markers on Home. The hero shows the newest entry's own chart (skipping the featured study's), cropped to the plot by trimming TradingView's fixed frame, with its date, title and grade attached below. The setup drawings show each pattern's shape only: no entry arrows, entry lines or leg labels.
 - Cobalt on Home is kept for: the trade study's marks and pen loop, process grades, the selected session in the archive, and hover and focus. Buttons and link underlines are ink.
 - Spacing on Home uses one scale (`--hm-cap` 12, `--hm-s2` 24, `--hm-s3` 48, `--hm-sec` 96, `--hm-pause` 128 once before the closing). Each paper section opens with a rule and its § number.
@@ -87,3 +89,10 @@ Measured as share of page area at 1440px wide:
 - Cobalt on the Journal: process grades, the current day in the week strip, today in the calendar, hover and focus. No orange.
 - Link previews for entries (chart as the image, takeaway as the description) now come from `_includes/meta.html`.
 - `assets/journal.js`, `_includes/journal-week.html` and `_includes/journal-pager.html` are unchanged.
+
+## Learn, How I Trade, Community, About on the Quiet palette (Dec 20, 2026)
+
+- Each page has `quiet: true`. Layouts and content are unchanged.
+- Cobalt kept: the headline accent as each page's one focal point (Learn "Then the setup.", Community "Improve.", About's dash), the giant setup code on each How I Trade card, active states (open question, current step, selected controls, Friday recap), the "now" and goal marks on timelines, annotation leaders and dimension labels in drawings, hover and focus.
+- Moved to muted or ink: section numbers (`.ar-no`), plate numbers (`.ar-plate b`), crop marks, question and rule numbers, mono labels, About's links and revision badge, Community's "Fig." links and channel numbers.
+- Community's invitation band uses `--ar-cobalt-env` #1A2687: the new cobalt, deepened, so the band stays blue without being loud.

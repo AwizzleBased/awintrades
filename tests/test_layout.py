@@ -36,6 +36,14 @@ def test_journal_shell(site, url):
     assert not doc.select_one('meta[http-equiv="refresh"]')
 
 
+@pytest.mark.parametrize("url", ["/awintrades/", J, DEC17, "/awintrades/learn/", "/awintrades/how-i-trade/", "/awintrades/community/", "/awintrades/about/"])
+def test_every_page_uses_the_quiet_palette(site, url):
+    """Every page carries the Quiet Discovery palette (DESIGN_BRIEF.md, D-019)."""
+    doc = page(site, url)
+    assert "ar-quiet" in doc.body["class"]
+    assert doc.head.select_one('meta[name="theme-color"]')["content"] == "#F7F7F5"
+
+
 def test_entry_sheet_names_the_day(site):
     sheet = page(site, DEC17).select_one("footer.ar-foot .ar-tb").get_text(" ", strip=True)
     assert "Journal · Dec 17, 2026" in sheet

@@ -16,12 +16,12 @@ What is true about the site right now. Update this after every change.
 | Home | `/` | `index.html` | Quiet Discovery | Redesigned; open questions in `NEXT_STEPS.md` |
 | Journal, month calendar | `/journal/` | `journal/index.html` | Quiet Discovery | Aligned with the shared design (D-018); same calendar and list |
 | Journal, one entry | `/journal/YYYY/MM/DD/title/` | `_layouts/post.html` | Quiet Discovery | Aligned (D-018); same layout, week strip, pager and pinned chart |
-| Learn | `/learn/` | `learn/index.html` | Market Architecture (older palette) | Fig. 1 rebuilt as a conceptual diagram with no signals; palette not moved over |
-| How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Market Architecture | Unchanged; its drawn setups carry signal marks (see `NEXT_STEPS.md`) |
-| Community | `/community/` | `community/index.html` | Market Architecture | Unchanged |
-| About | `/about/` | `about/index.html` | Market Architecture | Unchanged |
+| Learn | `/learn/` | `learn/index.html` | Quiet Discovery | Fig. 1 is a conceptual diagram with no signals; palette moved over (D-019) |
+| How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Quiet Discovery | Palette moved over (D-019); its drawn setups still carry signal marks (see `NEXT_STEPS.md`) |
+| Community | `/community/` | `community/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
+| About | `/about/` | `about/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 
-Every page now uses the shared shell (`_layouts/arch.html`: header with the A mark, title-block footer, Archivo and IBM Plex Mono). Home and the Journal use the Quiet Discovery colours (the `.ar-quiet` class, switched on with `quiet: true`). Learn, How I Trade, Community and About still use the older, muted palette (cobalt `#3A4C9E`, paper `#F1F0EC`), described in `arch-theme.md`.
+Every page now uses the shared shell (`_layouts/arch.html`: header with the A mark, title-block footer, Archivo and IBM Plex Mono). Every page also uses the Quiet Discovery colours (the `.ar-quiet` class, switched on with `quiet: true` in each page's front matter). The older, muted palette (cobalt `#3A4C9E`, paper `#F1F0EC`) is still in `assets/arch.css` but no page uses it. How cobalt is used on each page: `arch-theme.md`, last section.
 
 ## Homepage, top to bottom
 
@@ -56,9 +56,9 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 
 ## Checks (last run 2026-12-20)
 
-- 47 tests pass (`python3 -m pytest -q`).
+- 54 tests pass (`python3 -m pytest -q`), including one that every page carries the Quiet palette.
 - Browser checks pass (`tests/browser_check.mjs`): no sideways scrolling on any page on a phone, journal routing and pinned chart work.
-- Accessibility scan (axe): no problems on Home, Learn, the Journal month page and an entry page, desktop and phone. Keyboard: every link and button on the Journal pages shows the cobalt focus ring.
+- Accessibility scan (axe): no problems on any page (Home, Journal month and entry, Learn, How I Trade, Community, About), desktop and phone. Keyboard: every link and button on the Journal pages shows the cobalt focus ring.
 
 ## Docs in this folder
 

@@ -30,9 +30,9 @@ Home uses the Quiet Discovery colours, scoped to that page only. The other Marke
 3. **§ 03 A difficult day, studied.** The Dec 14 chart with three numbered marks and a pen loop, a note per mark quoting the entry, the insight, the takeaway and a link.
 4. **§ 04 The archive** (dark). Grade graph of all sessions, a card for the selected one, and the latest month's summary.
 5. **§ 05 The four setups.** H2, FL2, L2, FH2 in a grid. Drawings show the pattern's shape only.
-6. **Closing.** A wavy line with a cobalt latest-entry dot, Awin's closing quote, the Discord invitation, and links to Journal, Learn, How I Trade and About.
+6. **Closing.** After one 128px pause: Awin's closing quote, then (96px below) the Discord invitation with the daily routine, and links to Journal, Learn, How I Trade and About. The wavy line that used to open this section was removed (D-017).
 
-Spacing follows the scale in `DESIGN_BRIEF.md` section 8. Measured on desktop: every section gap 96px, parts inside sections 48px, captions 12px, one 128px pause before the closing. Page height 6,316px at 1440 wide.
+Spacing follows the scale in `DESIGN_BRIEF.md` section 8. Measured on desktop: every section gap 96px, parts inside sections 48px, captions 12px, one 128px pause before the closing. Page height 6,164px at 1440 wide.
 
 ## Learn, Fig. 1
 
@@ -40,7 +40,7 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 
 ## Data files
 
-- `_data/home.yml`: the homepage's choices (Meet Awin quote, trade study with crop and marks, closing line, empty `reflections`). Every quote is copied word for word from its entry; a test checks this.
+- `_data/home.yml`: the homepage's choices (Meet Awin quote, trade study with crop and marks, the closing quote, empty `reflections`). Every quote is copied word for word from its entry; a test checks this.
 - `_data/market_cycle.yml`: the Learn diagram's numbers.
 
 ## Journal content

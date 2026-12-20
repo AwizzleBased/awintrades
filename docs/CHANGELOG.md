@@ -4,6 +4,12 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Closing line removed from Home
+- `index.html`: removed the closing's line drawing, cobalt dot and its two labels (`hm-close-mark`).
+- `assets/arch/home.css`: removed their styles; the closing quote now has no top margin, so the section opens after exactly one 128px pause. Header comment updated (cobalt no longer used for a closing dot).
+- `tests/test_pages.py`: `test_home_follows_the_newest_entry` no longer looks for the closing link; it now checks that when the newest entry has no chart, the hero keeps the newest chart and labels it "From the journal".
+- `docs/arch-theme.md`, `docs/CURRENT_STATE.md`, `docs/DECISIONS.md` (D-017), `docs/NEXT_STEPS.md` updated.
+
 ## 2026-12-20 · Design brief confirmed
 - `docs/CURRENT_STATE.md`, `docs/DECISIONS.md` (D-003): noted that Awin confirmed `DESIGN_BRIEF.md`. No site changes.
 

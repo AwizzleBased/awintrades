@@ -9,6 +9,11 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-017 · No line in the homepage closing
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Decision:** The wavy line with the cobalt "latest entry" dot, and its two labels ("Dec 18 · latest entry", "Next session · plan by 7:15 AM PT"), are removed. The closing opens with Awin's quote.
+- **Why:** the line resembled the long line chart rejected in the hero (D-009). Nothing is lost: the newest entry is linked from the hero and the archive, and the 7:15 AM plan time is in the Discord routine below.
+
 ### D-016 · The `/docs` folder is the shared project memory
 - **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
 - **Decision:** Every assistant reads `DESIGN_BRIEF.md`, `CURRENT_STATE.md`, `DECISIONS.md` and `NEXT_STEPS.md` before changing the site, and afterwards updates `CURRENT_STATE.md`, `DECISIONS.md`, `CHANGELOG.md` and `NEXT_STEPS.md`. Creative direction never changes silently; a conflict with the brief is explained before anything is built.

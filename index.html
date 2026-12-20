@@ -300,18 +300,6 @@ Everything else is built from the posts; nothing about a session is hard-coded.
 
 <section class="hm-close" aria-labelledby="comm-title">
   <div class="ar-wrap">
-    {%- if latest %}
-    <div class="hm-close-mark">
-      <svg class="hm-close-line" viewBox="0 0 1280 72" preserveAspectRatio="none" aria-hidden="true">
-        <path class="hm-cl-past" d="M0 66C40 64 70 40 110 44S170 62 200 58S280 22 330 20S420 40 470 34S560 10 600 12"/>
-        <path class="hm-cl-next" d="M612 11C680 8 760 4 840 6S1000 4 1080 4"/>
-        <path class="hm-cl-tick" d="M1080 -4V12"/>
-      </svg>
-      <span class="hm-cl-dot" aria-hidden="true"></span>
-      <p class="hm-cl-now ar-label"><a href="{{ site.baseurl }}{{ latest.url }}">{{ latest.date | date: '%b %-d' }} · latest entry</a></p>
-      <p class="hm-cl-next-t ar-label">Next session · plan by 7:15 AM PT</p>
-    </div>
-    {%- endif %}
     <figure class="hm-thought" data-reveal>
       <blockquote><p>{{ hd.closing }}</p></blockquote>
       <figcaption class="ar-label">— Awin</figcaption>

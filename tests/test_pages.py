@@ -160,7 +160,9 @@ def test_home_follows_the_newest_entry(tmp_path):
     from conftest import NO_CHART_DAY, build_site
     root = build_site(tmp_path, add={"_posts/2026-12-18-zz-no-chart-day.md": NO_CHART_DAY})
     doc = page(root, "/awintrades/")
-    assert doc.select_one(".hm-cl-now a")["href"].endswith("/zz-no-chart-day/")
+    # the newest entry has no chart: the hero keeps the newest chart and says it is from the journal
+    hero = doc.select_one("figure.hm-latest")
+    assert "From the journal" in hero.figcaption.get_text() and "zz-no-chart-day" not in str(hero)
     on = doc.select_one(".hm-cards .hm-card.is-on")
     assert "No chart day" in on.get_text()
 

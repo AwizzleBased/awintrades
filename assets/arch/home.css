@@ -3,7 +3,7 @@
    § 04 the archive (the page's one carbon environment), § 05 the four setups as a quadrant, § 06 closing and Discord.
    No invented trade markers: charts are Awin's own, and the setup drawings show the pattern only.
    Cobalt is kept for: the study's marks and pen loop, process grades, the selected session,
-   the latest-entry dot in the closing line, and hover and focus states.
+   and hover and focus states.
 
    Spacing scale (use these, not one-off values):
    --hm-cap 12px   a figure and its caption
@@ -236,19 +236,7 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 
 /* ———————————— 6. closing ———————————— */
 .is-home .hm-close { padding: var(--hm-pause) 0 var(--hm-sec); }
-.is-home .hm-close-mark { position: relative; height: 104px; }
-.is-home .hm-close-line { display: block; width: 100%; height: 72px; overflow: visible; }
-.is-home .hm-close-line path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.is-home .hm-cl-past { stroke: var(--ar-ink); stroke-width: 2; }
-.is-home .hm-cl-next { stroke: var(--ar-muted); stroke-width: 1.5; stroke-dasharray: 1 9; }
-.is-home .hm-cl-tick { stroke: var(--ar-muted); stroke-width: 1; }
-.is-home .hm-cl-dot { position: absolute; left: calc(606 / 1280 * 100%); top: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--ar-cobalt); transform: translate(-50%, -50%); box-shadow: 0 0 0 5px var(--ar-paper); }
-.is-home .hm-cl-now, .is-home .hm-cl-next-t { position: absolute; margin: 0; transform: translateX(-50%); white-space: nowrap; }
-.is-home .hm-cl-now { left: calc(606 / 1280 * 100%); top: 34px; }
-.is-home .hm-cl-now a { display: inline-block; padding: 4px 0; color: var(--ar-muted); text-underline-offset: 4px; }
-.is-home .hm-cl-now a:hover { color: var(--ar-cobalt); }
-.is-home .hm-cl-next-t { left: calc(1080 / 1280 * 100%); top: 22px; }
-.is-home .hm-thought { margin: var(--hm-s3) 0 0; }
+.is-home .hm-thought { margin: 0; }
 .is-home .hm-thought blockquote { margin: 0; }
 .is-home .hm-thought blockquote p { max-width: 15.5em; margin: 0; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.1; font-weight: 760; letter-spacing: -0.025em; font-variation-settings: "wdth" 108; }
 .is-home .hm-thought figcaption { margin-top: var(--hm-cap); }
@@ -342,9 +330,6 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
   .is-home .hm-index { grid-template-columns: minmax(0, 1fr); }
   .is-home .hm-index a, .is-home .hm-index a + a { padding: 16px 0; border-left: 0; margin-top: 0; }
   .is-home .hm-index a + a { border-top: 1px solid var(--ar-line); }
-  .is-home .hm-close-mark { height: auto; }
-  .is-home .hm-cl-now, .is-home .hm-cl-next-t { position: static; transform: none; white-space: normal; }
-  .is-home .hm-cl-now { margin-top: 10px; }
   .is-home .hm-ex-when { flex-direction: column; gap: 2px; }
   .is-home .hm-ex-when span + span::before { content: none; }
 }

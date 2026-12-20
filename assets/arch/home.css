@@ -1,6 +1,6 @@
 /* Home, "Quiet Discovery". See docs/arch-theme.md for the shared system.
    An entrance, not a sitemap (D-025): arrival (h1, intro, title block, the newest entry's real chart), § 02 meet Awin,
-   § 03 one journal story on a real chart, § 04 a small progress signal beside the setups teaser, § 05 the Discord invitation.
+   § 03 one journal story on a real chart, § 04 the setups teaser, § 05 the Discord invitation.
    No invented trade markers: charts are Awin's own.
    Cobalt is kept for: the study's marks and pen loop, process grades, and hover and focus states.
 
@@ -24,7 +24,7 @@
 .is-home .hm-no { margin: 0; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ar-muted); letter-spacing: .01em; }
 .is-home .ar-env-carbon .hm-no { color: var(--ar-muted-dark); }
 /* a section opens with a rule and its number */
-.is-home .hm-meet > .hm-no, .is-home .hm-st-head > .hm-no, .is-home .hm-pulse > .hm-no { padding-top: 14px; border-top: 1px solid var(--ar-ink); }
+.is-home .hm-meet > .hm-no, .is-home .hm-st-head > .hm-no, .is-home .hm-tease > .hm-no { padding-top: 14px; border-top: 1px solid var(--ar-ink); }
 .is-home .hm-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ———————————— 1. arrival ———————————— */
@@ -117,26 +117,15 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
 .is-home .hm-st-take .ar-label { margin: 0; }
 .is-home .hm-st-take .ar-acts { margin: 24px 0 0; }
 
-/* ———————————— 4. the record: a small progress signal, and the setups teaser beside it ———————————— */
-.is-home .hm-pulse { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-top: var(--hm-sec); }
-.is-home .hm-pulse > .hm-no { grid-column: 1 / -1; }
-.is-home .hm-pulse-main { grid-column: 1 / 8; margin-top: var(--hm-s2); }
-.is-home .hm-pulse-h span { display: block; }
-.is-home .hm-pulse-h .hm-pulse-sep { display: none; }
-.is-home .hm-pulse-h span:last-child { font-weight: 500; color: var(--ar-body); }
-.is-home .hm-pulse-h { margin: 0; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; font-variation-settings: "wdth" 106; }
-/* one tick per session, oldest first: filled traded, hollow sat out. The real count, nothing plotted. */
-.is-home .hm-ticks { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--hm-s2) 0 0; padding: 0; list-style: none; }
-.is-home .hm-ticks li, .is-home .hm-tick { display: inline-block; width: 8px; height: 22px; border: 1px solid var(--ar-ink); }
-.is-home .hm-ticks .is-traded, .is-home .hm-tick.is-traded { background: var(--ar-ink); }
-.is-home .hm-pulse-k { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: var(--hm-cap) 0 0; }
-.is-home .hm-pulse-k .hm-tick { width: 6px; height: 12px; margin-right: 8px; vertical-align: -1px; }
-.is-home .hm-pulse-more { margin: 12px 0 0; }
-.is-home .hm-tease { grid-column: 9 / -1; margin-top: var(--hm-s2); padding-left: 32px; border-left: 1px solid var(--ar-line); }
-.is-home .hm-tease-h { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; font-variation-settings: "wdth" 106; }
-.is-home .hm-tease-codes { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--hm-s2) 0 0; }
+/* ———————————— 4. the method: a one-line teaser into How I Trade ———————————— */
+.is-home .hm-tease { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; padding-top: var(--hm-sec); }
+.is-home .hm-tease > .hm-no { grid-column: 1 / -1; }
+.is-home .hm-tease-h { grid-column: 1 / 8; margin: var(--hm-s2) 0 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; font-weight: 750; letter-spacing: -0.015em; font-variation-settings: "wdth" 108; }
+.is-home .hm-tease-go { grid-column: 8 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px 24px; }
+.is-home .hm-tease-codes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .is-home .hm-tease-codes a { display: grid; place-items: center; min-width: 52px; min-height: 44px; padding: 0 10px; border: 1px solid var(--ar-ink); font-size: 18px; font-weight: 800; font-variation-settings: "wdth" 112; color: var(--ar-ink); text-decoration: none; transition: color .2s, border-color .2s; }
 .is-home .hm-tease-codes a:hover { color: var(--ar-cobalt); border-color: var(--ar-cobalt); }
+.is-home .hm-tease-more { margin: 0; }
 
 /* ———————————— 5. closing: the Discord invitation ———————————— */
 .is-home .hm-close { padding-top: var(--hm-pause); padding-bottom: var(--hm-sec); }
@@ -151,8 +140,8 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
   .is-home { --hm-sec: 80px; --hm-pause: 104px; }
 }
 @media (max-width: 960px) {
-  .is-home .hm-inv-text, .is-home .hm-pulse-main, .is-home .hm-tease { grid-column: 1 / -1; }
-  .is-home .hm-tease { margin-top: var(--hm-s3); padding: var(--hm-s2) 0 0; border-left: 0; border-top: 1px solid var(--ar-line); }
+  .is-home .hm-inv-text, .is-home .hm-tease-h, .is-home .hm-tease-go { grid-column: 1 / -1; }
+  .is-home .hm-tease-go { justify-content: flex-start; margin-top: var(--hm-s2); }
   .is-home .hm-h1 { grid-column: 1 / -1; }
   .is-home .hm-intro { grid-column: 1 / 9; }
   .is-home .hm-latest { grid-column: 3 / -1; grid-row: 3; align-self: start; }
@@ -180,9 +169,7 @@ html.ar-motion .is-home .hm-loop [pathLength] { transition-duration: 1.8s; trans
   .is-home .hm-latest .ar-grade { font-size: 36px; }
   .is-home .hm-latest-t { font-size: 18px; }
   .is-home .hm-tb { grid-template-columns: minmax(0, 1fr); }
-  .is-home .hm-meet, .is-home .hm-pulse { display: block; }
-  .is-home .hm-ticks { gap: 4px; }
-  .is-home .hm-ticks li { width: 7px; }
+  .is-home .hm-meet, .is-home .hm-tease { display: block; }
   .is-home .hm-study { display: block; }
   .is-home .hm-crop { margin: 0 calc(var(--ar-pad) * -1); outline: 0; border-block: 1px solid var(--ar-ink); }
   .is-home .hm-mk { width: 26px; height: 26px; font-size: 12px; }

@@ -4,6 +4,12 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Home: the record removed
+- `index.html`: § 04 "The record" (session line, tick row, Journal link) removed at Awin's request; the setups teaser becomes its own § 04 "The method".
+- `assets/arch/home.css`: record and tick styles removed; teaser laid out as one row (heading left, codes and link right; stacked on tablet and phone).
+- `tests/test_pages.py`: record checks removed; the teaser and section labels checked.
+- `docs/DESIGN_BRIEF.md` section 7, `CURRENT_STATE.md`, `DECISIONS.md` (D-025 update), `NEXT_STEPS.md` updated.
+
 ## 2026-12-20 · Home as an entrance
 - `index.html`: Meet Awin keeps its first paragraph; the study drops its takeaway block; the archive section (graph, cards, month summary), the setup quadrant, the closing quote, the routine list and the "Keep exploring" links are removed; new § 04 "The record" (session count line, tick row, Journal link, setups teaser) and § 05 Discord invitation; the archive script is removed.
 - `assets/arch/home.css`: archive, quadrant, closing-quote, routine and index styles removed; record, tick and teaser styles added; the invitation no longer has its own top margin.

@@ -107,14 +107,8 @@ def test_home_trade_study(site):
 
 def test_home_is_an_entrance(site):
     doc = page(site, "/awintrades/")
-    # a small progress signal, not a second dashboard: one tick per session, traded or sat out
-    pulse = doc.select_one("section.hm-pulse")
-    assert _norm(pulse.h2.get_text(" ", strip=True)) == "27 sessions documented · Process graded, not P&L."
-    assert len(pulse.select(".hm-ticks li")) == 27
-    assert len(pulse.select(".hm-ticks li.is-sat")) == 7
-    assert pulse.select_one('a[href="/awintrades/journal/"]')
     # the setups get a teaser that links into How I Trade, not the atlas
-    tease = pulse.select_one(".hm-tease")
+    tease = doc.select_one("section.hm-tease")
     assert "Four setups. One repeatable process." in tease.get_text()
     assert [a["href"] for a in tease.select(".hm-tease-codes a")] == [
         f"/awintrades/how-i-trade/#{k}" for k in ("h2", "fl2", "l2", "fh2")
@@ -122,9 +116,9 @@ def test_home_is_an_entrance(site):
     join = doc.select_one(".hm-close a.st-btn")
     assert join["href"] == "https://discord.gg/bBXFQ883wz"
     # what belongs on the deeper pages stays there
-    assert not doc.select(".hm-archive, .hm-graph, .hm-atlas-sec, .hm-day, nav.hm-index, .hm-thought")
+    assert not doc.select(".hm-archive, .hm-graph, .hm-atlas-sec, .hm-day, nav.hm-index, .hm-thought, .hm-pulse")
     assert [s.select_one(".hm-no").get_text() for s in doc.select("main section")[1:]] == [
-        "§ 02 · Meet Awin", "§ 03 · A difficult day, studied", "§ 04 · The record", "§ 05 · Discord"]
+        "§ 02 · Meet Awin", "§ 03 · A difficult day, studied", "§ 04 · The method", "§ 05 · Discord"]
 
 def test_home_hero_follows_the_newest_chart(site_without_dec18):
     fig = page(site_without_dec18, "/awintrades/").select_one("figure.hm-latest")
@@ -154,7 +148,6 @@ def test_home_follows_the_newest_entry(tmp_path):
     # the newest entry has no chart: the hero keeps the newest chart and says it is from the journal
     hero = doc.select_one("figure.hm-latest")
     assert "From the journal" in hero.figcaption.get_text() and "zz-no-chart-day" not in str(hero)
-    assert len(doc.select(".hm-ticks li")) == 28
 
 
 def test_how_keeps_every_setup(site):

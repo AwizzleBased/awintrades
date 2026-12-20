@@ -13,7 +13,7 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 ## Done recently
 
-- [x] **Home as an entrance** (D-025). Archive, setup atlas, closing quote, routine list and page links removed; a small progress signal and a setups teaser added. On the branch; needs a pull request and merge to go live.
+- [x] **Home as an entrance** (D-025). Archive, setup atlas, closing quote, routine list and page links removed; a setups teaser added (the progress signal was tried and removed). On the branch; needs a pull request and merge to go live.
 - [x] **How I Trade as the Method Atlas** (D-024). On the branch; needs a pull request and merge to go live. Awin may want to supply his own line (and time) for the "Read" step.
 - [x] **Hero as a featured plate** (D-023). Bigger chart, less space above, a framed title strip, the grade as the one cobalt accent. On the branch; needs a pull request and merge to go live.
 - [x] **How I Trade drawings** (D-020). Pattern only; signal, entry and stop marks and the BUY/SELL stamps removed.
@@ -30,6 +30,8 @@ Nothing approved is waiting. Pick from the list below once Awin approves.
 Nothing is waiting for approval.
 
 ## Ideas from the Dec 20 review (need Awin's approval)
+
+- **Colour on Home** (asked by Awin, "what happened to our color rule"). Since D-025 Home has no carbon section and cobalt only on the two grades, the study's marks and hover. Options: put the Discord invitation on carbon as the page's one dark section. Separately, How I Trade's buy/sell tags use green and red, outside the palette; they could become ink and cobalt.
 
 - **Journal charts print onto the paper too,** like Home (D-022), so the entry pages match. CSS only.
 - **Hero intro and Meet Awin say similar things.** Awin could tighten one of them; this is his copy, so it waits for him.

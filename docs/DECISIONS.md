@@ -12,7 +12,8 @@ When adding a decision: give it the next number, put it at the top, and if it re
 ### D-025 · The homepage is an entrance, not a sitemap
 - **Date:** 2026-12-20 · **Decided by:** Awin (the new role, sequence, what to keep and what to cut; the brief's section 7 rewritten at his request); details by Claude, approved as proposed · **Status:** active
 - **Decision:** Home keeps the hero, a shorter Meet Awin (first paragraph, the Dec 9 line, "Read my story"), the Dec 14 study (chart, marks and notes, the lesson line, a link; the takeaway block is gone), a new § 04 "The record" ("27 sessions documented · Process graded, not P&L." with one small tick per session, filled traded and hollow sat out, and a Journal link, beside the teaser "Four setups. One repeatable process." with H2 · FL2 · L2 · FH2 linking into How I Trade), and § 05, the Discord invitation (heading, the existing sentence about plan, live notes and recap, the join button). Removed: the dark archive with its grade graph, cards and month summary; the setup quadrant and drawings; the closing quote; the three-step routine list; the "Keep exploring" links.
-- **Why:** Home had started to duplicate the Journal, Learn, How I Trade, About and Community pages. The page is now 3,583px tall at 1440 wide (was 6,237px).
+- **Why:** Home had started to duplicate the Journal, Learn, How I Trade, About and Community pages. The page is now 3,407px tall at 1440 wide (was 6,237px).
+- **Update, same day:** Awin removed § 04 "The record" (the session line and tick row). The setups teaser stays as its own § 04 "The method": the line, H2 · FL2 · L2 · FH2 and "How I trade →".
 - **Replaces:** D-006 (homepage blueprint). D-017's closing quote is gone too; the closing is now the invitation alone.
 
 ### D-024 · How I Trade becomes the Method Atlas

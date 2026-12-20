@@ -8,7 +8,7 @@ description: "Awin Trades: a trading journal, kept in public, and a free Discord
 ---
 {%- comment -%}
 Home, "Quiet Discovery": an entrance, not a sitemap (D-025). Styles: assets/arch/home.css. Choices (featured study, excerpt): _data/home.yml.
-Sections: arrival, meet Awin, one journal story, a small progress signal with the setups teaser, the Discord invitation.
+Sections: arrival, meet Awin, one journal story, the setups teaser, the Discord invitation.
 Everything else is built from the posts; nothing about a session is hard-coded.
 {%- endcomment -%}
 {%- assign hd = site.data.home -%}
@@ -112,24 +112,12 @@ Everything else is built from the posts; nothing about a session is hard-coded.
 </section>
 {%- endif %}
 
-{%- assign sessions = site.posts | reverse -%}
-{%- assign n = sessions | size -%}
-{%- assign traded = sessions | where: 'status', 'traded' | size -%}
-{%- assign satout = sessions | where: 'status', 'sat out' | size -%}
-<section class="hm-pulse ar-wrap" aria-labelledby="pulse-title">
-  <p class="hm-no">§ 04 · The record</p>
-  <div class="hm-pulse-main">
-    <h2 id="pulse-title" class="hm-pulse-h"><span>{{ n }} sessions documented</span><span class="hm-pulse-sep"> · </span><span>Process graded, not P&amp;L.</span></h2>
-    <ol class="hm-ticks" aria-hidden="true">
-      {%- for p in sessions %}<li class="{% if p.status == 'traded' %}is-traded{% else %}is-sat{% endif %}"></li>{% endfor -%}
-    </ol>
-    <p class="hm-pulse-k ar-label"><span><i class="hm-tick is-traded" aria-hidden="true"></i>Traded · {{ traded }}</span><span><i class="hm-tick is-sat" aria-hidden="true"></i>Sat out · {{ satout }}</span><span>Oldest on the left</span></p>
-    <p class="hm-pulse-more"><a class="ar-link" href="{{ site.baseurl }}/journal/">Open the journal →</a></p>
-  </div>
-  <div class="hm-tease">
-    <h3 class="hm-tease-h">Four setups. One repeatable process.</h3>
+<section class="hm-tease ar-wrap" aria-labelledby="tease-title">
+  <p class="hm-no">§ 04 · The method</p>
+  <h2 id="tease-title" class="hm-tease-h">Four setups. One repeatable process.</h2>
+  <div class="hm-tease-go">
     <p class="hm-tease-codes"><a href="{{ site.baseurl }}/how-i-trade/#h2">H2</a><a href="{{ site.baseurl }}/how-i-trade/#fl2">FL2</a><a href="{{ site.baseurl }}/how-i-trade/#l2">L2</a><a href="{{ site.baseurl }}/how-i-trade/#fh2">FH2</a></p>
-    <p class="hm-pulse-more"><a class="ar-link" href="{{ site.baseurl }}/how-i-trade/">How I trade →</a></p>
+    <p class="hm-tease-more"><a class="ar-link" href="{{ site.baseurl }}/how-i-trade/">How I trade →</a></p>
   </div>
 </section>
 

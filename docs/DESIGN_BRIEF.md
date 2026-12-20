@@ -72,12 +72,12 @@ Also: do not turn the homepage into a sales funnel, do not make the site look li
 
 The homepage is an entrance into Awin Trades, not a compressed sitemap (Awin, Dec 20). It should create connection, curiosity and a sense of Awin's world, and give a reason to explore the deeper pages, without explaining every part of the site. Visitors should leave thinking "I understand who Awin is, and I want to explore further", not "I have already seen every page".
 
-Sequence: Arrival → Meet Awin → one meaningful journal story → a small signal of ongoing progress → a simple invitation.
+Sequence: Arrival → Meet Awin → one meaningful journal story → a short look at the method → a simple invitation.
 
 1. **Hero:** "A trading journal, kept in public.", the intro, a title block, and a real chart artifact from an existing journal entry. No conceptual market-cycle chart or invented signal.
 2. **Meet Awin:** a short, direct welcome and one authentic journal excerpt.
 3. **Featured journal study:** one meaningful story on its real chart, focused on the difficult moment and the lesson. Do not over-explain the entry.
-4. **Small progress signal:** for example "27 sessions documented · Process graded, not P&L.", with at most a small indicator and a link to the Journal. Never a second dashboard. The four setups get only a short teaser ("Four setups. One repeatable process.") linking to How I Trade.
+4. **The method, as a teaser:** "Four setups. One repeatable process.", linking to How I Trade. (A progress signal, "27 sessions documented · Process graded, not P&L.", was tried and removed at Awin's request.)
 5. **Closing:** a simple, personal Discord invitation (daily plan, live notes, recap). Not a Community page in miniature.
 
 Belongs on the deeper pages, not Home: the full archive (Journal), the setup atlas (How I Trade), concept lessons (Learn), the full personal story (About), and a "keep exploring" list of every page.

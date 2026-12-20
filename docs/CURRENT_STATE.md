@@ -28,10 +28,10 @@ Every page now uses the shared shell (`_layouts/arch.html`: header with the A ma
 1. **Hero.** Headline, intro and title block on the left (columns 1–4). On the right (columns 6–12), the newest journal entry's own chart (now Dec 18), cropped to the plot and shown as a framed plate: the chart, then a title strip with the date, title (link) and "My chart from that session", and the process grade large in cobalt in the strip's corner box (D-023). It follows new posts automatically, skips entries without a chart, and never repeats the trade study's chart.
 2. **§ 02 Meet Awin.** Awin's first paragraph ("I've spent years studying and practicing price action…"), "Read my story →", and one quote from the Dec 9 entry beside it.
 3. **§ 03 A difficult day, studied.** The Dec 14 chart with three numbered marks and a pen loop, a note per mark quoting the entry, the lesson line ("Looking back, the context…") and a link to the entry.
-4. **§ 04 The record.** "27 sessions documented · Process graded, not P&L." (the number follows the posts), one small tick per session (filled traded, hollow sat out, oldest on the left; decorative, the counts are in text), and "Open the journal →". Beside it: "Four setups. One repeatable process." with H2 · FL2 · L2 · FH2 linking to their sheets on How I Trade, and "How I trade →".
+4. **§ 04 The method.** One line, "Four setups. One repeatable process.", with H2 · FL2 · L2 · FH2 linking to their sheets on How I Trade, and "How I trade →". (The session record that sat here was removed at Awin's request.)
 5. **§ 05 Discord.** After one 128px pause: "Trade alongside me on Discord", the sentence about the plan, live notes and recap, the join button and "See how a day runs →".
 
-The page is an entrance, not a sitemap (D-025): no archive graph, setup atlas, closing quote or list of every page. Spacing follows `DESIGN_BRIEF.md` section 8: section gaps 96px, parts inside 48px, captions 12px, one 128px pause before the invitation. Page height 3,583px at 1440 wide (was 6,237px).
+The page is an entrance, not a sitemap (D-025): no archive graph, setup atlas, closing quote or list of every page. Spacing follows `DESIGN_BRIEF.md` section 8: section gaps 96px, parts inside 48px, captions 12px, one 128px pause before the invitation. Page height 3,407px at 1440 wide (was 6,237px).
 
 ### Homepage refinements after the creative review (D-022)
 

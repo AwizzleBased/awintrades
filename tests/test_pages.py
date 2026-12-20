@@ -63,9 +63,14 @@ def test_home_arrival(site):
     tb = doc.select_one("section.hm-arrive dl.hm-tb").get_text(" ", strip=True)
     for w in ("Awin", "California", "ES futures", "5-minute", "Public trading journal", "27 sessions since Nov 10, 2026"):
         assert w in tb, w
-    fig = doc.select_one("figure.hm-cycle svg[role=img]")
+    fig = doc.select_one("figure.hm-fig svg[role=img]")
     assert "Drawing, not a real session" in fig.title.get_text()
-    assert "Drawing, not a real session" in doc.select_one("figure.hm-cycle figcaption").get_text()
+    cap = doc.select_one("figure.hm-fig figcaption").get_text(" ", strip=True)
+    for w in ("Fig. 1", "Breakout", "Trend", "Trading range", "Continuation", "Drawing, not a real session"):
+        assert w in cap, w
+    # a compact study of candles, not a line across the page
+    assert len(fig.select(".hm-k rect")) == 25 and len(fig.select(".hm-k.is-sig")) == 1
+    assert not fig.select("polyline, circle") and not fig.select("path[pathLength]")
     assert doc.select_one('section.hm-meet a[href="/awintrades/about/"]')
 
 

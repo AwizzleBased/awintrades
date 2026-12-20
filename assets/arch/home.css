@@ -1,7 +1,7 @@
 /* Home, "Quiet Discovery". See docs/arch-theme.md for the shared system.
-   Sections: arrival (h1, title block, Fig. 1 market-cycle line), § 02 meet Awin, § 03 a trade study on a real chart,
+   Sections: arrival (h1, title block, Fig. 1 a small candle study), § 02 meet Awin, § 03 a trade study on a real chart,
    § 04 the archive (the page's one carbon environment), § 05 the four setups as a quadrant, § 06 closing and Discord.
-   Cobalt is kept for: the H2 dot in Fig. 1, the study's marks and pen loop, process grades, the selected session,
+   Cobalt is kept for: the signal bar in Fig. 1, the study's marks and pen loop, process grades, the selected session,
    the setups' entry arrows, the latest-entry dot in the closing line, and hover and focus states. */
 
 /* palette for this page: paper, carbon and an electric cobalt, used sparingly */
@@ -44,33 +44,23 @@
 .is-home .hm-tb dd { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
 .is-home .hm-tb .hm-tb-name dd { font-size: 26px; font-weight: 760; line-height: 1; letter-spacing: -0.01em; font-variation-settings: "wdth" 118; }
 
-/* Fig. 1: the market cycle as one line, from edge to edge */
-.is-home .hm-cycle { margin: 64px 0 0; }
-.is-home .hm-cycle-art { overflow: hidden; }
-.is-home .hm-cycle-svg { display: block; width: 100%; max-width: 1760px; height: auto; margin: 0 auto; overflow: visible; color: var(--ar-ink); }
-.is-home .hm-cycle-svg text { font-family: var(--ar-mono); font-size: 15px; fill: var(--ar-muted); text-anchor: middle; }
-.is-home .hm-cycle-svg .hm-cy-end { text-anchor: end; }
-.is-home .hm-cy-price { stroke-width: 2.4; }
-.is-home .hm-cy-ema { fill: none; stroke: var(--ar-muted); stroke-width: 1.25; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .7; }
-.is-home .hm-cy-fog { fill: none; stroke: var(--ar-ink); stroke-width: 1.5; opacity: .16; }
-.is-home .hm-cy-brk, .is-home .hm-cy-dim { fill: none; stroke: var(--ar-muted); stroke-width: 1; }
-.is-home .hm-cy-lead { fill: none; stroke: var(--ar-cobalt); stroke-width: 1; stroke-dasharray: 3 4; }
-.is-home .hm-cycle-svg .hm-cy-sm { font-size: 13px; }
-.is-home .hm-cycle-svg .hm-cy-set { fill: var(--ar-cobalt); text-anchor: start; font-weight: 500; }
-.is-home .hm-cycle-svg .hm-cy-h2 { fill: var(--ar-cobalt); font-size: 16px; font-weight: 500; }
-.is-home .hm-cy-dot { fill: var(--ar-cobalt); }
-.is-home .hm-cy-halo { fill: var(--ar-cobalt); opacity: .12; transform-box: fill-box; transform-origin: center; }
-html.ar-motion .is-home .hm-cy-halo { animation: hm-breathe 5s ease-in-out infinite; }
-@keyframes hm-breathe { 0%, 100% { opacity: .07; transform: scale(.85); } 50% { opacity: .16; transform: scale(1.15); } }
-/* the reading: shown without JS; with JS it waits for hover or the button */
-.is-home .hm-read { transition: opacity .6s var(--ar-ease); transition-delay: calc(var(--d, 0) * 70ms); }
-.hm-js .is-home .hm-cycle:not(.is-read) .hm-read { opacity: 0; transition-delay: 0s; }
-@media (hover: hover) { .hm-js .is-home .hm-cycle:hover .hm-read { opacity: 1; transition-delay: calc(var(--d, 0) * 70ms); } }
-.is-home .hm-cycle-cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; }
-.is-home .hm-cap-k { color: var(--ar-ink); margin-right: 8px; }
-.is-home .hm-cycle-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--ar-line); background: transparent; color: var(--ar-ink); font: 500 13px var(--ar-mono); cursor: pointer; transition: border-color .2s; }
-.is-home .hm-cycle-btn:hover, .is-home .hm-cycle-btn[aria-pressed="true"] { border-color: var(--ar-ink); }
-.is-home .hm-cycle-key { display: none; }
+/* Fig. 1: a compact market study, set to the right of a side caption. Quieter than the headline on purpose. */
+.is-home .hm-fig { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; margin-top: 88px; margin-bottom: 0; }
+.is-home .hm-fig-svg { grid-column: 7 / -1; grid-row: 1; display: block; width: 100%; max-width: 600px; height: auto; overflow: visible; color: var(--ar-ink); }
+.is-home .hm-fig-cap { grid-column: 4 / 7; margin-bottom: 4px; grid-row: 1; display: flex; flex-direction: column; gap: 12px; max-width: 30ch; padding-top: 12px; border-top: 1px solid var(--ar-ink); font-family: var(--ar-mono); font-size: 13px; line-height: 1.4; color: var(--ar-muted); }
+.is-home .hm-cap-k { color: var(--ar-ink); font-weight: 500; }
+.is-home .hm-fig-key { display: grid; gap: 2px; }
+.is-home .hm-fig-key i { display: inline-block; width: 1.4em; font-style: normal; color: var(--ar-ink); }
+.is-home .hm-k path { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.is-home .hm-k rect { fill: currentColor; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.is-home .hm-k.is-up rect { fill: var(--ar-paper); }
+.is-home .hm-k.is-sig { color: var(--ar-cobalt); }
+.is-home .hm-k.is-sig rect { fill: var(--ar-cobalt); }
+.is-home .hm-k-g text { font-family: var(--ar-mono); font-size: 12px; fill: var(--ar-muted); text-anchor: middle; }
+/* the bars arrive one at a time, group by group: a slow read from left to right */
+html.ar-motion .is-home .hm-k { animation: hm-k-in .8s var(--ar-ease) both; animation-delay: calc(.3s + var(--d, 0) * .32s + var(--i, 0) * .07s); }
+html.ar-motion .is-home .hm-k-g text { animation: hm-k-in .8s ease both; animation-delay: calc(.6s + var(--d, 0) * .32s); }
+@keyframes hm-k-in { from { opacity: 0; transform: translateY(4px); } }
 
 /* ———————————— 2. meet Awin ———————————— */
 .is-home .hm-meet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-top: var(--hm-gap); }
@@ -282,6 +272,8 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 
 /* ———————————— responsive ———————————— */
 @media (max-width: 1100px) {
+  .is-home .hm-fig-cap { grid-column: 1 / 5; }
+  .is-home .hm-fig-svg { grid-column: 5 / -1; }
   .is-home { --hm-gap: 128px; }
   .is-home .hm-q a { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 32px 28px 36px; }
   .is-home .hm-sk { grid-column: 1; grid-row: auto; order: -1; max-width: 320px; margin-bottom: 20px; }
@@ -317,19 +309,10 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
   .is-home .hm-h1 { font-size: clamp(40px, 12vw, 56px); }
   .is-home .hm-intro { grid-column: 1 / -1; margin-top: 24px; font-size: 17px; }
   .is-home .hm-tb { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-  .is-home .hm-cycle { margin-top: 48px; }
-  /* on a phone the line runs wider than the screen; the reading shows as a list instead */
-  .is-home .hm-cycle-art { padding: 0; }
-  .is-home .hm-cycle-svg { width: 170%; max-width: none; margin: -4% 0 -17% -64%; }
-  .is-home .hm-cy-price { stroke-width: 3.6; }
-  .is-home .hm-cy-ema { stroke-width: 2; }
-  .is-home .hm-cy-fog { stroke-width: 2.5; }
-  .is-home .hm-read { display: none; }
-  .is-home .hm-cycle-svg .hm-cy-h2 { font-size: 24px; }
-  .is-home .hm-cycle-key { display: flex; flex-wrap: wrap; gap: 4px 0; width: 100%; margin: 4px 0 0; padding: 0; list-style: none; }
-  .is-home .hm-cycle-key li + li::before { content: "→"; margin: 0 8px; color: var(--ar-muted); }
-  .is-home .hm-cycle-key b { font-weight: 500; color: var(--ar-cobalt); }
-  .hm-js .is-home .hm-cycle:not(.is-read) .hm-cycle-key { display: none; }
+  .is-home .hm-fig { display: block; margin-top: 56px; }
+  .is-home .hm-fig-svg { max-width: none; }
+  .is-home .hm-k-g text { font-size: 16px; }
+  .is-home .hm-fig-cap { max-width: none; margin-top: 20px; }
   .is-home .hm-meet { display: block; }
   .is-home .hm-meet-text { margin-top: 20px; }
   .is-home .hm-excerpt { margin-top: 56px; }
@@ -376,4 +359,3 @@ html:not(.hm-js) .is-home .hm-cards:has(.hm-card:target) .hm-card.is-on:not(:tar
 html.ar-motion .is-home .ar-draw.is-in .ar-ink-line, html.ar-motion .is-home .ar-draw.is-in [pathLength] { stroke-dashoffset: 0; }
 html.ar-motion .is-home .hm-line polyline { clip-path: inset(-10px 100% -10px 0); transition: clip-path 1.6s var(--ar-ease); }
 html.ar-motion .is-home .hm-line.is-in polyline { clip-path: inset(-10px 0 -10px 0); }
-html.ar-motion .is-home .hm-cy-price { transition-duration: 2.6s; }

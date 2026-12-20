@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-026 · Colour back on the rule: Home's carbon band, How I Trade's tags
+- **Date:** 2026-12-20 · **Decided by:** Awin ("what happened to our color rule", then "Do both" on the proposal) · **Status:** active
+- **Decision:** (1) Home's Discord invitation becomes the page's one carbon band, full width, with "on Discord" in cobalt-on-dark (#9AA8FF) as its one accent and a light button. The band's edge replaces the section's top rule; it sits one section gap (96px) after § 04. (2) How I Trade's "H2 · buy", "L2 · sell" (and FL2, FH2) tags drop green and red: they now take the text colour of their sheet (ink on paper, light on carbon). Cobalt stays on the giant setup code beside them.
+- **Why:** D-025 removed the archive, which was Home's only carbon section, so below the hero the page was all paper and had no cobalt below the study. The green and red tags were older styling outside the paper, carbon and cobalt palette.
+- **Not changed:** Community's if/then plan figure still marks long and short in green and red (`--ar-long`, `--ar-short`); listed in `NEXT_STEPS.md`.
+
 ### D-025 · The homepage is an entrance, not a sitemap
 - **Date:** 2026-12-20 · **Decided by:** Awin (the new role, sequence, what to keep and what to cut; the brief's section 7 rewritten at his request); details by Claude, approved as proposed · **Status:** active
 - **Decision:** Home keeps the hero, a shorter Meet Awin (first paragraph, the Dec 9 line, "Read my story"), the Dec 14 study (chart, marks and notes, the lesson line, a link; the takeaway block is gone), a new § 04 "The record" ("27 sessions documented · Process graded, not P&L." with one small tick per session, filled traded and hollow sat out, and a Journal link, beside the teaser "Four setups. One repeatable process." with H2 · FL2 · L2 · FH2 linking into How I Trade), and § 05, the Discord invitation (heading, the existing sentence about plan, live notes and recap, the join button). Removed: the dark archive with its grade graph, cards and month summary; the setup quadrant and drawings; the closing quote; the three-step routine list; the "Keep exploring" links.

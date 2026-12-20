@@ -92,7 +92,7 @@ One consistent editorial scale (approved Dec 20):
 | s2 | 24px | A label and its heading, a heading and its text |
 | s3 | 48px | Parts inside one section |
 | section | 96px | Between sections (80px tablet, 64px phone); each opens with a thin rule and its § number |
-| pause | 128px | Once, before the closing invitation |
+| pause | 128px | Once, before a closing; on Home the carbon invitation band marks the change instead |
 
 ## 9. Motion
 

@@ -78,8 +78,8 @@ Measured as share of page area at 1440px wide:
 - The Quiet Discovery palette is the `.ar-quiet` class in `assets/arch.css` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon, #1A2687 for Community's blue invitation band, #E6E9FB for a blue wash on paper). A page opts in with `quiet: true`; since Dec 20 every page does.
 - Real charts on Home print onto the paper: `filter: brightness(1.226); mix-blend-mode: multiply` lifts TradingView's grey canvas (208) to white and multiplies it into the page. Tones only (D-022).
 - No invented trade markers on Home. The hero shows the newest entry's own chart (skipping the featured study's), cropped to the plot by trimming TradingView's fixed frame, and framed as a plate with a title strip (date, title, grade in a corner box) below it. The setup drawings show each pattern's shape only: no entry arrows, entry lines or leg labels.
-- Cobalt on Home is kept for: the trade study's marks and pen loop, process grades, and hover and focus. Buttons and link underlines are ink.
-- Spacing on Home uses one scale (`--hm-cap` 12, `--hm-s2` 24, `--hm-s3` 48, `--hm-sec` 96, `--hm-pause` 128 once before the Discord invitation). Each paper section opens with a rule and its § number.
+- Cobalt on Home is kept for: the trade study's marks and pen loop, process grades, "on Discord" in the carbon invitation band (cobalt-on-dark, D-026), and hover and focus. Buttons and link underlines are ink.
+- Spacing on Home uses one scale (`--hm-cap` 12, `--hm-s2` 24, `--hm-s3` 48, `--hm-sec` 96, `--hm-pause` 128, no longer used since the invitation became a carbon band). Each paper section opens with a rule and its § number.
 - Learn, Fig. 1 is drawn from `_data/market_cycle.yml`: every candle's open, high, low and close, the range band, the average and the four phase labels. It is labelled a conceptual diagram, not a real trading session, and carries no entry or signal.
 - `_data/home.yml` names the Meet Awin excerpt, and the featured trade study (entry, crop, marks and quotes). Every quote must be copied from the entry it names; `tests/test_pages.py` checks this.
 

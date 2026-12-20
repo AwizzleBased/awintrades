@@ -4,6 +4,12 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Colour back on the rule
+- `index.html`: the Discord invitation is wrapped in a full-width `ar-env-carbon` band; "on Discord" in a span; the join button uses `ar-btn--light`.
+- `assets/arch/home.css`: `.hm-close` is a band (96px margin above, 96px padding); the invitation's top rule is gone; heading accent in `--ar-cobalt-on-dark`; body text #C9CDD6 on carbon.
+- `assets/arch/how.css`: `--hw-long`, `--hw-short`, `.hw-buy` and `.hw-sell` removed, so the tags take their sheet's text colour.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-026), `NEXT_STEPS.md`, `arch-theme.md`, `DESIGN_BRIEF.md` (spacing note for the pause) updated.
+
 ## 2026-12-20 · Home: the record removed
 - `index.html`: § 04 "The record" (session line, tick row, Journal link) removed at Awin's request; the setups teaser becomes its own § 04 "The method".
 - `assets/arch/home.css`: record and tick styles removed; teaser laid out as one row (heading left, codes and link right; stacked on tablet and phone).

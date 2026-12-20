@@ -4,6 +4,19 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Journal aligned with the shared design
+- `assets/arch.css`: the Quiet Discovery palette moved here as the `.ar-quiet` class (tokens, plus the ink Join button and ink link underlines).
+- `assets/arch/home.css`: its own palette block removed; it now only sets the `--hm-*` spacing tokens and the carbon-section link colours.
+- `_layouts/arch.html`: `quiet: true` adds `ar-quiet` to the body and sets theme-color #F7F7F5; entries get `is-entry`; the footer sheet on an entry reads "Journal · <date>".
+- `_includes/meta.html`: entries get the link-preview tags the old journal layout had (chart as image, takeaway as description, `og:type` article, canonical).
+- `_config.yml`: post defaults now `layout: post`, `nav: journal`, `quiet: true`.
+- `index.html`: `quiet: true`.
+- `journal/index.html`, `_layouts/post.html`: now `layout: arch`, content wrapped in `ar-wrap jr-wrap`. No content or markup inside changed.
+- `assets/arch/journal.css`: new; the Journal styles rebuilt on the shared tokens, scoped to `.is-journal`.
+- Removed `_layouts/journal.html` and `assets/journal.css`.
+- `tests/test_layout.py`: the Journal shell test now checks both the month page and an entry (shared header, fonts, styles, quiet palette, footer); new test for the entry's footer sheet.
+- `docs/arch-theme.md`, `CURRENT_STATE.md`, `DECISIONS.md` (D-018, D-001 and D-004 updated), `NEXT_STEPS.md` updated.
+
 ## 2026-12-20 · Closing line removed from Home
 - `index.html`: removed the closing's line drawing, cobalt dot and its two labels (`hm-close-mark`).
 - `assets/arch/home.css`: removed their styles; the closing quote now has no top margin, so the section opens after exactly one 128px pause. Header comment updated (cobalt no longer used for a closing dot).

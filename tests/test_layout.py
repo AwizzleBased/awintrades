@@ -1,3 +1,5 @@
+import pytest
+
 def test_docs_and_tests_not_published(site):
     assert not (site / "docs").exists()
     assert not (site / "tests").exists()
@@ -8,22 +10,35 @@ DISCLAIMER = (
     "Educational content only. Not financial advice. Futures trading involves "
     "substantial risk of loss and is not suitable for everyone."
 )
-DEC17 = "/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/"
+J = "/awintrades/journal/"
+DEC17 = J + "2026/12/17/breakout-above-resistance-high-2-held-to-target/"
 
 
-def test_journal_shell(site):
-    doc = page(site, DEC17)
+@pytest.mark.parametrize("url", [J, DEC17])
+def test_journal_shell(site, url):
+    """The month page and every entry use the shared frame, fonts and the Quiet Discovery palette."""
+    doc = page(site, url)
     head = doc.head
-    assert any("Bricolage+Grotesque" in l.get("href", "") for l in head.find_all("link"))
-    assert head.select_one('link[href$="/awintrades/assets/journal.css"]')
-    nav = doc.select_one("header.jr-head nav")
-    names = [a.get_text(strip=True) for a in nav.select(".jr-links a")]
+    assert any("Archivo" in l.get("href", "") for l in head.find_all("link"))
+    assert head.select_one('link[href$="/awintrades/assets/arch.css"]')
+    assert head.select_one('link[href$="/awintrades/assets/arch/journal.css"]')
+    assert not head.select_one('link[href$="/assets/journal.css"]')
+    assert {"ar", "is-journal", "ar-quiet"} <= set(doc.body["class"])
+    assert head.select_one('meta[name="theme-color"]')["content"] == "#F7F7F5"
+    nav = doc.select_one("header.ar-head nav")
+    names = [a.get_text(strip=True) for a in nav.select(".ar-links a:not(.ar-links-join)")]
     assert names == ["Journal", "Learn", "How I Trade", "Community", "About"]
-    join = nav.find("a", string="Join Discord")
-    assert join and join["href"] == "https://discord.gg/bBXFQ883wz"
-    assert nav.select_one(".jr-links a").get("aria-current") == "page"
-    assert DISCLAIMER in doc.select_one("footer.jr-foot").get_text(" ", strip=True)
+    assert [a.get_text(strip=True) for a in nav.select(".ar-links a[aria-current]")] == ["Journal"]
+    join = nav.select_one("a.ar-join")
+    assert join.get_text(strip=True) == "Join Discord" and join["href"] == "https://discord.gg/bBXFQ883wz"
+    assert DISCLAIMER in doc.select_one("footer.ar-foot").get_text(" ", strip=True)
+    assert doc.select_one('script[src$="/awintrades/assets/arch.js"]')
     assert not doc.select_one('meta[http-equiv="refresh"]')
+
+
+def test_entry_sheet_names_the_day(site):
+    sheet = page(site, DEC17).select_one("footer.ar-foot .ar-tb").get_text(" ", strip=True)
+    assert "Journal · Dec 17, 2026" in sheet
 
 
 def test_dark_site_has_no_dashboard(site):

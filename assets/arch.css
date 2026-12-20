@@ -1,6 +1,6 @@
 /* Awin Trades · Market Architecture
    Shared theme for Home, Learn, How I Trade, Community and About.
-   The journal keeps its own stylesheet (journal.css).
+   The Journal (month page and entries) uses it too, with assets/arch/journal.css.
    Page styles live in assets/arch/<page>.css. Brief: docs/arch-theme.md */
 
 :root {
@@ -31,6 +31,30 @@
   --ar-max: 1360px;
   --ar-pad: 40px;
 }
+
+/* "Quiet Discovery" palette (docs/DESIGN_BRIEF.md): paper, carbon and an electric cobalt used sparingly.
+   Pages opt in with `quiet: true` in their front matter (Home and the Journal so far); the layout adds .ar-quiet. */
+.ar-quiet {
+  --ar-paper: #F7F7F5;
+  --ar-paper-2: #EDEDEA;
+  --ar-surface: #FBFBFA;
+  --ar-carbon: #101114;
+  --ar-carbon-2: #1A1C21;
+  --ar-ink: #101114;
+  --ar-body: #33363D;
+  --ar-muted: #5E626C;
+  --ar-line: #DADAD6;
+  --ar-cobalt: #2945E8;
+  --ar-cobalt-deep: #1E34BD;
+  --ar-cobalt-on-dark: #9AA8FF;
+  --ar-on-dark: #EDEDEA;
+  --ar-muted-dark: #9DA1AB;
+  --ar-line-dark: #2A2C33;
+}
+.ar-quiet .ar-join { background: var(--ar-carbon); }
+.ar-quiet .ar-join:hover { background: var(--ar-cobalt); }
+.ar-quiet .ar-link { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+.ar-quiet .ar-link:hover { color: var(--ar-cobalt); text-decoration-color: var(--ar-cobalt); text-decoration-thickness: 2px; }
 
 /* base */
 .ar { margin: 0; background: var(--ar-paper); color: var(--ar-ink); font-family: var(--ar-sans); font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; font-variation-settings: "wdth" 100; }

@@ -1,6 +1,6 @@
 # Awin Trades · Market Architecture theme
 
-The theme for every page except the journal (Home, Learn, How I Trade, Community, About). It grew out of design Concept C, "Market Architecture", on the Awin Trades design canvas, Revision 2.
+The theme for every page: Home, Journal, Learn, How I Trade, Community, About. (The Journal moved onto it on Dec 20, 2026.) It grew out of design Concept C, "Market Architecture", on the Awin Trades design canvas, Revision 2.
 
 ## What the site should feel like
 
@@ -66,15 +66,24 @@ Measured as share of page area at 1440px wide:
 
 ## Files
 
-- `_layouts/arch.html`: head, header, footer (title block), shared script. Pages use `layout: arch` and set `nav:` (home, learn, how, community, about). It loads `assets/arch.css` then `assets/arch/<nav>.css`. Optional `sheet:` front matter names the page in the footer title block.
+- `_layouts/arch.html`: head, header, footer (title block), shared script. Pages use `layout: arch` and set `nav:` (home, journal, learn, how, community, about). Journal entries get `layout: post`, `nav: journal` and `quiet: true` from `_config.yml`; `_layouts/post.html` sits inside `arch`. It loads `assets/arch.css` then `assets/arch/<nav>.css`. Optional `sheet:` front matter names the page in the footer title block; on an entry the sheet reads "Journal · Dec 17, 2026". Optional `quiet: true` puts the Quiet Discovery colours on the page.
 - `assets/arch.css`: tokens and shared parts. Do not edit per page; page styles go in `assets/arch/<nav>.css`, prefixed by the body class (`.is-home`, `.is-how` ...) or a page-specific class prefix.
 - `assets/arch.js`: menu, reveals, drawn charts.
 
 ## Home, "Quiet Discovery" (Dec 20, 2026)
 
-- The homepage runs ahead of the rest of the site: `assets/arch/home.css` sets its own palette on `.is-home` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon). The other pages keep the tokens above until they are moved over.
+- The Quiet Discovery palette is the `.ar-quiet` class in `assets/arch.css` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon). A page opts in with `quiet: true`; Home and the Journal do. Learn, How I Trade, Community and About keep the tokens above until they are moved over.
 - No invented trade markers on Home. The hero shows the newest entry's own chart (skipping the featured study's), cropped to the plot by trimming TradingView's fixed frame, with its date, title and grade attached below. The setup drawings show each pattern's shape only: no entry arrows, entry lines or leg labels.
 - Cobalt on Home is kept for: the trade study's marks and pen loop, process grades, the selected session in the archive, and hover and focus. Buttons and link underlines are ink.
 - Spacing on Home uses one scale (`--hm-cap` 12, `--hm-s2` 24, `--hm-s3` 48, `--hm-sec` 96, `--hm-pause` 128 once before the closing). Each paper section opens with a rule and its § number.
 - Learn, Fig. 1 is drawn from `_data/market_cycle.yml`: every candle's open, high, low and close, the range band, the average and the four phase labels. It is labelled a conceptual diagram, not a real trading session, and carries no entry or signal.
 - `_data/home.yml` names the Meet Awin excerpt, the featured trade study (entry, crop, marks and quotes), the closing quote and any monthly reflections. Every quote must be copied from the entry it names; `tests/test_pages.py` checks this.
+
+## Journal (Dec 20, 2026)
+
+- Month page (`journal/index.html`) and every entry (`_layouts/post.html`) use `layout: arch` with `quiet: true`: the shared header with the A mark, the title-block footer, Archivo and IBM Plex Mono.
+- Styles: `assets/arch/journal.css`, all scoped to `.is-journal`, built on the shared tokens. The old `assets/journal.css` and `_layouts/journal.html` were removed.
+- The layouts are the same as before: week strip, title row with the day number and grade, chart pinned left of the text from 1100px wide, takeaway, three-way pager, month calendar and entry list. The look is translated: ink rules instead of boxes, hatching for days with no entry, mono labels.
+- Cobalt on the Journal: process grades, the current day in the week strip, today in the calendar, hover and focus. No orange.
+- Link previews for entries (chart as the image, takeaway as the description) now come from `_includes/meta.html`.
+- `assets/journal.js`, `_includes/journal-week.html` and `_includes/journal-pager.html` are unchanged.

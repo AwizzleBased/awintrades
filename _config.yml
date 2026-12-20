@@ -7,7 +7,7 @@ markdown: kramdown
 permalink: /journal/:year/:month/:day/:title/
 defaults:
   - scope: { type: posts }
-    values: { layout: post }
+    values: { layout: post, nav: journal, quiet: true }
 exclude: [README.md, POSTING.md, docs, tests]
 discord: "https://discord.gg/bBXFQ883wz"
 youtube: "https://www.youtube.com/@BasedAwin"

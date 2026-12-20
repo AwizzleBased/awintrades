@@ -1,9 +1,13 @@
 ---
-layout: journal
+layout: arch
+nav: journal
+quiet: true
+sheet: "Journal"
 title: "Journal"
 description: "Every trading session written down: the plan, what happened, and a grade on process. Losing days and sat-out days stay up too."
 permalink: /journal/
 ---
+<div class="ar-wrap jr-wrap">
 {%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
 {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
 {%- for m in months -%}
@@ -75,5 +79,6 @@ permalink: /journal/
   </ol>
 </section>
 {%- endfor %}
+</div>
 <script type="application/json" id="jr-days">[{% assign all = site.posts | reverse %}{% for p in all %}["{{ p.date | date: '%Y-%m-%d' }}","{{ site.baseurl }}{{ p.url }}"]{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 <script src="{{ site.baseurl }}/assets/journal.js" defer></script>

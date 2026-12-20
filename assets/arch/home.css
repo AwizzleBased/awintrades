@@ -12,33 +12,14 @@
    --hm-sec 96px   between sections on paper; each opens with a rule and its § number
    --hm-pause 128px  once, before the closing */
 
-/* palette for this page: paper, carbon and an electric cobalt, used sparingly */
+/* palette: the shared Quiet Discovery tokens (.ar-quiet in assets/arch.css). Spacing scale for this page: */
 .is-home {
-  --ar-paper: #F7F7F5;
-  --ar-paper-2: #EDEDEA;
-  --ar-surface: #FBFBFA;
-  --ar-carbon: #101114;
-  --ar-carbon-2: #1A1C21;
-  --ar-ink: #101114;
-  --ar-body: #33363D;
-  --ar-muted: #5E626C;
-  --ar-line: #DADAD6;
-  --ar-cobalt: #2945E8;
-  --ar-cobalt-deep: #1E34BD;
-  --ar-cobalt-on-dark: #9AA8FF;
-  --ar-on-dark: #EDEDEA;
-  --ar-muted-dark: #9DA1AB;
-  --ar-line-dark: #2A2C33;
   --hm-cap: 12px;
   --hm-s2: 24px;
   --hm-s3: 48px;
   --hm-sec: 96px;
   --hm-pause: 128px;
 }
-.is-home .ar-join { background: var(--ar-carbon); }
-.is-home .ar-join:hover { background: var(--ar-cobalt); }
-.is-home .ar-link { text-decoration-color: currentColor; text-decoration-thickness: 1px; }
-.is-home .ar-link:hover { color: var(--ar-cobalt); text-decoration-color: var(--ar-cobalt); text-decoration-thickness: 2px; }
 .is-home .ar-env-carbon .ar-link { text-decoration-color: currentColor; }
 .is-home .ar-env-carbon .ar-link:hover { color: var(--ar-cobalt-on-dark); text-decoration-color: var(--ar-cobalt-on-dark); }
 .is-home .hm-no { margin: 0; font-family: var(--ar-mono); font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ar-muted); letter-spacing: .01em; }

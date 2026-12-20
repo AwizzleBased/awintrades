@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-018 · The Journal joins the shared design
+- **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin ("Align the Journal next", then "continue with the website") · **Status:** active
+- **Decision:** The month page and every entry use the shared header, title-block footer, Archivo and IBM Plex Mono, and the Quiet Discovery colours. The layouts stay as they were (week strip, title row, pinned chart, takeaway, pager, calendar, entry list); their look is translated into the drafting style: ink rules instead of boxes, hatching for days without an entry, mono labels. The orange accent is gone; cobalt marks only grades, the current day, today, hover and focus. Entry charts still show the whole image.
+- **Why:** the Journal was the last page in the older "Open desk" style, so moving between it and Home felt like two sites. The palette moved into a shared `.ar-quiet` class so the other pages can opt in later without copying it.
+- **Replaces:** D-001's look (its page structure and process grading stay).
+
 ### D-017 · No line in the homepage closing
 - **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
 - **Decision:** The wavy line with the cobalt "latest entry" dot, and its two labels ("Dec 18 · latest entry", "Next session · plan by 7:15 AM PT"), are removed. The closing opens with Awin's quote.
@@ -74,6 +80,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 ### D-004 · New palette on Home first, rest of the site later
 - **Date:** 2026-12-20 · **Decided by:** proposed by Claude, approved by Awin · **Status:** active
 - **Decision:** The Quiet Discovery colours are scoped to the homepage. The Journal is aligned next; the remaining pages follow in a later step.
+- **Update:** the Journal now uses them too (D-018). Learn, How I Trade, Community and About are still to come.
 
 ### D-003 · "Quiet Discovery" direction
 - **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
@@ -85,5 +92,5 @@ When adding a decision: give it the next number, put it at the top, and if it re
 - **Decision:** A drafting-table look: Archivo and IBM Plex Mono, ink rules, a title-block footer, the A mark, a muted cobalt. Notes: `arch-theme.md`.
 
 ### D-001 · Journal in the light "Open desk" style
-- **Date:** 2026-12-19 · **Decided by:** Awin · **Status:** active on the Journal pages until they are aligned (see `NEXT_STEPS.md`)
+- **Date:** 2026-12-19 · **Decided by:** Awin · **Status:** look superseded by D-018; the page structure (one page per day, month calendar, process grades) is still active
 - **Decision:** One light page per trading day plus a month calendar; graded on process. Spec: `superpowers/specs/2026-12-19-journal-open-desk-design.md`.

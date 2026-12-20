@@ -14,14 +14,14 @@ What is true about the site right now. Update this after every change.
 | Page | Address | Main file | Look | State |
 |---|---|---|---|---|
 | Home | `/` | `index.html` | Quiet Discovery | Redesigned; open questions in `NEXT_STEPS.md` |
-| Journal, month calendar | `/journal/` | `journal/index.html` | Older "Open desk" style (orange accent, Bricolage Grotesque) | Not yet aligned with the shared design |
-| Journal, one entry | `/journal/YYYY/MM/DD/title/` | `_layouts/post.html` | Older "Open desk" style | Not yet aligned |
+| Journal, month calendar | `/journal/` | `journal/index.html` | Quiet Discovery | Aligned with the shared design (D-018); same calendar and list |
+| Journal, one entry | `/journal/YYYY/MM/DD/title/` | `_layouts/post.html` | Quiet Discovery | Aligned (D-018); same layout, week strip, pager and pinned chart |
 | Learn | `/learn/` | `learn/index.html` | Market Architecture (older palette) | Fig. 1 rebuilt as a conceptual diagram with no signals; palette not moved over |
 | How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Market Architecture | Unchanged; its drawn setups carry signal marks (see `NEXT_STEPS.md`) |
 | Community | `/community/` | `community/index.html` | Market Architecture | Unchanged |
 | About | `/about/` | `about/index.html` | Market Architecture | Unchanged |
 
-Home uses the Quiet Discovery colours, scoped to that page only. The other Market Architecture pages use the older, muted palette (cobalt `#3A4C9E`, paper `#F1F0EC`), described in `arch-theme.md`.
+Every page now uses the shared shell (`_layouts/arch.html`: header with the A mark, title-block footer, Archivo and IBM Plex Mono). Home and the Journal use the Quiet Discovery colours (the `.ar-quiet` class, switched on with `quiet: true`). Learn, How I Trade, Community and About still use the older, muted palette (cobalt `#3A4C9E`, paper `#F1F0EC`), described in `arch-theme.md`.
 
 ## Homepage, top to bottom
 
@@ -38,6 +38,13 @@ Spacing follows the scale in `DESIGN_BRIEF.md` section 8. Measured on desktop: e
 
 A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, high, low, close), a trading-range band, a 20-bar average and four phase labels (Spike, Channel, Trading range, Breakout). Caption: "Conceptual diagram, not a real trading session". No entry, signal, H1 or H2.
 
+## Journal
+
+- **Month page:** large month title, square ‹ › buttons, the summary line, a ruled Monday-to-Friday calendar (days with no entry are hatched, today has a cobalt bar), then "Every entry in" the month as a ruled list with dates and grades.
+- **Entry page:** week strip (the current day in cobalt), title row with the day number, title, date line and the cobalt process grade, the chart with "Open the full chart", the entry text, "Takeaway for tomorrow", and the pager (previous day, the month, next day). From 1100px wide the chart stays pinned on the left while the text scrolls. The footer sheet names the day ("Journal · Dec 17, 2026").
+- Charts on entry pages show the whole TradingView image, as before; only the homepage hero crops it.
+- Link previews (chart image, takeaway) and every old address work as before.
+
 ## Data files
 
 - `_data/home.yml`: the homepage's choices (Meet Awin quote, trade study with crop and marks, the closing quote, empty `reflections`). Every quote is copied word for word from its entry; a test checks this.
@@ -49,9 +56,9 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 
 ## Checks (last run 2026-12-20)
 
-- 45 tests pass (`python3 -m pytest -q`).
+- 47 tests pass (`python3 -m pytest -q`).
 - Browser checks pass (`tests/browser_check.mjs`): no sideways scrolling on any page on a phone, journal routing and pinned chart work.
-- Accessibility scan (axe): no problems on Home and Learn, desktop and phone.
+- Accessibility scan (axe): no problems on Home, Learn, the Journal month page and an entry page, desktop and phone. Keyboard: every link and button on the Journal pages shows the cobalt focus ring.
 
 ## Docs in this folder
 
@@ -63,4 +70,4 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 ## Known issues
 
 - `README.md` at the repository root is out of date: it mentions `_layouts/site.html`, which no longer exists.
-- `assets/site.css` appears unused.
+- `assets/site.css` is no longer used by any page (the Journal was its last user). Not removed yet.

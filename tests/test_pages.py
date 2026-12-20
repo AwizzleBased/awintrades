@@ -1,8 +1,9 @@
 import re
 
 import pytest
+import yaml
 
-from conftest import page
+from conftest import REPO, page
 
 PAGES = {
     "/awintrades/": None,
@@ -47,42 +48,88 @@ def test_no_dark_layout_left(site):
     assert "heroChart" not in html
 
 
-def test_home_leads_with_latest_entry(site):
+def _norm(t):
+    return " ".join(t.replace("\u2019", "'").replace("\u2018", "'").split())
+
+
+def _entry_text(site, entry):
+    y, m, d, slug = entry[:4], entry[5:7], entry[8:10], entry[11:]
+    return _norm(page(site, f"/awintrades/journal/{y}/{m}/{d}/{slug}/").select_one("article").get_text(" ", strip=True))
+
+
+def test_home_arrival(site):
     doc = page(site, "/awintrades/")
     assert doc.h1.get_text(strip=True) == "A trading journal, kept in public."
-    latest = doc.select_one("section.st-latest")
-    assert "Friday, December 18" in latest.select_one(".st-lhead").get_text(" ", strip=True)
-    assert latest.select_one(".jr-num").get_text(strip=True) == "18"
-    assert "Breakout above yesterday" in latest.select_one("h2").get_text()
-    assert latest.select_one(".jr-grade .v").get_text(strip=True) == "A−"
-    img = latest.select_one(".st-split figure img")
-    assert img["src"].startswith("/awintrades/assets/journal/")
-    btn = latest.select_one("a.st-btn")
-    assert btn["href"].startswith(DEC18) and "Dec 18" in btn.get_text()
-    assert latest.select_one(".jr-take .q").get_text(strip=True)
-    cur = latest.select_one(".jr-week .is-current")
-    assert cur["data-day"] == "2026-12-18" and "latest" in cur.get_text()
-    assert cur.name == "a" and cur["href"].startswith(DEC18)
+    tb = doc.select_one("section.hm-arrive dl.hm-tb").get_text(" ", strip=True)
+    for w in ("Awin", "California", "ES futures", "5-minute", "Public trading journal", "27 sessions since Nov 10, 2026"):
+        assert w in tb, w
+    fig = doc.select_one("figure.hm-cycle svg[role=img]")
+    assert "Drawing, not a real session" in fig.title.get_text()
+    assert "Drawing, not a real session" in doc.select_one("figure.hm-cycle figcaption").get_text()
+    assert doc.select_one('section.hm-meet a[href="/awintrades/about/"]')
+
+
+def test_home_quotes_are_awins_own_words(site):
+    data = yaml.safe_load((REPO / "_data/home.yml").read_text())
+    doc = page(site, "/awintrades/")
+    ex = data["excerpt"]
+    assert _norm(ex["quote"]) in _entry_text(site, ex["entry"])
+    assert _norm(ex["quote"]) in _norm(doc.select_one(".hm-excerpt blockquote").get_text())
+    st = data["study"]
+    text = _entry_text(site, st["entry"])
+    assert _norm(st["insight"]) in text
+    for m in st["marks"]:
+        assert _norm(m["quote"]) in text, m["n"]
+    about = _norm(page(site, "/awintrades/about/").get_text(" ", strip=True))
+    assert _norm(data["closing"]) in about
+
+
+def test_home_trade_study(site):
+    doc = page(site, "/awintrades/")
+    st = doc.select_one("section.hm-study")
+    assert "The Low 2 I Skipped and the One I Took" in st.select_one("h2").get_text()
+    assert st.select_one(".hm-crop img")["src"] == "/awintrades/assets/journal/2026-12-14.png"
+    marks = st.select("a.hm-mk")
+    assert [a["href"] for a in marks] == ["#hm-note-1", "#hm-note-2", "#hm-note-3"]
+    for a in marks:
+        assert st.select_one(a["href"]), a["href"]
+        assert a.get("aria-label")
+    btn = st.select_one("a.ar-btn")
+    assert btn["href"] == "/awintrades/journal/2026/12/14/the-low-2-i-skipped-and-the-one-i-took/"
+    assert "Process grade" in st.get_text() and "A−" in st.select_one(".hm-st-meta").get_text()
+
+
+def test_home_archive_month(site):
+    doc = page(site, "/awintrades/")
+    month = doc.select_one("section.hm-archive aside.hm-month")
+    text = month.get_text(" ", strip=True)
+    assert "December 2026" in text and "13 sessions written, 1 sat out." in text
+    assert "Lowest grade this month · Dec 4 · D" in text
+    links = [a["href"] for a in month.select("a")]
+    assert "/awintrades/journal/#2026-12" in links and "/awintrades/journal/" in links
 
 
 def test_home_setups_and_community(site):
     doc = page(site, "/awintrades/")
-    cards = doc.select(".st-setups a")
+    cards = doc.select(".hm-qs a")
     assert [a["href"] for a in cards] == [
         f"/awintrades/how-i-trade/#{k}" for k in ("h2", "fl2", "l2", "fh2")
     ]
-    join = doc.select_one(".st-comm a.st-btn")
+    assert "Drawings, not real sessions." in doc.select_one(".hm-atlas-sec").get_text()
+    join = doc.select_one(".hm-close a.st-btn")
     assert join["href"] == "https://discord.gg/bBXFQ883wz"
+    assert [a["href"] for a in doc.select("nav.hm-index a")] == [
+        "/awintrades/journal/", "/awintrades/learn/", "/awintrades/how-i-trade/", "/awintrades/about/"
+    ]
 
 
-def test_home_without_chart(tmp_path):
+def test_home_follows_the_newest_entry(tmp_path):
     from conftest import NO_CHART_DAY, build_site
     root = build_site(tmp_path, add={"_posts/2026-12-18-zz-no-chart-day.md": NO_CHART_DAY})
-    latest = page(root, "/awintrades/").select_one("section.st-latest")
-    assert "No chart day" in latest.select_one("h2").get_text()
-    assert "no-chart" in latest.select_one(".st-split")["class"]
-    assert not latest.select(".st-split figure")
-    assert latest.select_one("a.st-btn")["href"].endswith("/zz-no-chart-day/")
+    doc = page(root, "/awintrades/")
+    assert doc.select_one(".hm-cl-now a")["href"].endswith("/zz-no-chart-day/")
+    on = doc.select_one(".hm-cards .hm-card.is-on")
+    assert "No chart day" in on.get_text()
 
 
 def test_how_keeps_every_setup(site):

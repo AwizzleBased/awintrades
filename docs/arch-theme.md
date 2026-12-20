@@ -69,3 +69,9 @@ Measured as share of page area at 1440px wide:
 - `_layouts/arch.html`: head, header, footer (title block), shared script. Pages use `layout: arch` and set `nav:` (home, learn, how, community, about). It loads `assets/arch.css` then `assets/arch/<nav>.css`. Optional `sheet:` front matter names the page in the footer title block.
 - `assets/arch.css`: tokens and shared parts. Do not edit per page; page styles go in `assets/arch/<nav>.css`, prefixed by the body class (`.is-home`, `.is-how` ...) or a page-specific class prefix.
 - `assets/arch.js`: menu, reveals, drawn charts.
+
+## Home, "Quiet Discovery" (Dec 20, 2026)
+
+- The homepage runs ahead of the rest of the site: `assets/arch/home.css` sets its own palette on `.is-home` (paper #F7F7F5, carbon #101114, cobalt #2945E8, with #9AA8FF for cobalt on carbon). The other pages keep the tokens above until they are moved over.
+- Cobalt on Home is kept for: the H2 dot in Fig. 1, the trade study's marks and pen loop, process grades, the selected session in the archive, the setups' entry arrows, the latest-entry dot in the closing line, and hover and focus. Buttons and link underlines are ink.
+- `_data/home.yml` names the Meet Awin excerpt, the featured trade study (entry, crop, marks and quotes), the closing line and any monthly reflections. Every quote must be copied from the entry it names; `tests/test_pages.py` checks this.

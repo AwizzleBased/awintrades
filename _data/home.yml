@@ -1,0 +1,43 @@
+# Homepage choices. Everything quoted here must be Awin's own words, copied from the entry it names.
+# tests/test_pages.py checks that each quote still appears in that entry.
+
+# Meet Awin: one sentence from a journal entry.
+excerpt:
+  entry: 2026-12-09-failed-breakout-low-2-fear-closed-it-early
+  quote: "The market reaching my target doesn’t make it a good trade, so I’m looking at what I knew at entry."
+
+# Featured trade study: a difficult day with something to learn in it.
+# image, width and height: the entry's chart. crop: the part shown on the homepage (in image pixels);
+# the full chart is one click away. Each mark sits at x, y in image pixels.
+study:
+  entry: 2026-12-14-the-low-2-i-skipped-and-the-one-i-took
+  image: /assets/journal/2026-12-14.png
+  width: 1835
+  height: 1003
+  crop: { x: 10, y: 28, w: 1350, h: 916 }
+  # the hand-drawn loop around the moment of hesitation, centred on this point (image pixels)
+  loop: { x: 893, y: 300 }
+  insight: "Looking back, the context supporting the short was much stronger than the risk I was focused on."
+  marks:
+    - n: 1
+      x: 792
+      y: 404
+      label: "The opening low"
+      quote: "I hesitated because I was concerned that the opening low might act as support."
+    - n: 2
+      x: 968
+      y: 238
+      label: "Low 2 at the EMA · skipped"
+      quote: "Unsure whether the risk was worth taking, I skipped the trade. Price eventually broke through the opening low and reached my target without me."
+    - n: 3
+      x: 1066
+      y: 778
+      label: "Low 2 after the wedge · taken"
+      quote: "Despite the wedge, the bearish momentum was still strong, and I expected another leg down. I took the short, got stopped out, and ended my day after one loss."
+
+# Closing thought, from the About page.
+closing: "Consistency means following your rules, every day. It’s often boring. That’s the point."
+
+# Monthly reflections, written by Awin. Key: YYYY-MM. Leave empty until one is written;
+# the homepage then shows the month's facts and its hardest day instead.
+reflections: {}

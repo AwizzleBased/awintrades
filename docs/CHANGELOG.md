@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Merged and live
+- Pull request #9 squash-merged into `main` (d715fee) at Awin's request. GitHub Pages build succeeded; the live site serves the new design. `docs/CURRENT_STATE.md` and `NEXT_STEPS.md` updated. No site changes.
+
 ## 2026-12-20 · Dec 14 marks moved onto the right bars
 - `_data/home.yml`: `study.marks` positions corrected from Awin's review. Mark 1 from (792, 404) to (732, 340), beside the opening-low bar; mark 2 from (968, 238) to (881, 222), on top of the L2 signal bar; mark 3 from (1066, 778) to (1031, 726), under the L2 entry bar after the wedge. Labels and quotes unchanged.
 - `docs/DECISIONS.md` (D-015 now active), `NEXT_STEPS.md` updated.

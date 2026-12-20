@@ -3,8 +3,8 @@
 What is true about the site right now. Update this after every change.
 
 - **Last updated:** 2026-12-20, by Claude Code
-- **Working branch:** `claude/compassionate-gauss-l8qu18` (pushed; pull request #9 open, https://github.com/AwizzleBased/awintrades/pull/9, not merged yet)
-- **Live site:** still shows the main branch, so none of the Dec 20 work is live yet.
+- **Main branch:** all Dec 20 work merged in pull request #9 (squash commit d715fee), https://github.com/AwizzleBased/awintrades/pull/9.
+- **Live site:** shows it. The GitHub Pages build for d715fee succeeded, and every page serves the new design.
 - **Design brief:** `DESIGN_BRIEF.md` confirmed by Awin as a faithful record of his direction (2026-12-20).
 
 ---

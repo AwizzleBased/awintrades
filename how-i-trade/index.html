@@ -9,19 +9,17 @@ description: "Simple rules, every day: my daily loop, five rules, and the four p
 permalink: /how-i-trade/
 ---
 <header class="hw-hero ar-wrap">
-  <p class="ar-no hw-hero-no">Sheet 03 · Method</p>
+  <p class="ar-no hw-hero-no">Sheet 03 · The Awin Trades Method Atlas</p>
   <h1 class="hw-h1">How I trade</h1>
-  <p class="ar-lead hw-hero-lead">Five rules and four setups on the 5-minute ES chart. The same loop every trading day, whether yesterday was green or red.</p>
+  <p class="ar-lead hw-hero-lead">Five rules and four setups on the 5-minute ES chart.</p>
   <nav class="hw-toc" aria-label="On this page">
     <p class="ar-label">Contents</p>
     <ol>
       <li><a href="#day-title"><span class="ar-no">§ 01</span>My day</a></li>
       <li><a href="#rules-title"><span class="ar-no">§ 02</span>The rules</a></li>
-      <li><a href="#setups-title"><span class="ar-no">§ 03</span>Four setups</a></li>
-      <li><a href="#h2"><span class="ar-no">§ 04</span>High 2</a></li>
-      <li><a href="#fl2"><span class="ar-no">§ 05</span>Failed Low 2</a></li>
-      <li><a href="#l2"><span class="ar-no">§ 06</span>Low 2</a></li>
-      <li><a href="#fh2"><span class="ar-no">§ 07</span>Failed High 2</a></li>
+      <li><a href="#setups-title"><span class="ar-no">§ 03</span>Four setups</a>
+        <span class="hw-toc-sub"><a href="#h2">H2</a><a href="#fl2">FL2</a><a href="#l2">L2</a><a href="#fh2">FH2</a></span></li>
+      <li><a href="#trade-title"><span class="ar-no">§ 04</span>One real trade</a></li>
     </ol>
   </nav>
   <div class="ar-ruler hw-hero-rule" aria-hidden="true"></div>
@@ -31,13 +29,15 @@ permalink: /how-i-trade/
   <div class="hw-day-head">
     <p class="ar-no">§ 01</p>
     <h2 id="day-title" class="ar-d2">My day</h2>
+    <p class="hw-day-path ar-label" aria-hidden="true">Prepare → Read → Execute → Review → Journal</p>
   </div>
   <div class="ar-dim hw-day-dim" aria-hidden="true"><span>Every trading day</span></div>
   <ol class="hw-loop">
-    <li data-reveal><span class="hw-loop-t">Before 7:15 PT</span><b>Plan</b><p>Key levels, the context, an if/then for both sides.</p></li>
-    <li data-reveal style="--d:1"><span class="hw-loop-t">7:15 PT</span><b>Execute</b><p>Only the plan's setups. Stop at the daily limit.</p></li>
-    <li data-reveal style="--d:2"><span class="hw-loop-t">After</span><b>Review</b><p>Grade every trade on process, not the result.</p></li>
-    <li data-reveal style="--d:3"><span class="hw-loop-t">Same day</span><b>Journal</b><p>Write it down and note one fix for tomorrow.</p></li>
+    <li data-reveal><span class="hw-loop-t">Before 7:15 PT</span><b>Prepare</b><p>Key levels, the context, an if/then for both sides.</p></li>
+    <li data-reveal style="--d:1"><b>Read</b><p>Breakout, trend, range, repeat. A setup only counts in the right context.</p></li>
+    <li data-reveal style="--d:2"><span class="hw-loop-t">7:15 PT</span><b>Execute</b><p>Only the plan's setups. Stop at the daily limit.</p></li>
+    <li data-reveal style="--d:3"><span class="hw-loop-t">After</span><b>Review</b><p>Grade every trade on process, not the result.</p></li>
+    <li data-reveal style="--d:4"><span class="hw-loop-t">Same day</span><b>Journal</b><p>Write it down and note one fix for tomorrow.</p></li>
   </ol>
   <div class="hw-loop-back" aria-hidden="true"><span>Back to the plan, next trading day</span></div>
 </section>
@@ -49,11 +49,30 @@ permalink: /how-i-trade/
     <p class="ar-small">Five, the same every day.</p>
   </div>
   <ol class="hw-rules">
-    <li data-reveal><span class="hw-r">R1</span><span class="hw-rt"><b>Trade with the trend.</b> <span>Only the side the market is already on.</span></span></li>
-    <li data-reveal><span class="hw-r">R2</span><span class="hw-rt"><b>Read the market cycle.</b> <span>Breakout, trend, range, repeat.</span></span></li>
-    <li data-reveal><span class="hw-r">R3</span><span class="hw-rt"><b>Context is king.</b> <span>A setup only counts in the right context.</span></span></li>
-    <li data-reveal><span class="hw-r">R4</span><span class="hw-rt"><b>Stay out of ranges.</b> <span>Sideways, overlapping bars mean no trade.</span></span></li>
-    <li data-reveal><span class="hw-r">R5</span><span class="hw-rt"><b>One chart.</b> <span>The 5-minute. Price action is fractal.</span></span></li>
+    <li data-reveal><span class="hw-pn" aria-hidden="true">1</span><span class="hw-rt"><span class="hw-r">R1</span><b>Trade with the trend.</b> <span>Only the side the market is already on.</span></span>
+      <p class="hw-rx ar-label"><a href="#setups-title">Every setup in § 03 is with the trend</a></p></li>
+    <li data-reveal><span class="hw-pn" aria-hidden="true">2</span><span class="hw-rt"><span class="hw-r">R2</span><b>Read the market cycle.</b> <span>Breakout, trend, range, repeat.</span></span>
+      <p class="hw-rx ar-label"><a href="{{ site.baseurl }}/learn/">The cycle, drawn: Learn, Fig. 1</a> <span>(conceptual)</span></p></li>
+    <li data-reveal><span class="hw-pn" aria-hidden="true">3</span><span class="hw-rt"><span class="hw-r">R3</span><b>Context is king.</b> <span>A setup only counts in the right context.</span></span>
+      <p class="hw-rx ar-label"><a href="#trade-title">Context, weighed in a real trade: § 04</a></p></li>
+    <li data-reveal><span class="hw-pn" aria-hidden="true">4</span><span class="hw-rt"><span class="hw-r">R4</span><b>Stay out of ranges.</b> <span>Sideways, overlapping bars mean no trade.</span></span>
+      <figure class="hw-rx hw-range">
+        <svg viewBox="0 0 240 120" role="img" aria-label="Conceptual drawing, not a real session: a run of sideways, overlapping bars inside a range.">
+          <path class="hw-range-edge" d="M8 34H232M8 90H232"/>
+          <g class="hw-c hw-up"><path d="M24 40V82"/><rect x="18" y="48" width="12" height="26"/></g>
+          <g class="hw-c hw-dn"><path d="M48 36V78"/><rect x="42" y="44" width="12" height="26"/></g>
+          <g class="hw-c hw-up"><path d="M72 44V88"/><rect x="66" y="52" width="12" height="28"/></g>
+          <g class="hw-c hw-dn"><path d="M96 34V76"/><rect x="90" y="40" width="12" height="26"/></g>
+          <g class="hw-c hw-up"><path d="M120 42V86"/><rect x="114" y="50" width="12" height="28"/></g>
+          <g class="hw-c hw-dn"><path d="M144 38V80"/><rect x="138" y="46" width="12" height="26"/></g>
+          <g class="hw-c hw-up"><path d="M168 46V90"/><rect x="162" y="54" width="12" height="28"/></g>
+          <g class="hw-c hw-dn"><path d="M192 36V78"/><rect x="186" y="42" width="12" height="26"/></g>
+          <g class="hw-c hw-up"><path d="M216 40V84"/><rect x="210" y="48" width="12" height="28"/></g>
+        </svg>
+        <figcaption class="ar-label">Conceptual drawing, not a real session</figcaption>
+      </figure></li>
+    <li data-reveal><span class="hw-pn" aria-hidden="true">5</span><span class="hw-rt"><span class="hw-r">R5</span><b>One chart.</b> <span>The 5-minute. Price action is fractal.</span></span>
+      <p class="hw-rx ar-label">Every chart on this page is a 5-minute chart</p></li>
   </ol>
 </section>
 
@@ -66,26 +85,26 @@ permalink: /how-i-trade/
     <table class="hw-mx">
       <caption class="hw-vh">The four setups: bull and bear, pullback and failed counter-trend</caption>
       <thead>
-        <tr><td></td><th scope="col">Pullback<span>The trend resumes</span></th><th scope="col">Failed counter-trend<span>The other side fails</span></th></tr>
+        <tr><td></td><th scope="col"><i class="hw-mx-rk" aria-hidden="true">1</i>Pullback<span>The trend resumes</span></th><th scope="col"><i class="hw-mx-rk" aria-hidden="true">2</i>Failed counter-trend<span>The other side fails</span></th></tr>
       </thead>
       <tbody>
         <tr>
-          <th scope="row"><span>Bull</span></th>
-          <td><div class="hw-fc"><a class="hw-fc-front" href="#h2" aria-controls="fc-h2"><b>H2</b><span class="hw-mx-name">High 2 <span>· § 04</span></span>
+          <th scope="row"><span>Bull</span><i class="hw-mx-rk" aria-hidden="true">A</i></th>
+          <td><div class="hw-fc"><a class="hw-fc-front" href="#h2" aria-controls="fc-h2"><b>H2</b><span class="hw-mx-name"><span class="hw-mx-ref">A1</span> High 2</span>
             <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="4,132 48,65 70,92 88,73 110,100 128,5"/></svg><span class="hw-fc-hint" aria-hidden="true">Flip ↻</span></a>
-            <div class="hw-fc-back ar-env-paper" id="fc-h2" hidden><div class="hw-fc-bar"><span class="ar-label">Bull side · buy</span><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="h2"></div></div></div></td>
-          <td><div class="hw-fc"><a class="hw-fc-front" href="#fl2" aria-controls="fc-fl2"><b>FL2</b><span class="hw-mx-name">Failed Low 2 <span>· § 05</span></span>
+            <div class="hw-fc-back ar-env-paper" id="fc-h2" hidden><div class="hw-fc-bar"><span class="ar-label">Bull side · buy</span><nav class="hw-loc" aria-label="Setup atlas"><a href="#h2" aria-current="true">H2</a><a href="#fl2">FL2</a><a href="#l2">L2</a><a href="#fh2">FH2</a></nav><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="h2"></div></div></div></td>
+          <td><div class="hw-fc"><a class="hw-fc-front" href="#fl2" aria-controls="fc-fl2"><b>FL2</b><span class="hw-mx-name"><span class="hw-mx-ref">A2</span> Failed Low 2</span>
             <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="5,132 44,76 60,93 74,64 99,77 119,3"/></svg><span class="hw-fc-hint" aria-hidden="true">Flip ↻</span></a>
-            <div class="hw-fc-back ar-env-paper" id="fc-fl2" hidden><div class="hw-fc-bar"><span class="ar-label">Bull side · buy</span><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="fl2"></div></div></div></td>
+            <div class="hw-fc-back ar-env-paper" id="fc-fl2" hidden><div class="hw-fc-bar"><span class="ar-label">Bull side · buy</span><nav class="hw-loc" aria-label="Setup atlas"><a href="#h2">H2</a><a href="#fl2" aria-current="true">FL2</a><a href="#l2">L2</a><a href="#fh2">FH2</a></nav><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="fl2"></div></div></div></td>
         </tr>
         <tr>
-          <th scope="row"><span>Bear</span></th>
-          <td><div class="hw-fc"><a class="hw-fc-front" href="#l2" aria-controls="fc-l2"><b>L2</b><span class="hw-mx-name">Low 2 <span>· § 06</span></span>
+          <th scope="row"><span>Bear</span><i class="hw-mx-rk" aria-hidden="true">B</i></th>
+          <td><div class="hw-fc"><a class="hw-fc-front" href="#l2" aria-controls="fc-l2"><b>L2</b><span class="hw-mx-name"><span class="hw-mx-ref">B1</span> Low 2</span>
             <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="4,5 42,86 59,62 76,74 92,56 139,135"/></svg><span class="hw-fc-hint" aria-hidden="true">Flip ↻</span></a>
-            <div class="hw-fc-back hw-side--bear ar-env-carbon" id="fc-l2" hidden><div class="hw-fc-bar"><span class="ar-label">Bear side · sell</span><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="l2"></div></div></div></td>
-          <td><div class="hw-fc"><a class="hw-fc-front" href="#fh2" aria-controls="fc-fh2"><b>FH2</b><span class="hw-mx-name">Failed High 2 <span>· § 07</span></span>
+            <div class="hw-fc-back hw-side--bear ar-env-carbon" id="fc-l2" hidden><div class="hw-fc-bar"><span class="ar-label">Bear side · sell</span><nav class="hw-loc" aria-label="Setup atlas"><a href="#h2">H2</a><a href="#fl2">FL2</a><a href="#l2" aria-current="true">L2</a><a href="#fh2">FH2</a></nav><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="l2"></div></div></div></td>
+          <td><div class="hw-fc"><a class="hw-fc-front" href="#fh2" aria-controls="fc-fh2"><b>FH2</b><span class="hw-mx-name"><span class="hw-mx-ref">B2</span> Failed High 2</span>
             <svg class="hw-mx-sk" viewBox="0 0 240 140" aria-hidden="true"><polyline points="7,7 45,66 56,45 78,80 94,59 133,131"/></svg><span class="hw-fc-hint" aria-hidden="true">Flip ↻</span></a>
-            <div class="hw-fc-back hw-side--bear ar-env-carbon" id="fc-fh2" hidden><div class="hw-fc-bar"><span class="ar-label">Bear side · sell</span><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="fh2"></div></div></div></td>
+            <div class="hw-fc-back hw-side--bear ar-env-carbon" id="fc-fh2" hidden><div class="hw-fc-bar"><span class="ar-label">Bear side · sell</span><nav class="hw-loc" aria-label="Setup atlas"><a href="#h2">H2</a><a href="#fl2">FL2</a><a href="#l2">L2</a><a href="#fh2" aria-current="true">FH2</a></nav><button type="button" class="hw-fc-flip"><span aria-hidden="true">↻</span> Flip back to all four</button></div><div class="hw-fc-body" data-for="fh2"></div></div></div></td>
         </tr>
       </tbody>
     </table>
@@ -110,14 +129,14 @@ permalink: /how-i-trade/
     <div class="hw-phead">
       <span class="hw-code" aria-hidden="true">H2</span>
       <div class="hw-ptitle">
-        <p class="ar-no">§ 04</p>
+        <p class="ar-no">§ 03 · A1</p>
         <h2 id="h2-title" class="ar-d2">High 2 <span class="hw-tag hw-buy">H2 · buy</span></h2>
         <p class="hw-sum">A trend continuation buy. A weak two-legged pullback in a bull trend ends, and the trend resumes.</p>
       </div>
     </div>
     <div class="hw-study">
       <figure class="hw-fig ar-plate">
-        <div class="ar-plate-bar"><span><b>Fig. 04</b> · High 2, step by step</span><span>Drawing, not a real session</span></div>
+        <div class="ar-plate-bar"><span><b>Fig. A1</b> · High 2, step by step</span><span>Drawing, not a real session</span></div>
         <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a High 2 pattern: a bull trend, a weak two-legged pullback, and the trend resuming.">
 <path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
 <g class="hw-st" data-s="1"><path class="hw-trend" d="M50 345.7L270 110"/></g>
@@ -165,10 +184,10 @@ permalink: /how-i-trade/
       </div>
       <div class="hw-plates">
         <div class="shots hw-shots" aria-label="Examples from my charts">
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-1.png"><img alt="A 5-minute chart of a bull channel with a High 2 buy marked after a two-legged pullback" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-1.png" width="813" height="830"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.1</b> <span>Bull channel. Weak two-legged pullback, then H2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-2.png"><img alt="A 5-minute chart of a strong bull spike with High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-2.png" width="550" height="572"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.2</b> <span>Strong bull spike. H1 fails, then H2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-3.png"><img alt="A 5-minute chart of a bull trend with a weak pullback to the EMA and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-3.png" width="869" height="640"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.3</b> <span>Weak pullback to the EMA. H1, then H2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-4.png"><img alt="A 5-minute chart of a strong bull spike with a weak pullback and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-4.png" width="788" height="677"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 04.4</b> <span>Strong bull spike, weak pullback. H1, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-1.png"><img alt="A 5-minute chart of a bull channel with a High 2 buy marked after a two-legged pullback" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-1.png" width="813" height="830"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A1.1</b> <span>Bull channel. Weak two-legged pullback, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-2.png"><img alt="A 5-minute chart of a strong bull spike with High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-2.png" width="550" height="572"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A1.2</b> <span>Strong bull spike. H1 fails, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-3.png"><img alt="A 5-minute chart of a bull trend with a weak pullback to the EMA and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-3.png" width="869" height="640"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A1.3</b> <span>Weak pullback to the EMA. H1, then H2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/h2-4.png"><img alt="A 5-minute chart of a strong bull spike with a weak pullback and High 1 and High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/h2-4.png" width="788" height="677"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A1.4</b> <span>Strong bull spike, weak pullback. H1, then H2.</span></figcaption></figure>
         </div>
         <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
       </div>
@@ -181,14 +200,14 @@ permalink: /how-i-trade/
     <div class="hw-phead">
       <span class="hw-code" aria-hidden="true">FL2</span>
       <div class="hw-ptitle">
-        <p class="ar-no">§ 05</p>
+        <p class="ar-no">§ 03 · A2</p>
         <h2 id="fl2-title" class="ar-d2">Failed Low 2 <span class="hw-tag hw-buy">FL2 · buy</span></h2>
         <p class="hw-sum">A buy in a bull trend. The bears try twice to reverse it, and fail twice.</p>
       </div>
     </div>
     <div class="hw-study">
       <figure class="hw-fig ar-plate">
-        <div class="ar-plate-bar"><span><b>Fig. 05</b> · Failed Low 2, step by step</span><span>Drawing, not a real session</span></div>
+        <div class="ar-plate-bar"><span><b>Fig. A2</b> · Failed Low 2, step by step</span><span>Drawing, not a real session</span></div>
         <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a Failed Low 2 pattern: a bull trend, two attempts down that fail, and the trend continuing.">
 <path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
 <g class="hw-st" data-s="1"><path class="hw-trend" d="M50 356L250 138"/></g>
@@ -230,10 +249,10 @@ permalink: /how-i-trade/
       </div>
       <div class="hw-plates">
         <div class="shots hw-shots" aria-label="Examples from my charts">
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-1.png"><img alt="A 5-minute chart of a strong bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-1.png" width="785" height="580"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.1</b> <span>Strong bull trend. FL1 fails, then FL2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-2.png"><img alt="A 5-minute chart of a bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-2.png" width="651" height="633"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.2</b> <span>Bull trend, always in long. FL1, then FL2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-3.png"><img alt="A 5-minute chart of a strong bull trend with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-3.png" width="605" height="554"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.3</b> <span>Strong bull trend. FL1 fails, then FL2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-4.png"><img alt="A 5-minute chart of a tight bull channel with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-4.png" width="620" height="631"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 05.4</b> <span>Tight bull channel. FL1 fails, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-1.png"><img alt="A 5-minute chart of a strong bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-1.png" width="785" height="580"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A2.1</b> <span>Strong bull trend. FL1 fails, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-2.png"><img alt="A 5-minute chart of a bull trend with a Failed Low 2 buy marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-2.png" width="651" height="633"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A2.2</b> <span>Bull trend, always in long. FL1, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-3.png"><img alt="A 5-minute chart of a strong bull trend with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-3.png" width="605" height="554"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A2.3</b> <span>Strong bull trend. FL1 fails, then FL2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fl2-4.png"><img alt="A 5-minute chart of a tight bull channel with Failed Low 1 and Failed Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fl2-4.png" width="620" height="631"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate A2.4</b> <span>Tight bull channel. FL1 fails, then FL2.</span></figcaption></figure>
         </div>
         <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
       </div>
@@ -250,14 +269,14 @@ permalink: /how-i-trade/
     <div class="hw-phead">
       <span class="hw-code" aria-hidden="true">L2</span>
       <div class="hw-ptitle">
-        <p class="ar-no">§ 06</p>
+        <p class="ar-no">§ 03 · B1</p>
         <h2 id="l2-title" class="ar-d2">Low 2 <span class="hw-tag hw-sell">L2 · sell</span></h2>
         <p class="hw-sum">A trend continuation sell. A weak two-legged rally in a bear trend ends, and the trend resumes down.</p>
       </div>
     </div>
     <div class="hw-study">
       <figure class="hw-fig ar-plate">
-        <div class="ar-plate-bar"><span><b>Fig. 06</b> · Low 2, step by step</span><span>Drawing, not a real session</span></div>
+        <div class="ar-plate-bar"><span><b>Fig. B1</b> · Low 2, step by step</span><span>Drawing, not a real session</span></div>
         <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a Low 2 pattern: a bear trend, a weak two-legged rally, and the trend resuming down.">
 <path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
 <g class="hw-st" data-s="1"><path class="hw-trend" d="M50 54.3L270 290"/></g>
@@ -305,10 +324,10 @@ permalink: /how-i-trade/
       </div>
       <div class="hw-plates">
         <div class="shots hw-shots" aria-label="Examples from my charts">
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-1.png"><img alt="A 5-minute chart of a bear trend with a weak pullback to the EMA and Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-1.png" width="826" height="717"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.1</b> <span>Weak pullback to the EMA. L1, then L2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-2.png"><img alt="A 5-minute chart of a strong bear spike with Low 1 and Low 2 marked near the EMA" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-2.png" width="734" height="683"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.2</b> <span>Strong bear spike. L1, then L2 at the EMA.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-3.png"><img alt="A 5-minute chart of a bear trend with Low 1 and Low 2 marked after a breakout" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-3.png" width="835" height="691"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.3</b> <span>Bear trend after a breakout. L1, then L2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-4.png"><img alt="A 5-minute chart of a broad bear channel with Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-4.png" width="735" height="557"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 06.4</b> <span>Broad bear channel. L1, then L2 at the EMA.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-1.png"><img alt="A 5-minute chart of a bear trend with a weak pullback to the EMA and Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-1.png" width="826" height="717"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B1.1</b> <span>Weak pullback to the EMA. L1, then L2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-2.png"><img alt="A 5-minute chart of a strong bear spike with Low 1 and Low 2 marked near the EMA" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-2.png" width="734" height="683"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B1.2</b> <span>Strong bear spike. L1, then L2 at the EMA.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-3.png"><img alt="A 5-minute chart of a bear trend with Low 1 and Low 2 marked after a breakout" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-3.png" width="835" height="691"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B1.3</b> <span>Bear trend after a breakout. L1, then L2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/l2-4.png"><img alt="A 5-minute chart of a broad bear channel with Low 1 and Low 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/l2-4.png" width="735" height="557"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B1.4</b> <span>Broad bear channel. L1, then L2 at the EMA.</span></figcaption></figure>
         </div>
         <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
       </div>
@@ -321,14 +340,14 @@ permalink: /how-i-trade/
     <div class="hw-phead">
       <span class="hw-code" aria-hidden="true">FH2</span>
       <div class="hw-ptitle">
-        <p class="ar-no">§ 07</p>
+        <p class="ar-no">§ 03 · B2</p>
         <h2 id="fh2-title" class="ar-d2">Failed High 2 <span class="hw-tag hw-sell">FH2 · sell</span></h2>
         <p class="hw-sum">A sell in a bear trend. The bulls try twice to push price up, and fail twice.</p>
       </div>
     </div>
     <div class="hw-study">
       <figure class="hw-fig ar-plate">
-        <div class="ar-plate-bar"><span><b>Fig. 07</b> · Failed High 2, step by step</span><span>Drawing, not a real session</span></div>
+        <div class="ar-plate-bar"><span><b>Fig. B2</b> · Failed High 2, step by step</span><span>Drawing, not a real session</span></div>
         <svg class="hw-svg" viewBox="0 0 640 400" role="img" aria-label="Drawing, not a real session, of a Failed High 2 pattern: a bear trend, two attempts up that fail, and the trend continuing down.">
 <path class="hw-scale" d="M24 25V375M24 25H32M24 50H29M24 75H32M24 100H29M24 125H32M24 150H29M24 175H32M24 200H29M24 225H32M24 250H29M24 275H32M24 300H29M24 325H32M24 350H29M24 375H32"/>
 <g class="hw-st" data-s="1"><path class="hw-trend" d="M50 44L250 262"/></g>
@@ -370,10 +389,10 @@ permalink: /how-i-trade/
       </div>
       <div class="hw-plates">
         <div class="shots hw-shots" aria-label="Examples from my charts">
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-1.png"><img alt="A 5-minute chart of a bear trend under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-1.png" width="700" height="832"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.1</b> <span>Bear trend under the EMA. FH1, then FH2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-2.png"><img alt="A 5-minute chart of a strong bear reversal with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-2.png" width="598" height="680"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.2</b> <span>Strong bear reversal. FH1 fails, then FH2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-3.png"><img alt="A 5-minute chart of a strong bear breakout with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-3.png" width="627" height="705"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.3</b> <span>Strong bear breakout. FH1, then FH2.</span></figcaption></figure>
-          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-4.png"><img alt="A 5-minute chart of a tight bear channel under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-4.png" width="654" height="679"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate 07.4</b> <span>Tight bear channel under the EMA. FH1, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-1.png"><img alt="A 5-minute chart of a bear trend under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-1.png" width="700" height="832"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B2.1</b> <span>Bear trend under the EMA. FH1, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-2.png"><img alt="A 5-minute chart of a strong bear reversal with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-2.png" width="598" height="680"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B2.2</b> <span>Strong bear reversal. FH1 fails, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-3.png"><img alt="A 5-minute chart of a strong bear breakout with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-3.png" width="627" height="705"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B2.3</b> <span>Strong bear breakout. FH1, then FH2.</span></figcaption></figure>
+          <figure class="ar-plate"><a href="{{ site.baseurl }}/assets/setups/fh2-4.png"><img alt="A 5-minute chart of a tight bear channel under the EMA with Failed High 1 and Failed High 2 marked" loading="lazy" src="{{ site.baseurl }}/assets/setups/fh2-4.png" width="654" height="679"><span class="hw-enl" aria-hidden="true">Enlarge</span></a><figcaption><b>Plate B2.4</b> <span>Tight bear channel under the EMA. FH1, then FH2.</span></figcaption></figure>
         </div>
         <p class="ar-label hw-shots-note">Examples from my own charts. Select a chart to enlarge it.</p>
       </div>
@@ -381,6 +400,44 @@ permalink: /how-i-trade/
   </div>
 </section>
 </div>
+
+{%- assign tr = site.data.how.trade -%}
+{%- assign tp = nil -%}
+{%- for p in site.posts -%}{%- if p.path contains tr.entry -%}{%- assign tp = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if tp %}
+<section class="hw-trade ar-wrap" aria-labelledby="trade-title">
+  <div class="hw-trade-head">
+    <p class="ar-no">§ 04</p>
+    <h2 id="trade-title" class="ar-d2">One real trade</h2>
+  </div>
+  <figure class="hw-trade-fig">
+    <a class="hw-trade-crop" href="{{ site.baseurl }}{{ tr.image }}" style="aspect-ratio: {{ tr.crop.w }} / {{ tr.crop.h }}; --cx: {{ tr.crop.x }}; --cy: {{ tr.crop.y }}; --cw: {{ tr.crop.w }}; --ch: {{ tr.crop.h }}; --iw: {{ tr.width }}; --ih: {{ tr.height }};">
+      <img src="{{ site.baseurl }}{{ tr.image }}" alt="My 5-minute chart from Dec 17, cropped to the session: a strong bull spike from the open through the 12/11 and 12/14 high, a pullback that tested the level and held, my High 2 marked just above it, then a bull trend to the close." width="{{ tr.width }}" height="{{ tr.height }}" loading="lazy" decoding="async">
+    </a>
+    <figcaption class="ar-label"><span>{{ tp.date | date: '%b %-d' }} session · 5-min chart · {{ tp.market }}. Cropped to the session; the marks are my own.</span> <a href="{{ site.baseurl }}{{ tr.image }}">Open the full chart</a></figcaption>
+  </figure>
+  <div class="hw-trade-text">
+    <h3 class="hw-trade-t"><a href="{{ site.baseurl }}{{ tp.url }}">{{ tp.title }}</a></h3>
+    <p class="hw-trade-meta ar-label">{{ tp.date | date: '%A, %B %-d, %Y' }} · <a href="#h2">{{ tp.setup }}, atlas A1</a> · Process grade <b class="ar-grade">{{ tp.grade | replace: '-', '−' }}</b></p>
+    <dl class="hw-ledger">
+      {%- for row in tr.ledger %}
+      <div><dt>{{ row.label }}</dt><dd>{{ row.quote }}</dd></div>
+      {%- endfor %}
+      <div class="hw-ledger-take"><dt>Takeaway</dt><dd>{{ tp.takeaway }}</dd></div>
+    </dl>
+    <a class="ar-link hw-trade-more" href="{{ site.baseurl }}{{ tp.url }}">Read the {{ tp.date | date: '%b %-d' }} entry <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{%- endif %}
+
+<section class="hw-end ar-wrap" aria-label="Closing">
+  <p class="hw-end-q">The same loop every trading day, whether yesterday was green or red.</p>
+  <nav class="hw-next" aria-label="Keep reading">
+    <a href="{{ site.baseurl }}/learn/"><b>Learn</b><span>Read the context. Then the setup.</span></a>
+    <a href="{{ site.baseurl }}/journal/"><b>Journal</b><span>Every session written down: the plan, what happened, and a grade on process.</span></a>
+    <a href="{{ site.baseurl }}/community/"><b>Community</b><span>Free Discord · any market, any style</span></a>
+  </nav>
+</section>
 
 <script>
 /* Step-by-step drawings. Without this script every drawing shows complete. */

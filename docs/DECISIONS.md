@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-024 · How I Trade becomes the Method Atlas
+- **Date:** 2026-12-20 · **Decided by:** Awin (brief and structure; plan approved with the proposed fallbacks); layout by Claude · **Status:** active
+- **Decision:** The page follows six parts: opening statement, the daily loop (Prepare → Read → Execute → Review → Journal), five numbered rule plates, the 2×2 setup atlas, one real trade, closing and navigation. All existing content is kept word for word. New words are limited to labels (section names, grid references A1–B2, margin notes, ledger labels). "Read" reuses rules R2 and R3 because Awin supplied no line for it. The old lead is split: its first sentence opens the page and its second closes it. The real trade is Dec 17 (H2, grade A, not used elsewhere), shown with no added marks; every ledger line is quoted from the entry.
+- **Why:** the page should read as Awin's own manual and research record rather than a course. The plates point to where each rule shows on the site instead of illustrating it, so there is only one new drawing (rule 4) and no market-cycle picture beyond Learn's. The atlas keeps its open-in-place sheets because they already hold every setup without making the page long; the locator gives it an atlas's sense of place.
+- **Open:** Awin can replace the "Read" step's line and add a time for it at any point.
+
 ### D-023 · The hero chart becomes a featured plate
 - **Date:** 2026-12-20 · **Decided by:** Awin's feedback (chart too small, too much space above, wants a deliberate caption or frame, one well-placed cobalt accent); the design below by Claude · **Status:** active
 - **Decision:** The hero chart spans 7 of 12 columns and sits in one ink frame with a title strip below it: date, entry title and "My chart from that session" on the left, "Process grade" and the grade large in cobalt in a corner box on the right. The hero starts 48px under the header (was 80px). Only existing words are used.

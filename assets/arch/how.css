@@ -1,60 +1,77 @@
-/* How I Trade, Market Architecture. See docs/arch-theme.md
-   Hero with contents · § 01 the daily loop as a measured timeline · § 02 the rules as an oversized list ·
-   § 03 the setup matrix (cobalt environment) · § 04–07 the setups: bull side on paper, bear side on carbon.
+/* How I Trade: the Awin Trades Method Atlas. See docs/arch-theme.md
+   Opening with contents · § 01 my day, a five-step loop · § 02 the rules as five numbered plates ·
+   § 03 the setup atlas, a 2×2 matrix (the one carbon band) whose cells open each setup's sheet (A1–B2) ·
+   § 04 one real trade, Awin's chart with a ledger of his own words · closing line and three links.
    Each setup has a step-by-step candlestick drawing (script inline in the page; complete without it). */
 
 .is-how { --hw-long: var(--ar-long); --hw-short: var(--ar-short); }
 .is-how .hw-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .is-how [id] { scroll-margin-top: 24px; }
 
-/* hero: a very large title, contents to the right */
-.is-how .hw-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; padding-top: 64px; }
+/* opening: a very large title, contents to the right */
+.is-how .hw-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; padding-top: 48px; }
 .is-how .hw-hero-no { grid-column: 1 / -1; margin: 0 0 20px; }
 .is-how .hw-h1 { grid-column: 1 / 9; font-size: clamp(64px, 10.4vw, 168px); line-height: .86; font-weight: 800; letter-spacing: -0.035em; font-variation-settings: "wdth" 112; }
 .is-how .hw-hero-lead { grid-column: 1 / 7; margin: 40px 0 0; }
 .is-how .hw-toc { grid-column: 9 / -1; grid-row: 2 / 4; align-self: end; }
 .is-how .hw-toc .ar-label { margin: 0 0 8px; }
 .is-how .hw-toc ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ar-ink); }
-.is-how .hw-toc a { display: flex; align-items: baseline; gap: 16px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--ar-line); text-decoration: none; font-weight: 600; }
+.is-how .hw-toc li { border-bottom: 1px solid var(--ar-line); }
+.is-how .hw-toc li > a { display: flex; align-items: baseline; gap: 16px; min-height: 44px; padding: 10px 0; text-decoration: none; font-weight: 600; }
 .is-how .hw-toc a:hover { color: var(--ar-cobalt); }
 .is-how .hw-toc .ar-no { width: 44px; flex: none; }
-.is-how .hw-hero-rule { grid-column: 1 / -1; margin-top: 64px; }
+.is-how .hw-toc-sub { display: flex; gap: 4px 16px; margin: -6px 0 0 60px; padding-bottom: 10px; font-family: var(--ar-mono); font-size: 13px; }
+.is-how .hw-toc-sub a { display: inline-block; padding: 4px 0; min-width: 24px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.is-how .hw-hero-rule { grid-column: 1 / -1; margin-top: 56px; }
 
-/* § 01 my day: a measured timeline across the trading day */
-.is-how .hw-day { padding-top: 120px; padding-bottom: 152px; }
-.is-how .hw-day-head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 56px; }
+/* § 01 my day: five steps across ten columns, and the way back */
+.is-how { --hw-loop-w: calc((100% + 32px) * 10 / 12 - 32px); }
+.is-how .hw-day { padding-top: 96px; padding-bottom: 96px; }
+.is-how .hw-day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin-bottom: 48px; }
 .is-how .hw-day-head .ar-no { margin: 0; }
-.is-how .hw-day-dim { margin: 0 0 28px; width: calc(75% + 8px); }
-.is-how .hw-loop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: hw; }
-.is-how .hw-loop li { position: relative; padding: 76px 32px 0 0; counter-increment: hw; }
-.is-how .hw-loop li::before { content: ""; position: absolute; left: 0; right: 0; top: 44px; height: 2px; background: var(--ar-ink); }
-.is-how .hw-loop li:last-child::before { right: 50%; }
-.is-how .hw-loop li::after { content: ""; position: absolute; left: 0; top: 37px; width: 16px; height: 16px; border: 2px solid var(--ar-cobalt); border-radius: 50%; background: var(--ar-paper); }
-.is-how .hw-loop li:first-child::after { background: var(--ar-cobalt); }
-.is-how .hw-loop-t { position: absolute; left: 0; top: 0; font-family: var(--ar-mono); font-size: 14px; color: var(--ar-ink); font-weight: 500; }
-.is-how .hw-loop b { display: block; font-size: clamp(30px, 3vw, 44px); line-height: 1; font-weight: 800; letter-spacing: -0.015em; font-variation-settings: "wdth" 114; }
-.is-how .hw-loop b::before { content: "0" counter(hw); display: block; margin-bottom: 14px; font-family: var(--ar-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ar-muted); }
-.is-how .hw-loop p { margin: 14px 0 0; max-width: 26ch; font-size: 16px; color: var(--ar-body); }
-/* the return path: from Journal back to Plan */
-.is-how .hw-loop-back { position: relative; width: calc(75% + 8px); height: 40px; margin: 36px 0 0 8px; border: 1px dashed var(--ar-muted); border-top: 0; text-align: center; }
+.is-how .hw-day-path { margin: 0 0 0 auto; }
+.is-how .hw-day-dim { margin: 0 0 28px; width: calc(var(--hw-loop-w) * .8 + 8px); }
+.is-how .hw-loop { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: var(--hw-loop-w); margin: 0; padding: 0; list-style: none; counter-reset: hw; }
+.is-how .hw-loop li { position: relative; padding: 76px 24px 0 0; counter-increment: hw; }
+.is-how .hw-loop li::before { content: ""; position: absolute; left: 0; right: 0; top: 44px; height: 1px; background: var(--ar-ink); }
+.is-how .hw-loop li:last-child::before { display: none; }
+.is-how .hw-loop li::after { content: ""; position: absolute; left: 0; top: 38px; width: 13px; height: 13px; border: 1px solid var(--ar-ink); border-radius: 50%; background: var(--ar-paper); }
+.is-how .hw-loop li:first-child::after { background: var(--ar-ink); }
+.is-how .hw-loop-t { position: absolute; left: 0; top: 0; font-family: var(--ar-mono); font-size: 13px; color: var(--ar-ink); }
+.is-how .hw-loop b { display: block; font-size: clamp(24px, 2.3vw, 34px); line-height: 1; font-weight: 800; letter-spacing: -0.015em; font-variation-settings: "wdth" 112; }
+.is-how .hw-loop b::before { content: "0" counter(hw); display: block; margin-bottom: 12px; font-family: var(--ar-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--ar-muted); }
+.is-how .hw-loop p { margin: 12px 0 0; max-width: 24ch; font-size: 15.5px; color: var(--ar-body); }
+/* the return path: from Journal back to Prepare */
+.is-how .hw-loop-back { position: relative; width: calc(var(--hw-loop-w) * .8 + 1px); height: 32px; margin: 32px 0 0 6px; border: 1px dashed var(--ar-muted); border-top: 0; text-align: center; }
 .is-how .hw-loop-back::before { content: ""; position: absolute; left: -5px; top: -2px; border: 5px solid transparent; border-bottom: 8px solid var(--ar-muted); border-top: 0; }
-.is-how .hw-loop-back span { position: relative; top: 30px; padding: 0 12px; background: var(--ar-paper); font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
+.is-how .hw-loop-back span { position: relative; top: 23px; padding: 0 12px; background: var(--ar-paper); font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
 
-/* § 02 the rules: an oversized numbered list */
-.is-how .hw-rules-sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; padding-bottom: 152px; }
-.is-how .hw-rules-head { grid-column: 1 / 5; align-self: start; position: sticky; top: 32px; }
+/* § 02 the rules: five numbered plates, each with a margin note pointing to where the rule shows */
+.is-how .hw-rules-sec { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; padding-bottom: 96px; }
+.is-how .hw-rules-head { grid-column: 1 / 4; align-self: start; }
 .is-how .hw-rules-head .ar-no { margin: 0 0 12px; }
 .is-how .hw-rules-head .ar-small { margin: 16px 0 0; }
-.is-how .hw-rules { grid-column: 5 / -1; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ar-ink); }
-.is-how .hw-rules li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 30px 0 32px; border-top: 1px solid var(--ar-ink); }
-.is-how .hw-rules li:first-child { border-top-width: 2px; }
-.is-how .hw-r { font-family: var(--ar-mono); font-size: 16px; font-weight: 500; color: var(--ar-muted); padding-top: .5em; }
-.is-how .hw-rt b { display: block; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: "wdth" 112; color: var(--ar-ink); }
-.is-how .hw-rt > span { display: block; margin-top: 12px; font-size: 18px; color: var(--ar-body); max-width: 46ch; }
+.is-how .hw-rules { grid-column: 4 / -1; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ar-ink); }
+.is-how .hw-rules li { display: grid; grid-template-columns: 96px minmax(0, 1fr) minmax(180px, 30%); gap: 0 32px; align-items: start; padding: 28px 0 30px; border-top: 1px solid var(--ar-line); }
+.is-how .hw-rules li:first-child { border-top: 2px solid var(--ar-ink); }
+.is-how .hw-pn { font-size: 88px; line-height: .8; font-weight: 800; letter-spacing: -0.04em; font-variation-settings: "wdth" 62; color: var(--ar-ink); }
+.is-how .hw-r { display: block; margin-bottom: 10px; font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
+.is-how .hw-rt b { display: block; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; font-variation-settings: "wdth" 112; color: var(--ar-ink); }
+.is-how .hw-rt > span:last-child { display: block; margin-top: 10px; font-size: 17px; color: var(--ar-body); max-width: 40ch; }
+.is-how .hw-rx { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid var(--ar-line); color: var(--ar-muted); line-height: 1.5; }
+.is-how .hw-rx a { color: var(--ar-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.is-how .hw-rx a:hover { color: var(--ar-cobalt); }
+.is-how .hw-range { margin-top: 12px; }
+.is-how .hw-range svg { display: block; width: 100%; height: auto; }
+.is-how .hw-range .hw-c path, .is-how .hw-range .hw-c rect { stroke: var(--ar-ink); stroke-width: 1.3; }
+.is-how .hw-range .hw-up rect { fill: var(--ar-paper); }
+.is-how .hw-range .hw-dn rect { fill: var(--ar-ink); }
+.is-how .hw-range-edge { fill: none; stroke: var(--ar-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+.is-how .hw-range figcaption { margin-top: 6px; }
 
 /* § 03 four setups: the matrix, in the cobalt environment */
-.is-how .hw-mx-sec { padding: 112px 0 128px; }
-.is-how .hw-mx-head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 56px; }
+.is-how .hw-mx-sec { padding: 96px 0; }
+.is-how .hw-mx-head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 48px; }
 .is-how .hw-mx-head .ar-no { margin: 0; }
 .is-how .hw-mx { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .is-how .hw-mx thead td { width: 140px; }
@@ -66,6 +83,10 @@
 .is-how .hw-mx .hw-fc-front { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 280px; padding: 24px 28px 26px; color: var(--ar-on-dark); text-decoration: none; transition: background .25s, color .25s; }
 .is-how .hw-mx .hw-fc-front b { font-size: clamp(64px, 8.6vw, 140px); line-height: .84; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: "wdth" 118; }
 .is-how .hw-mx-name { margin-top: auto; padding-top: 24px; font-family: var(--ar-mono); font-size: 13px; }
+/* atlas grid references: rows A (bull) and B (bear), columns 1 (pullback) and 2 (failed counter-trend) */
+.is-how .hw-mx-rk { display: block; margin-bottom: 6px; font-family: var(--ar-mono); font-size: 12px; font-style: normal; font-weight: 400; letter-spacing: 0; color: var(--ar-muted-dark); font-variation-settings: normal; }
+.is-how .hw-mx tbody th .hw-mx-rk { margin: 8px 0 0; }
+.is-how .hw-mx-ref { margin-right: 6px; padding: 1px 5px; border: 1px solid currentColor; }
 .is-how .hw-mx-sk { position: absolute; right: 24px; bottom: 22px; width: 42%; max-width: 220px; height: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .9; }
 .is-how .hw-mx .hw-fc-front:hover { background: var(--ar-surface); color: var(--ar-cobalt); }
 .is-how .hw-mx .hw-fc-front:focus-visible { outline: 3px solid var(--ar-on-dark); outline-offset: -8px; }
@@ -92,6 +113,11 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-fc-flip { font: inherit; font-family: var(--ar-mono); font-size: 14px; color: inherit; background: none; border: 1px solid currentColor; padding: 10px 16px; min-height: 44px; cursor: pointer; transition: background .2s, color .2s; }
 .is-how .hw-fc-flip:hover { background: var(--ar-cobalt); border-color: var(--ar-cobalt); color: var(--ar-on-dark); }
 .is-how .hw-fc-flip:focus-visible { outline: 3px solid var(--ar-cobalt); outline-offset: 2px; }
+/* the atlas locator in an open sheet: where this setup sits, and a way to the other three */
+.is-how .hw-loc { display: grid; grid-template-columns: repeat(2, 44px); gap: 2px; margin-left: auto; font-family: var(--ar-mono); font-size: 11px; }
+.is-how .hw-loc a { display: grid; place-items: center; min-height: 24px; border: 1px solid currentColor; color: inherit; text-decoration: none; opacity: .6; }
+.is-how .hw-loc a:hover { opacity: 1; color: var(--ar-cobalt); }
+.is-how .hw-loc a[aria-current] { opacity: 1; background: var(--ar-cobalt); border-color: var(--ar-cobalt); color: var(--ar-on-dark); }
 .is-how .hw-fc-body { padding: 0 40px 56px; }
 .is-how .hw-fc-body .hw-play { padding: 40px 0 0; }
 .is-how .hw-fc-body .ar-wrap { max-width: none; padding-left: 0; padding-right: 0; }
@@ -103,7 +129,7 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-mx.is-open tbody td:not(.is-chosen), .is-how .hw-mx.is-open thead, .is-how .hw-mx.is-open tbody th { opacity: 0; visibility: hidden; }
 .is-how .hw-mx.is-solo thead, .is-how .hw-mx.is-solo tbody th, .is-how .hw-mx.is-solo tbody tr:not(.has-chosen), .is-how .hw-mx.is-solo tbody td:not(.is-chosen) { display: none; }
 .is-how .hw-mx.is-solo .hw-fc-hint { display: none; }
-.is-how .hw-mx-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: 56px; }
+.is-how .hw-mx-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
 .is-how .hw-mx-note { grid-column: 1 / 7; margin: 0; font-size: 19px; line-height: 1.55; }
 .is-how .hw-legend { grid-column: 8 / -1; }
 .is-how .hw-legend .ar-label { margin: 0 0 12px; }
@@ -235,6 +261,39 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
 .is-how .hw-side--bear .hw-live span { color: var(--ar-cobalt-on-dark); }
 .is-how .hw-side--bear .hw-shots .ar-plate { border-color: var(--ar-surface); }
 
+/* § 04 one real trade: Awin's own chart, cropped to the session and printed onto the paper, beside his words */
+.is-how .hw-trade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; padding-top: 96px; }
+.is-how .hw-trade-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 24px; margin-bottom: 48px; }
+.is-how .hw-trade-head .ar-no { margin: 0; }
+.is-how .hw-trade-fig { grid-column: 1 / 8; margin: 0; }
+.is-how .hw-trade-crop { position: relative; display: block; overflow: hidden; border: 1px solid var(--ar-ink); background: var(--ar-paper); cursor: zoom-in; }
+.is-how .hw-trade-crop img { position: absolute; max-width: none; width: calc(var(--iw) / var(--cw) * 100%); height: auto;
+  left: calc(var(--cx) / var(--cw) * -100%); top: calc(var(--cy) / var(--ch) * -100%); filter: brightness(1.226); mix-blend-mode: multiply; }
+.is-how .hw-trade-fig figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 12px; }
+.is-how .hw-trade-fig figcaption a { color: var(--ar-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.is-how .hw-trade-text { grid-column: 8 / -1; }
+.is-how .hw-trade-t { margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; font-weight: 750; letter-spacing: -0.01em; font-variation-settings: "wdth" 106; }
+.is-how .hw-trade-t a { color: var(--ar-ink); text-decoration: none; }
+.is-how .hw-trade-t a:hover { color: var(--ar-cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.is-how .hw-trade-meta { margin: 12px 0 0; }
+.is-how .hw-trade-meta a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.is-how .hw-trade-meta .ar-grade { font-family: var(--ar-sans); font-size: 17px; }
+.is-how .hw-ledger { margin: 24px 0 0; border-top: 2px solid var(--ar-ink); }
+.is-how .hw-ledger div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--ar-line); }
+.is-how .hw-ledger dt { padding-top: 3px; font-family: var(--ar-mono); font-size: 12px; color: var(--ar-muted); }
+.is-how .hw-ledger dd { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--ar-body); }
+.is-how .hw-ledger-take dd { font-weight: 650; color: var(--ar-ink); }
+.is-how .hw-trade-more { margin-top: 12px; }
+
+/* closing: the page's own line, then three ways on */
+.is-how .hw-end { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; padding-top: 128px; padding-bottom: 96px; }
+.is-how .hw-end-q { grid-column: 1 / 9; margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.12; font-weight: 750; letter-spacing: -0.02em; font-variation-settings: "wdth" 108; color: var(--ar-ink); }
+.is-how .hw-next { grid-column: 1 / 9; margin-top: 48px; border-top: 1px solid var(--ar-ink); }
+.is-how .hw-next a { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--ar-line); text-decoration: none; color: var(--ar-ink); }
+.is-how .hw-next b { font-size: 20px; font-weight: 700; }
+.is-how .hw-next span { color: var(--ar-body); }
+.is-how .hw-next a:hover b { color: var(--ar-cobalt); }
+
 @media (min-width: 961px) {
   /* the sequence list sits beside the drawing, so the caption is for screen readers only */
   .is-how .hw-live { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -246,8 +305,12 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
   .is-how .hw-toc { grid-column: 1 / -1; grid-row: auto; margin-top: 48px; }
   .is-how .hw-toc ol { columns: 2; column-gap: 32px; }
   .is-how .hw-toc li { break-inside: avoid; }
-  .is-how .hw-rules-head { grid-column: 1 / -1; position: static; }
+  .is-how { --hw-loop-w: 100%; }
+  .is-how .hw-rules-head { grid-column: 1 / -1; }
   .is-how .hw-rules { grid-column: 1 / -1; }
+  .is-how .hw-trade-fig, .is-how .hw-trade-text { grid-column: 1 / -1; }
+  .is-how .hw-trade-text { margin-top: 48px; }
+  .is-how .hw-end-q, .is-how .hw-next { grid-column: 1 / -1; }
   .is-how .hw-study, .is-how .hw-ev { grid-template-columns: minmax(0, 1fr); }
   .is-how .hw-fig, .is-how .hw-seq, .is-how .hw-why, .is-how .hw-plates,
   .is-how .hw-play--b .hw-fig, .is-how .hw-play--b .hw-seq, .is-how .hw-play--b .hw-why, .is-how .hw-play--b .hw-plates { grid-column: 1; grid-row: auto; }
@@ -268,8 +331,7 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
   .is-how .hw-day-dim, .is-how .hw-loop-back { display: none; }
   .is-how .hw-loop { grid-template-columns: minmax(0, 1fr); }
   .is-how .hw-loop li { padding: 0 0 36px 40px; }
-  .is-how .hw-loop li::before { left: 7px; right: auto; top: 8px; bottom: -8px; width: 2px; height: auto; }
-  .is-how .hw-loop li:last-child::before { display: none; }
+  .is-how .hw-loop li::before { left: 6px; right: auto; top: 8px; bottom: -8px; width: 1px; height: auto; }
   .is-how .hw-loop li:last-child { padding-bottom: 0; }
   .is-how .hw-loop li::after { top: 2px; }
   .is-how .hw-loop-t { position: static; display: block; margin-bottom: 10px; }
@@ -277,12 +339,20 @@ html.ar-motion .is-how .hw-fc-on .hw-fc-front, html.ar-motion .is-how .hw-fc-on 
   .is-how .hw-loop p { max-width: none; margin-top: 8px; }
 
   .is-how .hw-rules-sec { gap: 24px; padding-bottom: 80px; }
-  .is-how .hw-rules li { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; padding: 22px 0 24px; }
-  .is-how .hw-r { font-size: 14px; padding-top: .45em; }
-  .is-how .hw-rt b { font-size: 28px; }
-  .is-how .hw-rt > span { font-size: 16.5px; }
+  .is-how .hw-rules li { grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; padding: 22px 0 24px; }
+  .is-how .hw-pn { font-size: 56px; }
+  .is-how .hw-rx { grid-column: 2; margin-top: 16px; }
+  .is-how .hw-rt b { font-size: 26px; }
+  .is-how .hw-rt > span:last-child { font-size: 16.5px; }
+  .is-how .hw-day-path { margin-left: 0; flex-basis: 100%; }
+  .is-how .hw-trade { padding-top: 64px; }
+  .is-how .hw-trade-head { margin-bottom: 32px; }
+  .is-how .hw-trade-crop { margin: 0 calc(var(--ar-pad) * -1); border-inline: 0; }
+  .is-how .hw-ledger div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .is-how .hw-end { padding-top: 88px; padding-bottom: 64px; }
+  .is-how .hw-next a { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 
-  .is-how .hw-mx-sec { padding: 64px 0 72px; }
+  .is-how .hw-mx-sec { padding: 64px 0; }
   .is-how .hw-mx-head { margin-bottom: 32px; }
   .is-how .hw-mx thead td { width: 36px; }
   .is-how .hw-mx thead th { padding: 0 8px 12px 0; font-size: 15px; }

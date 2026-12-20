@@ -17,7 +17,7 @@ What is true about the site right now. Update this after every change.
 | Journal, month calendar | `/journal/` | `journal/index.html` | Quiet Discovery | Aligned with the shared design (D-018); same calendar and list |
 | Journal, one entry | `/journal/YYYY/MM/DD/title/` | `_layouts/post.html` | Quiet Discovery | Aligned (D-018); same layout, week strip, pager and pinned chart |
 | Learn | `/learn/` | `learn/index.html` | Quiet Discovery | Fig. 1 is a conceptual diagram with no signals; palette moved over (D-019) |
-| How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Quiet Discovery | Palette moved over (D-019); drawings show the pattern only, no signal or trade marks (D-020) |
+| How I Trade | `/how-i-trade/` | `how-i-trade/index.html` | Quiet Discovery | Redesigned as the Method Atlas (D-024); drawings show the pattern only (D-020) |
 | Community | `/community/` | `community/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 | About | `/about/` | `about/index.html` | Quiet Discovery | Palette moved over (D-019); content unchanged |
 
@@ -57,6 +57,18 @@ A market-cycle diagram drawn from `_data/market_cycle.yml`: 27 candles (open, hi
 - **Entry page:** week strip (the current day in cobalt), title row with the day number, title, date line and the cobalt process grade, the chart with "Open the full chart", the entry text, "Takeaway for tomorrow", and the pager (previous day, the month, next day). From 1100px wide the chart stays pinned on the left while the text scrolls. The footer sheet names the day ("Journal · Dec 17, 2026").
 - Charts on entry pages show the whole TradingView image, as before; only the homepage hero crops it.
 - Link previews (chart image, takeaway) and every old address work as before.
+
+## How I Trade: the Method Atlas (D-024)
+
+Top to bottom:
+1. **Opening.** "Sheet 03 · The Awin Trades Method Atlas", the headline "How I trade", the first sentence of the old lead ("Five rules and four setups on the 5-minute ES chart."), and contents (§ 01–04, with H2 · FL2 · L2 · FH2 under § 03).
+2. **§ 01 My day.** Five steps across ten columns: Prepare (was Plan; same text and time), Read (no time; text from rules R2 and R3), Execute, Review, Journal, and the dashed way back to the plan.
+3. **§ 02 The rules.** Five numbered plates: a large numeral, R1–R5 with the same titles and sentences, and a margin note pointing to where the rule shows (the atlas, Learn's Fig. 1, the real trade, "every chart on this page is a 5-minute chart"). Rule 4 has the page's one new drawing: sideways, overlapping bars, labelled "Conceptual drawing, not a real session", no marks.
+4. **§ 03 Four setups.** The dark 2×2 atlas, with grid references (rows A bull, B bear; columns 1 pullback, 2 failed counter-trend), so H2 is A1, FL2 A2, L2 B1, FH2 B2. A square opens that setup's full sheet in place, as before; each open sheet has a small 2×2 locator to jump to the other three. Sheets are numbered "§ 03 · A1", "Fig. A1", "Plate A1.1" and so on. Legend and the Al Brooks line unchanged.
+5. **§ 04 One real trade.** Awin's Dec 17 chart (High 2, grade A), cropped to the session and printed onto the paper; nothing is added to it ("the marks are my own"). Beside it: the title, date, setup (linking to A1), the cobalt grade, and a ledger of his own words from the entry (Context, The setup, Against it, Management) plus the entry's takeaway, and a link to the entry. Quotes live in `_data/how.yml`; a test checks them against the entry.
+6. **Closing.** After a 128px pause: the second sentence of the old lead ("The same loop every trading day, whether yesterday was green or red.") and a ruled list to Learn, Journal and Community, using their existing descriptions.
+
+Spacing follows Home's scale (96px between sections, 48px inside, 12px to captions, one 128px pause). Page height 5,213px at 1440 wide with the atlas closed.
 
 ## How I Trade drawings
 

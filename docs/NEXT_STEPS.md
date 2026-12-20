@@ -14,6 +14,7 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 ## Done recently
 
+- [x] **How I Trade as the Method Atlas** (D-024). On the branch; needs a pull request and merge to go live. Awin may want to supply his own line (and time) for the "Read" step.
 - [x] **Hero as a featured plate** (D-023). Bigger chart, less space above, a framed title strip, the grade as the one cobalt accent. On the branch; needs a pull request and merge to go live.
 - [x] **How I Trade drawings** (D-020). Pattern only; signal, entry and stop marks and the BUY/SELL stamps removed.
 - [x] **Page transitions** (D-021). Slow cross-fade between pages; off with reduced motion.

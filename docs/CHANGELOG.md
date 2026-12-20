@@ -4,6 +4,14 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · How I Trade as the Method Atlas
+- `how-i-trade/index.html`: new opening (atlas title, split lead, contents with setup links); five-step loop; rules as numbered plates with margin notes and a conceptual SVG for rule 4; atlas grid references and a locator in each sheet's bar; sheet, figure and plate numbers to A1–B2; new § 04 trade anatomy (from `_data/how.yml` and the Dec 17 post) and closing.
+- `_data/how.yml` (new): Dec 17 entry, crop and ledger quotes.
+- `assets/arch/how.css`: opening, loop, plates, atlas references, locator, trade and closing styles; section spacing on Home's 96/48/12 scale; loop dots ink instead of cobalt.
+- `assets/arch.js`: locator links switch sheets even when their hash is already in the address bar.
+- `tests/test_pages.py`: loop steps, plate numbers, the conceptual label on the rule 4 drawing, the locator, and a new test that the trade ledger quotes the entry word for word.
+- `docs/CURRENT_STATE.md`, `DECISIONS.md` (D-024), `NEXT_STEPS.md`, `arch-theme.md` updated.
+
 ## 2026-12-20 · Hero chart as a featured plate
 - `index.html`: hero caption split into a caption line (`.hm-latest-s`) and a grade box (`.hm-latest-g`, "Process grade" plus the grade). Same words; the test's "Latest entry · Fri, Dec 18, 2026" line unchanged.
 - `assets/arch/home.css`: hero top padding 80px → `--hm-s3` (48px); intro and title block columns 1–4, chart 6–12; `.hm-latest` gets a 1px ink border and the crop loses its outline; figcaption is a two-column strip with a top rule, the grade box ruled off on the left, grade 48px (36px on phones); title 22px. Title-block rows 13px padding (9px at ≤960px). Phone: no frame, grade as a row under the caption. Meet Awin date row gap 18px → 10px.

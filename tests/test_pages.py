@@ -170,8 +170,15 @@ def test_home_follows_the_newest_entry(tmp_path):
 def test_how_keeps_every_setup(site):
     doc = page(site, "/awintrades/how-i-trade/")
     assert doc.h1.get_text(strip=True) == "How I trade"
-    assert len(doc.select(".hw-loop li")) == 4
-    assert len(doc.select(".hw-rules li")) == 5
+    # the daily loop: Prepare, Read, Execute, Review, Journal
+    assert [li.b.get_text() for li in doc.select(".hw-loop li")] == ["Prepare", "Read", "Execute", "Review", "Journal"]
+    rules = doc.select(".hw-rules li")
+    assert [li.select_one(".hw-pn").get_text() for li in rules] == ["1", "2", "3", "4", "5"]
+    # the one drawing among the rules is labelled conceptual, and carries no trade marks
+    rng = doc.select_one(".hw-rules .hw-range")
+    assert rng.select_one("svg")["aria-label"].startswith("Conceptual drawing, not a real session")
+    assert "Conceptual drawing, not a real session" in rng.figcaption.get_text()
+    assert not rng.select("text")
     for k in ("h2", "fl2", "l2", "fh2"):
         sec = doc.select_one(f"section.hw-play#{k}")
         assert sec, k
@@ -194,6 +201,27 @@ def test_how_keeps_every_setup(site):
     assert grid == ["#h2", "#fl2", "#l2", "#fh2"]
     assert doc.select_one("dialog#zoom")
     assert "Al Brooks" in doc.get_text()
+    # each open sheet carries the atlas locator, with its own setup marked
+    for k in ("h2", "fl2", "l2", "fh2"):
+        loc = doc.select_one(f'.hw-fc-back#fc-{k} .hw-loc')
+        assert [x["href"] for x in loc.select("a")] == ["#h2", "#fl2", "#l2", "#fh2"], k
+        assert loc.select_one("a[aria-current]")["href"] == f"#{k}", k
+
+
+def test_how_real_trade_is_awins_own_words(site):
+    data = yaml.safe_load((REPO / "_data/how.yml").read_text())["trade"]
+    doc = page(site, "/awintrades/how-i-trade/")
+    sec = doc.select_one("section.hw-trade")
+    text = _entry_text(site, data["entry"])
+    rows = sec.select(".hw-ledger div")
+    for row, want in zip(rows, data["ledger"]):
+        assert _norm(want["quote"]) in text, want["label"]
+        assert _norm(row.dd.get_text()) == _norm(want["quote"])
+    # the takeaway row is the entry's own takeaway
+    assert _norm(rows[-1].dd.get_text()) in text
+    assert sec.select_one(".hw-trade-crop img")["src"] == "/awintrades" + data["image"]
+    assert sec.select_one("a.hw-trade-more")["href"] == "/awintrades/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/"
+    assert sec.select_one(".ar-grade").get_text() == "A"
 
 
 @pytest.mark.parametrize("url,words", [

@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Pull request opened
+- Opened pull request #9 from `claude/compassionate-gauss-l8qu18` into `main`. `docs/CURRENT_STATE.md` and `docs/NEXT_STEPS.md` note it. No site changes.
+
 ## 2026-12-20 · How I Trade drawings cleaned; page transitions
 - `how-i-trade/index.html`: removed from the four drawings every `hw-mark` (including `hw-mark-sig`), `hw-entry`, `hw-stop` and `hw-other` element and the H1/H2/L1/L2/FL1/FL2/FH1/FH2, "Entry …" and "Stop …" labels (36 lines). Removed the four `hw-mx-dir` BUY/SELL stamps from the setup grid. Each drawing's `aria-label` now describes the pattern only. Written text, headings, legend, screenshots and the stepper script unchanged.
 - `assets/arch/how.css`: removed the now unused `hw-mark`, `hw-mark-sig`, `hw-entry`, `hw-stop`, `hw-other` and `hw-mx-dir` rules.

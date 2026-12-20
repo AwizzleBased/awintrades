@@ -10,7 +10,7 @@ What to do next, in order. Update this after every change: tick or remove what i
 
 - [ ] **Dec 14 trade study marks (D-015).** Confirm the three marks sit on the right bars. If not, give the corrections; the positions are in `_data/home.yml` under `study.marks`.
 - [ ] **Monthly reflection.** Optional: one line in Awin's own words per month for `_data/home.yml` → `reflections`. Leave it empty if not wanted.
-- [ ] **Merge.** The Dec 20 work is on branch `claude/compassionate-gauss-l8qu18` and not live. Awin decides when to open a pull request and merge.
+- [ ] **Merge.** The Dec 20 work is on branch `claude/compassionate-gauss-l8qu18` and not live. Pull request #9 is open (https://github.com/AwizzleBased/awintrades/pull/9); Awin reviews and merges it to make the work live.
 
 ## Done recently
 

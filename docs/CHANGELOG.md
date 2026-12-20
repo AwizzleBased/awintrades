@@ -4,6 +4,9 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Design brief confirmed
+- `docs/CURRENT_STATE.md`, `docs/DECISIONS.md` (D-003): noted that Awin confirmed `DESIGN_BRIEF.md`. No site changes.
+
 ## 2026-12-20 · Shared project memory in `/docs`
 - Added `docs/README.md`, `DESIGN_BRIEF.md`, `CURRENT_STATE.md`, `DECISIONS.md`, `NEXT_STEPS.md` and `CHANGELOG.md`.
 - Removed `docs/PROJECT_BRIEF.md`; its content moved into the files above.

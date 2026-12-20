@@ -72,6 +72,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ### D-003 · "Quiet Discovery" direction
 - **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Confirmed:** Awin confirmed `DESIGN_BRIEF.md` as the record of this direction on 2026-12-20.
 - **Decision:** Evolve the site (not a redesign from scratch) toward a light, airy, minimal, cool, organic, quietly interactive look inspired by Oregon and Japan. Paper `#F7F7F5`, carbon `#101114`, electric cobalt `#2945E8`. Full brief: `DESIGN_BRIEF.md`.
 
 ### D-002 · "Market Architecture" theme for Home, Learn, How I Trade, Community, About

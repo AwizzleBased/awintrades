@@ -5,6 +5,7 @@ What is true about the site right now. Update this after every change.
 - **Last updated:** 2026-12-20, by Claude Code
 - **Working branch:** `claude/compassionate-gauss-l8qu18` (pushed, not merged into the main branch, no pull request yet)
 - **Live site:** still shows the main branch, so none of the Dec 20 work is live yet.
+- **Design brief:** `DESIGN_BRIEF.md` confirmed by Awin as a faithful record of his direction (2026-12-20).
 
 ---
 

@@ -4,6 +4,13 @@ Technical changes, newest first. One entry per change: date, what changed, the f
 
 ---
 
+## 2026-12-20 · Home as an entrance
+- `index.html`: Meet Awin keeps its first paragraph; the study drops its takeaway block; the archive section (graph, cards, month summary), the setup quadrant, the closing quote, the routine list and the "Keep exploring" links are removed; new § 04 "The record" (session count line, tick row, Journal link, setups teaser) and § 05 Discord invitation; the archive script is removed.
+- `assets/arch/home.css`: archive, quadrant, closing-quote, routine and index styles removed; record, tick and teaser styles added; the invitation no longer has its own top margin.
+- `_data/home.yml`: unused `closing` and `reflections` removed.
+- `tests/test_pages.py`: archive, grade-graph and quadrant tests replaced by `test_home_is_an_entrance`; the closing-quote check removed.
+- `docs/DESIGN_BRIEF.md` section 7 rewritten at Awin's request; `CURRENT_STATE.md`, `DECISIONS.md` (D-025, D-006 superseded), `NEXT_STEPS.md`, `arch-theme.md` updated.
+
 ## 2026-12-20 · How I Trade as the Method Atlas
 - `how-i-trade/index.html`: new opening (atlas title, split lead, contents with setup links); five-step loop; rules as numbered plates with margin notes and a conceptual SVG for rule 4; atlas grid references and a locator in each sheet's bar; sheet, figure and plate numbers to A1–B2; new § 04 trade anatomy (from `_data/how.yml` and the Dec 17 post) and closing.
 - `_data/how.yml` (new): Dec 17 entry, crop and ledger quotes.

@@ -9,6 +9,12 @@ When adding a decision: give it the next number, put it at the top, and if it re
 
 ---
 
+### D-025 · The homepage is an entrance, not a sitemap
+- **Date:** 2026-12-20 · **Decided by:** Awin (the new role, sequence, what to keep and what to cut; the brief's section 7 rewritten at his request); details by Claude, approved as proposed · **Status:** active
+- **Decision:** Home keeps the hero, a shorter Meet Awin (first paragraph, the Dec 9 line, "Read my story"), the Dec 14 study (chart, marks and notes, the lesson line, a link; the takeaway block is gone), a new § 04 "The record" ("27 sessions documented · Process graded, not P&L." with one small tick per session, filled traded and hollow sat out, and a Journal link, beside the teaser "Four setups. One repeatable process." with H2 · FL2 · L2 · FH2 linking into How I Trade), and § 05, the Discord invitation (heading, the existing sentence about plan, live notes and recap, the join button). Removed: the dark archive with its grade graph, cards and month summary; the setup quadrant and drawings; the closing quote; the three-step routine list; the "Keep exploring" links.
+- **Why:** Home had started to duplicate the Journal, Learn, How I Trade, About and Community pages. The page is now 3,583px tall at 1440 wide (was 6,237px).
+- **Replaces:** D-006 (homepage blueprint). D-017's closing quote is gone too; the closing is now the invitation alone.
+
 ### D-024 · How I Trade becomes the Method Atlas
 - **Date:** 2026-12-20 · **Decided by:** Awin (brief and structure; plan approved with the proposed fallbacks); layout by Claude · **Status:** active
 - **Decision:** The page follows six parts: opening statement, the daily loop (Prepare → Read → Execute → Review → Journal), five numbered rule plates, the 2×2 setup atlas, one real trade, closing and navigation. All existing content is kept word for word. New words are limited to labels (section names, grid references A1–B2, margin notes, ledger labels). "Read" reuses rules R2 and R3 because Awin supplied no line for it. The old lead is split: its first sentence opens the page and its second closes it. The real trade is Dec 17 (H2, grade A, not used elsewhere), shown with no added marks; every ledger line is quoted from the entry.
@@ -105,7 +111,7 @@ When adding a decision: give it the next number, put it at the top, and if it re
 - **Decision:** Every quote on the homepage is chosen in `_data/home.yml` and copied word for word from the entry it names; a test enforces it.
 
 ### D-006 · Homepage blueprint
-- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** active
+- **Date:** 2026-12-20 · **Decided by:** Awin · **Status:** superseded by D-025
 - **Decision:** Hero, Meet Awin, featured trade study, living archive, setup atlas (H2, FL2, L2, FH2 in four quadrants), closing with a Discord invitation. The hero visual is now governed by D-011.
 
 ### D-005 · Cobalt is selective

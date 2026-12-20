@@ -88,8 +88,6 @@ def test_home_quotes_are_awins_own_words(site):
     assert _norm(st["insight"]) in text
     for m in st["marks"]:
         assert _norm(m["quote"]) in text, m["n"]
-    about = _norm(page(site, "/awintrades/about/").get_text(" ", strip=True))
-    assert _norm(data["closing"]) in about
 
 
 def test_home_trade_study(site):
@@ -107,33 +105,26 @@ def test_home_trade_study(site):
     assert "Process grade" in st.get_text() and "A−" in st.select_one(".hm-st-meta").get_text()
 
 
-def test_home_archive_month(site):
+def test_home_is_an_entrance(site):
     doc = page(site, "/awintrades/")
-    month = doc.select_one("section.hm-archive aside.hm-month")
-    text = month.get_text(" ", strip=True)
-    assert "December 2026" in text and "13 sessions written, 1 sat out." in text
-    assert "Lowest grade this month · Dec 4 · D" in text
-    links = [a["href"] for a in month.select("a")]
-    assert "/awintrades/journal/#2026-12" in links and "/awintrades/journal/" in links
-
-
-def test_home_setups_and_community(site):
-    doc = page(site, "/awintrades/")
-    cards = doc.select(".hm-qs a")
-    assert [a["href"] for a in cards] == [
+    # a small progress signal, not a second dashboard: one tick per session, traded or sat out
+    pulse = doc.select_one("section.hm-pulse")
+    assert _norm(pulse.h2.get_text(" ", strip=True)) == "27 sessions documented · Process graded, not P&L."
+    assert len(pulse.select(".hm-ticks li")) == 27
+    assert len(pulse.select(".hm-ticks li.is-sat")) == 7
+    assert pulse.select_one('a[href="/awintrades/journal/"]')
+    # the setups get a teaser that links into How I Trade, not the atlas
+    tease = pulse.select_one(".hm-tease")
+    assert "Four setups. One repeatable process." in tease.get_text()
+    assert [a["href"] for a in tease.select(".hm-tease-codes a")] == [
         f"/awintrades/how-i-trade/#{k}" for k in ("h2", "fl2", "l2", "fh2")
     ]
-    atlas = doc.select_one(".hm-atlas-sec")
-    assert "Drawings of each pattern, not real sessions." in atlas.get_text()
-    # the drawings show the pattern only: no entry arrows, entry lines or leg labels
-    for sk in atlas.select("svg.hm-sk"):
-        assert not sk.select("text, .hm-sig, .hm-entry"), sk
     join = doc.select_one(".hm-close a.st-btn")
     assert join["href"] == "https://discord.gg/bBXFQ883wz"
-    assert [a["href"] for a in doc.select("nav.hm-index a")] == [
-        "/awintrades/journal/", "/awintrades/learn/", "/awintrades/how-i-trade/", "/awintrades/about/"
-    ]
-
+    # what belongs on the deeper pages stays there
+    assert not doc.select(".hm-archive, .hm-graph, .hm-atlas-sec, .hm-day, nav.hm-index, .hm-thought")
+    assert [s.select_one(".hm-no").get_text() for s in doc.select("main section")[1:]] == [
+        "§ 02 · Meet Awin", "§ 03 · A difficult day, studied", "§ 04 · The record", "§ 05 · Discord"]
 
 def test_home_hero_follows_the_newest_chart(site_without_dec18):
     fig = page(site_without_dec18, "/awintrades/").select_one("figure.hm-latest")
@@ -163,8 +154,7 @@ def test_home_follows_the_newest_entry(tmp_path):
     # the newest entry has no chart: the hero keeps the newest chart and says it is from the journal
     hero = doc.select_one("figure.hm-latest")
     assert "From the journal" in hero.figcaption.get_text() and "zz-no-chart-day" not in str(hero)
-    on = doc.select_one(".hm-cards .hm-card.is-on")
-    assert "No chart day" in on.get_text()
+    assert len(doc.select(".hm-ticks li")) == 28
 
 
 def test_how_keeps_every_setup(site):
@@ -233,17 +223,3 @@ def test_words_kept(site, url, words):
     text = page(site, url).get_text(" ", strip=True)
     for w in words:
         assert w in text, w
-
-
-def test_home_grade_graph_uses_every_post(site):
-    doc = page(site, "/awintrades/")
-    posts = sorted((site.parent / "src" / "_posts").glob("*.md")) if (site.parent / "src").exists() else []
-    pts = doc.select(".hm-graph .hm-pts .hm-pt")
-    cards = doc.select(".hm-cards .hm-card")
-    assert len(pts) == len(cards) >= 27
-    if posts:
-        assert len(pts) == len(posts)
-    text = doc.select_one(".hm-graph").find_parent("section").get_text(" ", strip=True)
-    assert "says nothing about profit" in text
-    sat = [p for p in pts if "sat out" in p.get("aria-label", "").lower()]
-    assert len(sat) == 7

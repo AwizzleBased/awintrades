@@ -7,8 +7,8 @@ title: "Awin Trades"
 description: "Awin Trades: a trading journal, kept in public, and a free Discord community. ES futures, price action, with the trend. Education only, not financial advice."
 ---
 {%- comment -%}
-Home, "Quiet Discovery". Styles: assets/arch/home.css. Choices (featured study, excerpt, closing line): _data/home.yml.
-Sections: arrival, meet Awin, a trade study, the archive (carbon), the four setups, the closing invitation.
+Home, "Quiet Discovery": an entrance, not a sitemap (D-025). Styles: assets/arch/home.css. Choices (featured study, excerpt): _data/home.yml.
+Sections: arrival, meet Awin, one journal story, a small progress signal with the setups teaser, the Discord invitation.
 Everything else is built from the posts; nothing about a session is hard-coded.
 {%- endcomment -%}
 {%- assign hd = site.data.home -%}
@@ -60,7 +60,6 @@ Everything else is built from the posts; nothing about a session is hard-coded.
   <h2 id="hm-meet-h" class="hm-no">§ 02 · Meet Awin</h2>
   <div class="hm-meet-text" data-reveal>
     <p>I’ve spent years studying and practicing price action. Now I’m documenting what happens when that practice has to hold up in live markets.</p>
-    <p>I write down the plan, the decision, the emotion and the lesson—especially when the result makes things difficult to see clearly.</p>
   </div>
   <p class="hm-meet-more"><a class="ar-link" href="{{ site.baseurl }}/about/">Read my story →</a></p>
   {%- if ex %}
@@ -107,11 +106,6 @@ Everything else is built from the posts; nothing about a session is hard-coded.
   <div class="hm-st-end">
     <blockquote class="hm-st-insight" cite="{{ site.url }}{{ site.baseurl }}{{ sp.url }}"><p>{{ st.insight }}</p></blockquote>
     <div class="hm-st-take">
-      {%- if sp.takeaway %}
-      <p class="ar-label">Takeaway for tomorrow</p>
-      <p class="hm-st-q">{{ sp.takeaway }}</p>
-      <p class="ar-label">— Awin</p>
-      {%- endif %}
       <p class="ar-acts"><a class="ar-btn" href="{{ site.baseurl }}{{ sp.url }}">Read the {{ sp.date | date: '%b %-d' }} entry →</a></p>
     </div>
   </div>
@@ -120,213 +114,33 @@ Everything else is built from the posts; nothing about a session is hard-coded.
 
 {%- assign sessions = site.posts | reverse -%}
 {%- assign n = sessions | size -%}
-{%- if n > 0 %}
 {%- assign traded = sessions | where: 'status', 'traded' | size -%}
 {%- assign satout = sessions | where: 'status', 'sat out' | size -%}
-<section class="hm-archive ar-env-carbon" aria-labelledby="graph-title">
-  <div class="ar-wrap">
-    <div class="hm-gh">
-      <p class="hm-no">§ 04 · The archive</p>
-      <h2 id="graph-title" class="hm-gh-h">Every session, graded on process</h2>
-      <p class="hm-gh-p">Each mark is one session, oldest on the left. The grade scores my process: how well I followed my rules. It says nothing about profit.</p>
-      <ul class="hm-legend ar-label" aria-label="Key">
-        <li><span class="hm-key is-traded" aria-hidden="true"></span>Traded · {{ traded }}</li>
-        <li><span class="hm-key is-sat" aria-hidden="true"></span>Sat out · {{ satout }}</li>
-      </ul>
-    </div>
-
-    <div class="hm-graph" style="--n:{{ n }}">
-      <div class="hm-scroll" tabindex="-1">
-        <div class="hm-plot-wrap">
-          <ol class="hm-axis" aria-hidden="true">
-            {%- assign levels = "A+,A,A−,B+,B,B−,C+,C,C−,D+,D,D−" | split: "," -%}
-            {%- for l in levels %}<li style="--k:{{ forloop.index0 }}">{{ l }}</li>{% endfor %}
-          </ol>
-          <div class="hm-plot">
-            {%- capture pts -%}
-            {%- for p in sessions -%}
-              {%- assign g = p.grade | default: '' | replace: '−', '-' | strip | upcase -%}
-              {%- assign gl = g | slice: 0 -%}
-              {%- assign gm = g | slice: 1 -%}
-              {%- case gl -%}{%- when 'A' -%}{%- assign r = 12 -%}{%- when 'B' -%}{%- assign r = 9 -%}{%- when 'C' -%}{%- assign r = 6 -%}{%- when 'D' -%}{%- assign r = 3 -%}{%- else -%}{%- assign r = 2 -%}{%- endcase -%}
-              {%- if gm == '+' -%}{%- assign r = r | plus: 1 -%}{%- elsif gm == '-' -%}{%- assign r = r | minus: 1 -%}{%- endif -%}
-              {%- if r < 2 -%}{%- assign r = 2 -%}{%- endif -%}
-              {%- assign x = forloop.index0 | times: 10 | plus: 5 -%}
-              {%- assign y = 13 | minus: r | times: 10 -%}
-              {{ x }},{{ y }} {% endfor -%}
-            {%- endcapture %}
-            <svg class="hm-line ar-draw" viewBox="0 0 {{ n | times: 10 }} 110" preserveAspectRatio="none" aria-hidden="true"><polyline class="ar-ink-line" points="{{ pts | strip }}"/></svg>
-            <ol class="hm-pts" aria-label="Sessions, oldest first">
-            {%- for p in sessions -%}
-              {%- assign g = p.grade | default: '' | replace: '−', '-' | strip | upcase -%}
-              {%- assign gl = g | slice: 0 -%}
-              {%- assign gm = g | slice: 1 -%}
-              {%- case gl -%}{%- when 'A' -%}{%- assign r = 12 -%}{%- when 'B' -%}{%- assign r = 9 -%}{%- when 'C' -%}{%- assign r = 6 -%}{%- when 'D' -%}{%- assign r = 3 -%}{%- else -%}{%- assign r = 2 -%}{%- endcase -%}
-              {%- if gm == '+' -%}{%- assign r = r | plus: 1 -%}{%- elsif gm == '-' -%}{%- assign r = r | minus: 1 -%}{%- endif -%}
-              {%- if r < 2 -%}{%- assign r = 2 -%}{%- endif -%}
-              {%- assign gshow = p.grade | default: 'No grade' | replace: '-', '−' -%}
-              {%- assign d = p.date | date: '%Y-%m-%d' -%}
-              {%- assign mon = p.date | date: '%b' -%}
-              <li style="--i:{{ forloop.index0 }};--r:{{ r }}"{% if p.status == 'sat out' %} class="is-sat"{% endif %}>
-                <a class="hm-pt" href="#s-{{ d }}" data-i="{{ forloop.index0 }}" aria-controls="s-{{ d }}" aria-label="{{ p.date | date: '%A, %B %-d' }}: process grade {{ gshow }}, {% if p.status == 'sat out' %}sat out{% else %}traded{% endif %}{% if p.setup %}, {{ p.setup }}{% endif %}"{% if forloop.last %} aria-current="true"{% endif %}><span class="hm-dot"></span></a>
-                <span class="hm-x ar-mono" aria-hidden="true">{% if mon != prevmon %}<b>{{ mon }}</b>{% endif %}{{ p.date | date: '%-d' }}</span>
-              </li>
-              {%- assign prevmon = mon -%}
-            {%- endfor %}
-            </ol>
-          </div>
-        </div>
-      </div>
-      <div class="ar-dim hm-dim"><span>{{ n }} sessions · {{ sessions.first.date | date: '%b %-d' }} to {{ sessions.last.date | date: '%b %-d, %Y' }}</span></div>
-      <p class="hm-hint ar-label">Select a mark to read the session. Arrow keys move between sessions.</p>
-    </div>
-
-    <div class="hm-arc-low">
-      <div class="hm-cards" aria-live="polite">
-      {%- for p in sessions reversed %}
-        {%- assign d = p.date | date: '%Y-%m-%d' %}
-        <article class="hm-card{% if forloop.first %} is-on{% endif %}" id="s-{{ d }}" aria-labelledby="t-{{ d }}">
-          <p class="hm-card-g ar-grade" aria-hidden="true">{{ p.grade | default: '–' | replace: '-', '−' }}</p>
-          <div class="hm-card-b">
-            <p class="ar-label"><span class="hm-card-d">{{ p.date | date: '%A, %B %-d' }}</span> · Process grade {{ p.grade | default: 'none' | replace: '-', '−' }} · {% if p.status == 'sat out' %}Sat out{% else %}Traded{% endif %}{% if p.setup %} · {{ p.setup }}{% endif %}</p>
-            <h3 id="t-{{ d }}" class="hm-card-h">{{ p.title }}</h3>
-            {%- if p.takeaway %}<p class="hm-card-q">{{ p.takeaway }}</p>{% endif %}
-            <a class="ar-link" href="{{ site.baseurl }}{{ p.url }}">Read the {{ p.date | date: '%b %-d' }} entry →</a>
-          </div>
-        </article>
-      {%- endfor %}
-      </div>
-
-      {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
-      {%- assign mo = months.first -%}
-      {%- assign mfirst = mo.items | last -%}
-      {%- assign msat = 0 -%}{%- assign ca = 0 -%}{%- assign cb = 0 -%}{%- assign cc = 0 -%}{%- assign cd = 0 -%}
-      {%- assign hard = nil -%}{%- assign hr = 99 -%}
-      {%- for p in mo.items -%}
-        {%- if p.status == 'sat out' -%}{%- assign msat = msat | plus: 1 -%}{%- endif -%}
-        {%- assign g = p.grade | default: '' | replace: '−', '-' | strip | upcase -%}
-        {%- assign gl = g | slice: 0 -%}{%- assign gm = g | slice: 1 -%}
-        {%- case gl -%}{%- when 'A' -%}{%- assign r = 12 -%}{%- assign ca = ca | plus: 1 -%}{%- when 'B' -%}{%- assign r = 9 -%}{%- assign cb = cb | plus: 1 -%}{%- when 'C' -%}{%- assign r = 6 -%}{%- assign cc = cc | plus: 1 -%}{%- when 'D' -%}{%- assign r = 3 -%}{%- assign cd = cd | plus: 1 -%}{%- else -%}{%- assign r = 2 -%}{%- endcase -%}
-        {%- if gm == '+' -%}{%- assign r = r | plus: 1 -%}{%- elsif gm == '-' -%}{%- assign r = r | minus: 1 -%}{%- endif -%}
-        {%- if gl != '' and r < hr -%}{%- assign hr = r -%}{%- assign hard = p -%}{%- endif -%}
-      {%- endfor -%}
-      {%- assign refl = hd.reflections[mo.name] %}
-      <aside class="hm-month" aria-labelledby="hm-month-h">
-        <h3 id="hm-month-h" class="hm-month-h">{{ mfirst.date | date: '%B %Y' }}</h3>
-        <p class="hm-month-sum">{{ mo.items.size }} sessions written, {{ msat }} sat out.</p>
-        <ul class="hm-spread" aria-label="Process grades in {{ mfirst.date | date: '%B' }}">
-          {%- if ca > 0 %}<li><b>A</b><span class="hm-ticks" style="--c:{{ ca }}" aria-hidden="true"></span><span>{{ ca }}</span></li>{% endif %}
-          {%- if cb > 0 %}<li><b>B</b><span class="hm-ticks" style="--c:{{ cb }}" aria-hidden="true"></span><span>{{ cb }}</span></li>{% endif %}
-          {%- if cc > 0 %}<li><b>C</b><span class="hm-ticks" style="--c:{{ cc }}" aria-hidden="true"></span><span>{{ cc }}</span></li>{% endif %}
-          {%- if cd > 0 %}<li><b>D</b><span class="hm-ticks" style="--c:{{ cd }}" aria-hidden="true"></span><span>{{ cd }}</span></li>{% endif %}
-        </ul>
-        {%- if refl %}
-        <div class="hm-refl"><p class="ar-label">Month reflection</p><p class="hm-refl-q">{{ refl }}</p></div>
-        {%- endif %}
-        {%- if hard %}
-        <div class="hm-hard">
-          <p class="ar-label">Lowest grade this month · {{ hard.date | date: '%b %-d' }} · {{ hard.grade | replace: '-', '−' }}</p>
-          <p class="hm-hard-t"><a href="{{ site.baseurl }}{{ hard.url }}">{{ hard.title }}</a></p>
-          {%- if hard.takeaway %}<p class="hm-hard-q">{{ hard.takeaway }}</p>{% endif %}
-        </div>
-        {%- endif %}
-        <p class="hm-month-links"><a class="ar-link" href="{{ site.baseurl }}/journal/#{{ mo.name }}">Open the {{ mfirst.date | date: '%B' }} calendar →</a> <a class="ar-link" href="{{ site.baseurl }}/journal/">See the whole journal →</a></p>
-      </aside>
-    </div>
+<section class="hm-pulse ar-wrap" aria-labelledby="pulse-title">
+  <p class="hm-no">§ 04 · The record</p>
+  <div class="hm-pulse-main">
+    <h2 id="pulse-title" class="hm-pulse-h"><span>{{ n }} sessions documented</span><span class="hm-pulse-sep"> · </span><span>Process graded, not P&amp;L.</span></h2>
+    <ol class="hm-ticks" aria-hidden="true">
+      {%- for p in sessions %}<li class="{% if p.status == 'traded' %}is-traded{% else %}is-sat{% endif %}"></li>{% endfor -%}
+    </ol>
+    <p class="hm-pulse-k ar-label"><span><i class="hm-tick is-traded" aria-hidden="true"></i>Traded · {{ traded }}</span><span><i class="hm-tick is-sat" aria-hidden="true"></i>Sat out · {{ satout }}</span><span>Oldest on the left</span></p>
+    <p class="hm-pulse-more"><a class="ar-link" href="{{ site.baseurl }}/journal/">Open the journal →</a></p>
   </div>
-</section>
-{%- endif %}
-
-<section class="hm-atlas-sec ar-wrap" aria-labelledby="setups-title">
-  <div class="hm-ah">
-    <p class="hm-no">§ 05 · The method</p>
-    <h2 id="setups-title" class="hm-ah-h">The four setups I trade</h2>
-    <p class="hm-ah-link"><a class="ar-link" href="{{ site.baseurl }}/how-i-trade/">See how I trade them →</a></p>
-  </div>
-  <div class="hm-atlas">
-    <p class="hm-ax hm-ax-c1" aria-hidden="true"><b>Pullback</b><span>The trend resumes</span></p>
-    <p class="hm-ax hm-ax-c2" aria-hidden="true"><b>Failed counter-trend</b><span>The other side fails</span></p>
-    <p class="hm-ax hm-ax-r1" aria-hidden="true"><b>Bull</b><span>↑</span></p>
-    <p class="hm-ax hm-ax-r2" aria-hidden="true"><b>Bear</b><span>↓</span></p>
-    <ul class="hm-qs">
-      <li class="hm-q">
-        <a href="{{ site.baseurl }}/how-i-trade/#h2">
-          <span class="hm-q-code" aria-hidden="true">H2</span>
-          <span class="hm-q-n">High 2 <span class="hm-q-dir">· buy</span></span>
-          <span class="hm-vh">Bull trend, pullback.</span>
-          <span class="hm-q-p">A weak two-legged pullback in a bull trend ends, and the trend resumes.</span>
-          <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
-            <path class="hm-ema" d="M10 118 L210 46"/>
-            <path class="ar-ink-line" pathLength="1" d="M10 112 L44 84 L56 92 L96 40 L112 64 L122 54 L138 74 L206 12"/>
-          </svg>
-        </a>
-      </li>
-      <li class="hm-q">
-        <a href="{{ site.baseurl }}/how-i-trade/#fl2">
-          <span class="hm-q-code" aria-hidden="true">FL2</span>
-          <span class="hm-q-n">Failed Low 2 <span class="hm-q-dir">· buy</span></span>
-          <span class="hm-vh">Bull trend, failed counter-trend.</span>
-          <span class="hm-q-p">The bears try twice to reverse the bull trend, and fail twice.</span>
-          <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
-            <path class="ar-ink-line" pathLength="1" d="M10 116 L80 58 L92 72 L106 52 L122 64 L132 50 L206 10"/>
-          </svg>
-        </a>
-      </li>
-      <li class="hm-q">
-        <a href="{{ site.baseurl }}/how-i-trade/#l2">
-          <span class="hm-q-code" aria-hidden="true">L2</span>
-          <span class="hm-q-n">Low 2 <span class="hm-q-dir">· sell</span></span>
-          <span class="hm-vh">Bear trend, pullback.</span>
-          <span class="hm-q-p">A weak two-legged rally in a bear trend ends, and the trend resumes down.</span>
-          <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
-            <path class="hm-ema" d="M10 12 L210 84"/>
-            <path class="ar-ink-line" pathLength="1" d="M10 18 L44 46 L56 38 L96 90 L112 66 L122 76 L138 56 L206 118"/>
-          </svg>
-        </a>
-      </li>
-      <li class="hm-q">
-        <a href="{{ site.baseurl }}/how-i-trade/#fh2">
-          <span class="hm-q-code" aria-hidden="true">FH2</span>
-          <span class="hm-q-n">Failed High 2 <span class="hm-q-dir">· sell</span></span>
-          <span class="hm-vh">Bear trend, failed counter-trend.</span>
-          <span class="hm-q-p">The bulls try twice to push price up in a bear trend, and fail twice.</span>
-          <svg class="hm-sk ar-draw" viewBox="0 0 220 130" aria-hidden="true">
-            <path class="ar-ink-line" pathLength="1" d="M10 14 L80 72 L92 58 L106 78 L122 66 L132 80 L206 120"/>
-          </svg>
-        </a>
-      </li>
-    </ul>
-    <p class="hm-atlas-note ar-label">Drawings of each pattern, not real sessions.</p>
+  <div class="hm-tease">
+    <h3 class="hm-tease-h">Four setups. One repeatable process.</h3>
+    <p class="hm-tease-codes"><a href="{{ site.baseurl }}/how-i-trade/#h2">H2</a><a href="{{ site.baseurl }}/how-i-trade/#fl2">FL2</a><a href="{{ site.baseurl }}/how-i-trade/#l2">L2</a><a href="{{ site.baseurl }}/how-i-trade/#fh2">FH2</a></p>
+    <p class="hm-pulse-more"><a class="ar-link" href="{{ site.baseurl }}/how-i-trade/">How I trade →</a></p>
   </div>
 </section>
 
-<section class="hm-close" aria-labelledby="comm-title">
-  <div class="ar-wrap">
-    <figure class="hm-thought" data-reveal>
-      <blockquote><p>{{ hd.closing }}</p></blockquote>
-      <figcaption class="ar-label">— Awin</figcaption>
-    </figure>
-
-    <div class="hm-invite">
-      <div class="hm-inv-text">
-        <p class="hm-no">§ 06 · Discord</p>
-        <h2 id="comm-title" class="hm-inv-h">Trade alongside me on Discord</h2>
-        <p class="hm-inv-p">Every trading day I post my ES plan before the open, short notes while the session plays out, and a recap after, graded on process, not the result. It's free.</p>
-        <p class="ar-acts"><a class="st-btn ar-btn" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord →</a><a class="ar-link" href="{{ site.baseurl }}/community/">See how a day runs →</a></p>
-      </div>
-      <ol class="hm-day" aria-label="What I post each trading day">
-        <li><span class="hm-day-t ar-mono">By 7:15 AM PT</span><b>Daily plan</b><span>Key levels, the context, and an if/then for both sides.</span></li>
-        <li><span class="hm-day-t ar-mono">During the session</span><b>Live notes</b><span>Short notes in a thread under the plan.</span></li>
-        <li><span class="hm-day-t ar-mono">After</span><b>Recap</b><span>Every trade graded on process, not the result.</span></li>
-      </ol>
+<section class="hm-close ar-wrap" aria-labelledby="comm-title">
+  <div class="hm-invite">
+    <div class="hm-inv-text">
+      <p class="hm-no">§ 05 · Discord</p>
+      <h2 id="comm-title" class="hm-inv-h">Trade alongside me on Discord</h2>
+      <p class="hm-inv-p">Every trading day I post my ES plan before the open, short notes while the session plays out, and a recap after, graded on process, not the result. It's free.</p>
+      <p class="ar-acts"><a class="st-btn ar-btn" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord →</a><a class="ar-link" href="{{ site.baseurl }}/community/">See how a day runs →</a></p>
     </div>
-
-    <nav class="hm-index" aria-label="Keep exploring">
-      <a href="{{ site.baseurl }}/journal/"><b>Journal</b><span>Every session written down: the plan, what happened, and a grade on process.</span></a>
-      <a href="{{ site.baseurl }}/learn/"><b>Learn</b><span>Read the context. Then the setup.</span></a>
-      <a href="{{ site.baseurl }}/how-i-trade/"><b>How I Trade</b><span>Five rules and four setups on the 5-minute ES chart.</span></a>
-      <a href="{{ site.baseurl }}/about/"><b>About</b><span>From practice to live.</span></a>
-    </nav>
   </div>
 </section>
 
@@ -365,41 +179,5 @@ Everything else is built from the posts; nothing about a session is hard-coded.
     pick('2');
   }
 
-  /* The archive: select a session on the graph to read it. */
-  var g = document.querySelector('.hm-graph');
-  if (!g) return;
-  var pts = Array.prototype.slice.call(g.querySelectorAll('.hm-pt'));
-  var cards = document.querySelector('.hm-cards');
-  var sc = g.querySelector('.hm-scroll');
-  if (!pts.length || !cards) return;
-  var cur = pts.length - 1;
-  function sel(i, focus) {
-    i = Math.max(0, Math.min(pts.length - 1, i));
-    pts.forEach(function (p, k) {
-      p.tabIndex = k === i ? 0 : -1;
-      if (k === i) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
-    });
-    var id = pts[i].getAttribute('href').slice(1);
-    Array.prototype.forEach.call(cards.children, function (c) { c.classList.toggle('is-on', c.id === id); });
-    cur = i;
-    if (focus) {
-      pts[i].focus({ preventScroll: true });
-      var li = pts[i].parentNode, l = li.offsetLeft, w = li.offsetWidth;
-      if (l < sc.scrollLeft + 20 || l + w > sc.scrollLeft + sc.clientWidth - 20) sc.scrollLeft = l - sc.clientWidth / 2;
-    }
-  }
-  pts.forEach(function (p, k) {
-    p.addEventListener('click', function (e) { e.preventDefault(); sel(k, true); });
-    p.addEventListener('focus', function () { if (cur !== k) sel(k, false); });
-    p.addEventListener('keydown', function (e) {
-      var to = { ArrowLeft: cur - 1, ArrowDown: cur - 1, ArrowRight: cur + 1, ArrowUp: cur + 1, Home: 0, End: pts.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault(); sel(to, true);
-    });
-  });
-  var h = location.hash.slice(1), start = pts.length - 1;
-  pts.forEach(function (p, k) { if (p.getAttribute('href') === '#' + h) start = k; });
-  sel(start, false);
-  sc.scrollLeft = sc.scrollWidth;
 })();
 </script>

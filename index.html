@@ -2,170 +2,33 @@
 layout: arch
 nav: home
 quiet: true
-sheet: "Home"
-title: "Awin Trades"
-description: "Awin Trades: a trading journal, kept in public, and a free Discord community. ES futures, price action, with the trend. Education only, not financial advice."
+sheet: Home
+title: Awin Trades
+description: A personal trading journal documenting price action, execution and reflection.
 ---
-{%- comment -%}
-Home, "Quiet Discovery": an entrance, not a sitemap (D-025). Styles: assets/arch/home.css. Choices (featured study, excerpt): _data/home.yml.
-Sections: arrival, meet Awin, one journal story, the setups teaser, the Discord invitation.
-Everything else is built from the posts; nothing about a session is hard-coded.
-{%- endcomment -%}
-{%- assign hd = site.data.home -%}
-{%- assign total = site.posts | size -%}
-{%- assign oldest = site.posts | last -%}
-{%- assign latest = site.posts.first -%}
-
-{%- comment -%} The hero shows the newest entry that has a chart (never the featured study's), cropped to the plot. {%- endcomment -%}
-{%- assign hero = nil -%}
-{%- for p in site.posts -%}
-  {%- if p.path contains hd.study.entry -%}{%- continue -%}{%- endif -%}
-  {%- if p.content contains 'assets/journal/' -%}{%- assign hero = p -%}{%- break -%}{%- endif -%}
-{%- endfor -%}
-<section class="hm-arrive" aria-labelledby="hm-h1">
-  <div class="ar-wrap hm-arrive-in">
-    <h1 id="hm-h1" class="hm-h1">A trading journal, kept in public.</h1>
-    <p class="hm-intro">I'm Awin, a price action trader in California. I trade ES futures with the trend, and write down every session: the plan, what happened, and a grade on how well I followed my rules.</p>
-    <dl class="hm-tb" aria-label="About this journal">
-      <div class="hm-tb-name"><dt>Kept by</dt><dd>Awin</dd></div>
-      <div><dt>Based in</dt><dd>California</dd></div>
-      <div><dt>Market</dt><dd>ES futures</dd></div>
-      <div><dt>Chart</dt><dd>5-minute</dd></div>
-      <div><dt>Format</dt><dd>Public trading journal</dd></div>
-      {%- if total > 0 %}
-      <div><dt>Written</dt><dd>{{ total }} sessions since {{ oldest.date | date: '%b %-d, %Y' }}</dd></div>
-      {%- endif %}
-    </dl>
-    {%- if hero %}
-    {%- assign hparts = hero.content | split: 'assets/journal/' -%}
-    {%- assign hshot = hparts[1] | split: '"' | first | split: ')' | first -%}
-    {%- assign hfirst = hero.content | split: '</p>' | first -%}
-    {%- assign halt = hfirst | split: 'alt="' | last | split: '"' | first %}
-    <figure class="hm-latest">
-      <div class="hm-latest-crop"><img src="{{ site.baseurl }}/assets/journal/{{ hshot }}" alt="{{ halt }}" width="1835" height="1045" decoding="async" fetchpriority="high"></div>
-      <figcaption>
-        <span class="hm-latest-k ar-label">{% if hero == latest %}Latest entry{% else %}From the journal{% endif %} · {{ hero.date | date: '%a, %b %-d, %Y' }}</span>
-        <a class="hm-latest-t" href="{{ site.baseurl }}{{ hero.url }}">{{ hero.title }}</a>
-        <span class="hm-latest-s ar-label">My chart from that session</span>
-        <span class="hm-latest-g"><span class="ar-label">Process grade</span> <b class="ar-grade">{{ hero.grade | replace: '-', '−' }}</b></span>
-      </figcaption>
-    </figure>
-    {%- endif %}
+{% assign featured = nil %}
+{% for p in site.posts %}
+  {% if p.content contains 'assets/journal/' %}
+    {% assign featured = p %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<section class="home-intro ar-wrap" aria-labelledby="home-title">
+  <div class="home-copy">
+    <p class="home-kicker">Independent trading journal · California</p>
+    <h1 id="home-title">A trading journal,<br>kept in public.</h1>
+    <p class="home-description">I'm Awin, a price action trader. I document my ES futures sessions, the decisions I make, and what I learn along the way.</p>
+    <a class="home-cta" href="{{ site.baseurl }}/journal/">Explore the journal <span aria-hidden="true">↗</span></a>
   </div>
-</section>
-
-{%- assign ex = nil -%}
-{%- for p in site.posts -%}{%- if p.path contains hd.excerpt.entry -%}{%- assign ex = p -%}{%- break -%}{%- endif -%}{%- endfor %}
-<section class="hm-meet ar-wrap" aria-labelledby="hm-meet-h">
-  <h2 id="hm-meet-h" class="hm-no">§ 02 · Meet Awin</h2>
-  <div class="hm-meet-text" data-reveal>
-    <p>I’ve spent years studying and practicing price action. Now I’m documenting what happens when that practice has to hold up in live markets.</p>
-  </div>
-  <p class="hm-meet-more"><a class="ar-link" href="{{ site.baseurl }}/about/">Read my story →</a></p>
-  {%- if ex %}
-  <figure class="hm-excerpt" data-reveal style="--d:2">
-    <p class="hm-ex-when ar-label"><span>From the journal</span><span>{{ ex.date | date: '%A, %B %-d' }}</span><span>Process grade {{ ex.grade | replace: '-', '−' }}</span></p>
-    <blockquote cite="{{ site.url }}{{ site.baseurl }}{{ ex.url }}"><p>{{ hd.excerpt.quote }}</p></blockquote>
-    <figcaption><a class="ar-link" href="{{ site.baseurl }}{{ ex.url }}">Read the {{ ex.date | date: '%b %-d' }} entry →</a></figcaption>
+  {% if featured %}
+  {% assign parts = featured.content | split: 'assets/journal/' %}
+  {% assign shot = parts[1] | split: '"' | first | split: ')' | first %}
+  <figure class="home-feature">
+    <a class="home-chart" href="{{ site.baseurl }}{{ featured.url }}"><img src="{{ site.baseurl }}/assets/journal/{{ shot }}" alt="Trading chart from {{ featured.date | date: '%B %-d, %Y' }}" decoding="async" fetchpriority="high"></a>
+    <figcaption>
+      <p class="home-kicker">From the journal · {{ featured.date | date: '%b %-d, %Y' }}</p>
+      <a class="home-entry" href="{{ site.baseurl }}{{ featured.url }}">{{ featured.title }} <span aria-hidden="true">↗</span></a>
+    </figcaption>
   </figure>
-  {%- endif %}
+  {% endif %}
 </section>
-
-{%- assign st = hd.study -%}
-{%- assign sp = nil -%}
-{%- for p in site.posts -%}{%- if p.path contains st.entry -%}{%- assign sp = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
-{%- if sp %}
-{%- assign first = sp.content | split: '</p>' | first -%}
-{%- assign alt = first | split: 'alt="' | last | split: '"' | first %}
-<section class="hm-study ar-wrap" aria-labelledby="hm-study-h" data-study>
-  <div class="hm-st-head">
-    <p class="hm-no">§ 03 · A difficult day, studied</p>
-    <h2 id="hm-study-h" class="hm-st-title"><a href="{{ site.baseurl }}{{ sp.url }}">{{ sp.title }}</a></h2>
-    <p class="hm-st-meta ar-label">{{ sp.date | date: '%A, %B %-d, %Y' }} · {{ sp.market | default: 'ES Futures' }}{% if sp.setup %} · {{ sp.setup }}{% endif %} · Process grade <b class="ar-grade">{{ sp.grade | replace: '-', '−' }}</b></p>
-  </div>
-  <figure class="hm-st-fig">
-    <div class="hm-crop" style="--iw:{{ st.width }};--ih:{{ st.height }};--cx:{{ st.crop.x }};--cy:{{ st.crop.y }};--cw:{{ st.crop.w }};--ch:{{ st.crop.h }}">
-      <div class="hm-canvas">
-        <img src="{{ site.baseurl }}{{ st.image }}" alt="{{ alt }}" width="{{ st.width }}" height="{{ st.height }}" loading="lazy" decoding="async">
-        <svg class="hm-loop ar-draw" viewBox="0 0 {{ st.width }} {{ st.height }}" aria-hidden="true"><path pathLength="1" transform="translate({{ st.loop.x }} {{ st.loop.y }})" d="M-66 -11Q-61 -20 -55 -28Q-46 -35 -36 -41Q-25 -46 -12 -50Q1 -52 14 -52Q27 -50 39 -47Q49 -42 58 -36Q65 -29 70 -21Q72 -12 72 -3Q70 5 65 14Q59 22 51 29Q41 35 31 40Q19 44 8 46Q-4 47 -16 47Q-28 45 -38 42Q-48 38 -56 32Q-63 25 -68 18Q-71 9 -72 1Q-70 -8 -67 -17Q-61 -26 -52 -34Q-42 -41 -31 -46"/></svg>
-        {%- for m in st.marks %}
-        <a class="hm-mk" href="#hm-note-{{ m.n }}" data-n="{{ m.n }}" style="--x:{{ m.x }};--y:{{ m.y }}" aria-label="Mark {{ m.n }} on the chart: {{ m.label }}">{{ m.n }}</a>
-        {%- endfor %}
-      </div>
-    </div>
-    <figcaption class="ar-label"><span>{{ sp.date | date: '%b %-d' }} session · 5-min chart · {{ sp.market | default: 'ES Futures' }}. Marks added for this page.</span><a href="{{ site.baseurl }}{{ st.image }}">Open the full chart</a></figcaption>
-  </figure>
-  <ol class="hm-notes" aria-label="What happened at each mark">
-    {%- for m in st.marks %}
-    <li class="hm-note" id="hm-note-{{ m.n }}" data-n="{{ m.n }}">
-      <h3 class="hm-note-h"><span class="hm-note-n" aria-hidden="true">{{ m.n }}</span><span class="hm-note-l">{{ m.label }}</span></h3>
-      <p>{{ m.quote }}</p>
-    </li>
-    {%- endfor %}
-  </ol>
-  <div class="hm-st-end">
-    <blockquote class="hm-st-insight" cite="{{ site.url }}{{ site.baseurl }}{{ sp.url }}"><p>{{ st.insight }}</p></blockquote>
-    <div class="hm-st-take">
-      <p class="ar-acts"><a class="ar-btn" href="{{ site.baseurl }}{{ sp.url }}">Read the {{ sp.date | date: '%b %-d' }} entry →</a></p>
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<section class="hm-tease ar-wrap" aria-labelledby="tease-title">
-  <p class="hm-no">§ 04 · The method</p>
-  <h2 id="tease-title" class="hm-tease-h">Four setups. One repeatable process.</h2>
-  <div class="hm-tease-go">
-    <p class="hm-tease-codes"><a href="{{ site.baseurl }}/how-i-trade/#h2">H2</a><a href="{{ site.baseurl }}/how-i-trade/#fl2">FL2</a><a href="{{ site.baseurl }}/how-i-trade/#l2">L2</a><a href="{{ site.baseurl }}/how-i-trade/#fh2">FH2</a></p>
-    <p class="hm-tease-more"><a class="ar-link" href="{{ site.baseurl }}/how-i-trade/">How I trade →</a></p>
-  </div>
-</section>
-
-<section class="hm-close ar-env-carbon" aria-labelledby="comm-title">
-  <div class="ar-wrap hm-invite">
-    <div class="hm-inv-text">
-      <p class="hm-no">§ 05 · Discord</p>
-      <h2 id="comm-title" class="hm-inv-h">Trade alongside me <span>on Discord</span></h2>
-      <p class="hm-inv-p">Every trading day I post my ES plan before the open, short notes while the session plays out, and a recap after, graded on process, not the result. It's free.</p>
-      <p class="ar-acts"><a class="st-btn ar-btn ar-btn--light" href="{{ site.discord }}" target="_blank" rel="noopener">Join the free Discord →</a><a class="ar-link" href="{{ site.baseurl }}/community/">See how a day runs →</a></p>
-    </div>
-  </div>
-</section>
-
-<script>
-(function () {
-  var root = document.documentElement;
-  root.classList.add('hm-js');
-
-  /* Trade study: a mark and its note light up together. Without this script, marks are links to their notes. */
-  var st = document.querySelector('[data-study]');
-  if (st) {
-    var notes = [].slice.call(st.querySelectorAll('.hm-note'));
-    var marks = [].slice.call(st.querySelectorAll('.hm-mk'));
-    var btns = [];
-    function pick(n) {
-      marks.concat(notes).forEach(function (el) { el.classList.toggle('is-on', el.getAttribute('data-n') === n); });
-      btns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-n') === n)); });
-    }
-    notes.forEach(function (li) {
-      var h = li.querySelector('.hm-note-h'), bt = document.createElement('button');
-      bt.type = 'button'; bt.className = 'hm-note-b'; bt.setAttribute('data-n', li.getAttribute('data-n'));
-      while (h.firstChild) bt.appendChild(h.firstChild);
-      h.appendChild(bt); btns.push(bt);
-      bt.addEventListener('click', function () { pick(li.getAttribute('data-n')); });
-    });
-    marks.forEach(function (m) {
-      m.addEventListener('click', function (e) {
-        e.preventDefault();
-        var n = m.getAttribute('data-n');
-        pick(n);
-        var note = st.querySelector('#hm-note-' + n), r = note.getBoundingClientRect();
-        if (r.top < 0 || r.bottom > innerHeight) note.scrollIntoView({ block: 'nearest', behavior: root.classList.contains('ar-motion') ? 'smooth' : 'auto' });
-      });
-    });
-    st.classList.add('is-live');
-    pick('2');
-  }
-
-})();
-</script>

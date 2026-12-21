@@ -79,7 +79,7 @@ permalink: /journal/
   </ol></details>
 </section>
 {%- endfor %}
-</aside><section class="jr-session" hidden aria-live="polite"><button type="button" class="jr-return">‹ Back to calendar</button><div id="jr-detail"><h2>Select a session</h2><p>Choose a date and grade to read the full journal.</p></div></section></div></div>
-{% for p in site.posts %}<template id="session-{{ p.date | date: '%Y-%m-%d' }}"><header class="jr-session-head"><div><span>SESSION</span><h2>{{ p.date | date: '%a, %b %-d, %Y' }}</h2><p>{{ p.title | escape }}</p></div><div class="jr-grade"><small>Process grade</small><strong>{{ p.grade | escape }}</strong></div></header><div class="jr-entry-content">{{ p.content }}</div><a class="jr-full-link" href="{{ p.url | relative_url }}">Open full entry ↗</a></template>{% endfor %}
+</aside></div></div>
+
 <script type="application/json" id="jr-days">[{% assign all = site.posts | reverse %}{% for p in all %}["{{ p.date | date: '%Y-%m-%d' }}","{{ site.baseurl }}{{ p.url }}"]{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<script src="{{ site.baseurl }}/assets/journal.js" defer></script>
+<script src="{{ site.baseurl }}/assets/journal.js?v={{ site.time | date: '%s' }}" defer></script>

@@ -7,7 +7,7 @@ title: "Journal"
 description: "Every trading session written down: the plan, what happened, and a grade on process. Losing days and sat-out days stay up too."
 permalink: /journal/
 ---
-<div class="ar-wrap jr-wrap jr-coastal"><header class="jr-hero"><span>AWIN TRADES / TRADING JOURNAL</span><h1>Journal</h1><p>A record of market context, execution and decisions.</p></header><div class="jr-dashboard"><aside class="jr-calendar-panel">
+<div class="ar-wrap jr-wrap jr-coastal"><header class="jr-hero" style="margin-bottom:16px"><h1>Journal</h1></header><div class="jr-dashboard"><aside class="jr-calendar-panel">
 {%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
 {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
 {%- for m in months -%}

@@ -20,5 +20,20 @@
 /* Reference mockup: clean Apple-style dates, no individual boxes. */
 .is-home .home-calendar{background:rgba(245,247,255,.62);border:1px solid #ffffffcf;box-shadow:0 24px 60px #253c7226}.is-home .home-calendar #home-days button.home-day{border:1px solid transparent!important;background:transparent!important;box-shadow:none!important;font-size:inherit;font-weight:600}.is-home .home-calendar #home-days button.home-day:hover{background:#0640ed0d!important}.is-home .home-calendar #home-days button.home-day.latest{background:#0640ed!important;color:#fff!important;border-color:transparent!important}.is-home .home-calendar #home-days button.home-day:after{width:14px;height:2px;background:linear-gradient(90deg,transparent,#0640ed,transparent)}.is-home .home-calendar #home-days button.home-day.latest:after{background:linear-gradient(90deg,transparent,#fff,transparent)}.home-calendar .home-day{font-size:clamp(14px,1.4vw,22px)}.is-home .home-calendar #home-days button.home-day{font-size:clamp(14px,1.4vw,22px)}
 
-/* Expand the existing glass panel, not a modal or a new page. */
-.is-home .home-intro{position:relative}.is-home .home-calendar{transition:padding .32s ease,box-shadow .32s ease}.is-home .home-calendar.chart-expanded{grid-column:1/-1;width:100%;margin-top:0;padding:clamp(12px,1.5vw,24px);animation:chart-wide .38s cubic-bezier(.2,.7,.2,1) both}.is-home .home-intro:has(.chart-expanded){row-gap:24px}.is-home .home-intro:has(.chart-expanded) .home-copy{grid-column:1/-1}.is-home .home-calendar.chart-expanded #chart-image{width:100%;max-height:76vh;object-fit:contain;background:transparent;image-rendering:auto}.home-calendar #chart-title{font-size:18px;margin:12px 0}.home-calendar #chart-view .home-cal-foot{justify-content:flex-end;margin-top:12px;padding-top:12px}@keyframes chart-wide{from{opacity:.55;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}@media(max-width:900px){.is-home .home-calendar.chart-expanded #chart-image{max-height:none}}@media(prefers-reduced-motion:reduce){.is-home .home-calendar.chart-expanded{animation:none}.is-home .home-calendar{transition:none}}
+
+/* Compact glass chart viewer */
+.is-home .home-calendar.chart-active{padding:12px;border-radius:26px}
+#chart-view .home-cal-head{gap:8px;flex-wrap:wrap;padding:2px 2px 10px}
+#chart-view .home-back,.chart-tools button{appearance:none;border:1px solid #ffffff80;background:#ffffff45;color:#101c35;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:7px 10px;box-shadow:none}
+#chart-view #chart-date{font-weight:600;color:#101c35}
+.chart-tools{display:flex;align-items:center;gap:3px}
+#chart-viewport{width:100%;aspect-ratio:16/10;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f8f9fc;border-radius:12px;cursor:grab;touch-action:none}
+#chart-viewport:active{cursor:grabbing}
+.home-calendar #chart-image{width:100%;height:auto;max-height:100%;object-fit:contain;flex:none;animation:none;border-radius:0;transform-origin:center;user-select:none;pointer-events:none}
+#chart-view .home-cal-foot{margin:0;padding:10px 3px 2px;border:0;gap:6px}
+#chart-view .home-read{background:none;color:#0640ed;padding:0;min-height:28px;font-size:13px}
+.chart-hint{font-size:11px;color:#425675}
+#chart-view:fullscreen,.is-home .home-calendar.chart-overlay{background:#e8edf7;padding:18px;display:flex;flex-direction:column;justify-content:center}
+#chart-view:fullscreen #chart-viewport,.chart-overlay #chart-viewport{aspect-ratio:auto;height:calc(100vh - 130px)}
+.is-home .home-calendar.chart-overlay{position:fixed;inset:16px;z-index:9999;margin:0}
+@media(max-width:480px){#chart-view .home-cal-head{justify-content:space-between}.chart-hint{display:none}#chart-view .home-cal-foot{justify-content:flex-end}}

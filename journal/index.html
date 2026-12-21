@@ -7,7 +7,7 @@ title: "Journal"
 description: "Every trading session written down: the plan, what happened, and a grade on process. Losing days and sat-out days stay up too."
 permalink: /journal/
 ---
-<div class="ar-wrap jr-wrap jr-coastal jr-wide"><header class="jr-hero" style="margin-bottom:16px"><h1>Journal</h1></header><div class="jr-dashboard"><aside class="jr-calendar-panel">
+<div class="ar-wrap jr-wrap jr-coastal jr-wide"><div class="jr-dashboard"><aside class="jr-calendar-panel">
 {%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
 {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
 {%- for m in months -%}
@@ -29,7 +29,7 @@ permalink: /journal/
 {%- assign earliest = m.items | reverse %}
 <section class="jr-month" data-month="{{ m.name }}" id="{{ m.name }}" aria-labelledby="h-{{ m.name }}">
   <div class="jr-mhead">
-    <h1 id="h-{{ m.name }}">{{ label }}</h1>
+    <h1 id="h-{{ m.name }}">{{ mname | downcase }}<span class="jr-year">{{ first.date | date: "%Y" }}</span></h1>
     <nav class="jr-step" aria-label="Months">
       {%- if older < months.size -%}{%- assign o = months[older] -%}{%- assign of = o.items | last %}
       <a href="#{{ o.name }}" aria-label="{{ of.date | date: '%B %Y' }}">‹</a>
@@ -43,7 +43,7 @@ permalink: /journal/
       {%- endif %}
     </nav>
   </div>
-  <p class="jr-sum">{{ m.items.size }} sessions written, {{ sat }} sat out. Grades on process, not P&amp;L.</p>
+  <p class="jr-sum">{{ m.items.size }} recorded sessions · {{ sat }} sat out · Process grades</p>
   <div class="jr-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
   <div class="jr-grid">
   {%- for w in (0..5) -%}
@@ -61,7 +61,7 @@ permalink: /journal/
         {%- assign hit = nil -%}
         {%- for p in earliest -%}{%- assign pd = p.date | date: '%Y-%m-%d' -%}{%- if pd == d -%}{%- assign hit = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
         {%- if hit -%}
-      <a class="jr-cell{% if hit.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ hit.url }}" aria-label="{{ t | date: '%A, %B %-d' }}: {{ hit.title | escape }}, grade {{ hit.grade }}{% if hit.status == 'sat out' %}, sat out{% endif %}">{{ num }}<span class="g jr-disp">{{ hit.grade | replace: '-', '−' }}</span><span class="jr-card-title">{{ hit.title | escape }}</span><span class="jr-card-preview" aria-hidden="true"></span>{% if hit.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
+      <a class="jr-cell{% if hit.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ hit.url }}" aria-label="{{ t | date: '%A, %B %-d' }}: {{ hit.title | escape }}, grade {{ hit.grade }}{% if hit.status == 'sat out' %}, sat out{% endif %}">{{ num }}<span class="g jr-disp">{{ hit.grade | replace: '-', '−' }}</span><span class="jr-card-title">{{ hit.title | escape }}</span><span class="jr-open-arrow" aria-hidden="true">↗</span>{% if hit.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
         {%- elsif d > newest -%}
       <div class="jr-cell is-future" data-day="{{ d }}">{{ num }}</div>
         {%- else -%}

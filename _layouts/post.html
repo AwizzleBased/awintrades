@@ -31,8 +31,8 @@ layout: arch
   <div class="jr-read{% if chart %} has-chart{% endif %}">
   {%- if chart %}
   <figure class="jr-chart">
-    <a href="{{ src }}" aria-label="Open the full chart"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></a>
-    <figcaption><span>{{ page.date | date: '%b %-d' }} session.</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
+    <div class="jr-tools" hidden><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Reset zoom">100%</button><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="full" aria-label="Fullscreen chart">⤢</button></div><div class="jr-walk-viewport"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></div>
+    <figcaption><span>Scroll to zoom · Drag to pan</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
   </figure>
   {%- endif %}
   <div class="jr-side"><div class="jr-walk-controls" hidden><span class="jr-walk-count" aria-live="polite"></span><div class="jr-walk-progress"></div></div>
@@ -66,5 +66,25 @@ const progress=controls.querySelector('.jr-walk-progress'),prev=nav.querySelecto
 pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',p.querySelector('h2,h3')?.textContent||'Section '+(j+1));b.onclick=()=>show(j);progress.append(b);});
 function show(j){i=j;pages.forEach((p,k)=>p.hidden=k!==i);Array.from(progress.children).forEach((b,k)=>{b.classList.toggle('active',k<=i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});controls.querySelector('.jr-walk-count').textContent='SESSION WALKTHROUGH · '+(i+1)+' / '+pages.length;prev.disabled=i===0;next.textContent=i===pages.length-1?'Restart ↻':'Next ›';body.scrollTop=0;}
 prev.onclick=()=>show(Math.max(0,i-1));next.onclick=()=>show((i+1)%pages.length);controls.hidden=false;nav.hidden=false;root.classList.add('is-walk-ready');show(0);
+})();
+</script>
+
+<script>
+(function(){
+const chart=document.querySelector('.jr-walk .jr-chart');if(!chart)return;
+const vp=chart.querySelector('.jr-walk-viewport'),img=vp.querySelector('img'),tools=chart.querySelector('.jr-tools'),reset=tools.querySelector('[data-z=reset]');
+let z=1,x=0,y=0,drag=null;
+function paint(){const bx=Math.max(0,(img.clientWidth*z-vp.clientWidth)/2),by=Math.max(0,(img.clientHeight*z-vp.clientHeight)/2);x=Math.max(-bx,Math.min(bx,x));y=Math.max(-by,Math.min(by,y));img.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';reset.textContent=Math.round(z*100)+'%';}
+function zoom(n){z=Math.max(1,Math.min(5,n));paint();}
+tools.hidden=false;img.draggable=false;
+tools.querySelector('[data-z=out]').onclick=()=>zoom(z/1.25);
+tools.querySelector('[data-z=in]').onclick=()=>zoom(z*1.25);
+reset.onclick=()=>{x=y=0;zoom(1);};
+tools.querySelector('[data-z=full]').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await chart.requestFullscreen();}catch(e){chart.classList.toggle('jr-expanded');}paint();};
+vp.addEventListener('wheel',e=>{e.preventDefault();zoom(z*Math.exp(-e.deltaY*.002));},{passive:false});
+vp.onpointerdown=e=>{if(z<=1||e.button!==0)return;drag={x:e.clientX,y:e.clientY};vp.setPointerCapture(e.pointerId);};
+vp.onpointermove=e=>{if(!drag)return;x+=e.clientX-drag.x;y+=e.clientY-drag.y;drag={x:e.clientX,y:e.clientY};paint();};
+vp.onpointerup=vp.onpointercancel=vp.onlostpointercapture=()=>drag=null;
+window.addEventListener('resize',paint);img.addEventListener('load',paint);paint();
 })();
 </script>

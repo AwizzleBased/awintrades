@@ -204,3 +204,33 @@
 /* More legible weekday labels */
 .is-journal .jr-wide .jr-dow span{font-size:15px;font-weight:600;letter-spacing:.14em;line-height:1.5}
 @media(max-width:900px){.is-journal .jr-wide .jr-dow span{font-size:13px;letter-spacing:.12em}}
+
+/* Dedicated coastal session walkthrough */
+.is-journal.is-entry{background:linear-gradient(180deg,#edf0f7,#f8f9fc 380px);--ar-ink:#17233a;--ar-body:#26344b;--ar-cobalt:#0640ed;--ar-max:1800px}
+.is-journal.is-entry .jr-wrap{padding-top:24px;padding-bottom:48px}
+.jr-walk-back{display:inline-block;font-size:14px;color:#425675;margin-bottom:20px;text-decoration:none}
+.is-journal .jr-walk .jr-title{align-items:center;gap:20px;border-bottom:1px solid #d6dce7;padding-bottom:18px}
+.is-journal .jr-walk .jr-num{display:none}
+.is-journal .jr-walk .jr-tt h1{font-size:clamp(23px,2.4vw,40px);font-weight:550;letter-spacing:-.035em;font-variation-settings:normal}
+.is-journal .jr-walk .jr-meta{font-family:inherit;font-size:13px;margin-top:8px}
+.is-journal .jr-walk .jr-grade{border:0;width:auto;min-width:100px;text-align:right;padding:0}
+.is-journal .jr-walk .jr-grade .v{font-size:38px;font-weight:500}
+.is-journal .jr-walk .jr-grade .why{display:none}
+.is-journal .jr-walk .jr-read{margin-top:20px}
+.is-journal .jr-walk .jr-chart{margin:0 0 16px;position:static;background:#fff9;border:1px solid #dce2ed;border-radius:14px;padding:12px}
+.is-journal .jr-walk .jr-chart img{outline:0;border-radius:5px;object-fit:contain}
+.is-journal .jr-walk .jr-side{background:#ffffff80;border:1px solid #dce2ed;border-radius:14px;padding:20px;min-width:0}
+.is-journal .jr-walk .jr-text{font-size:15px;line-height:1.65;max-width:none}
+.is-journal .jr-walk .jr-text h2,.is-journal .jr-walk .jr-text h3{margin:0 0 16px;font-size:23px;font-weight:600;letter-spacing:-.025em}
+.jr-walk-controls[hidden],.jr-walk-nav[hidden],.jr-walk-page[hidden]{display:none!important}
+.jr-walk-count{font-size:10px;letter-spacing:.13em;color:#657185;font-weight:600}
+.jr-walk-progress{display:flex;gap:5px;margin:12px 0 22px}
+.jr-walk-progress button{flex:1;height:5px;border:0;border-radius:8px;background:#dce2ed;cursor:pointer;padding:0}
+.jr-walk-progress button.active{background:#0640ed}
+.jr-walk-nav{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #dce2ed;padding-top:14px;margin-top:12px}
+.jr-walk-nav button{font:500 14px/1.2 inherit;font-family:inherit;border:1px solid #d6dce7;border-radius:10px;padding:10px 15px;background:#fff;color:#17233a;cursor:pointer}
+.jr-walk-nav button[data-next]{background:#0640ed;color:white;border-color:#0640ed}
+.jr-walk-nav button:disabled{opacity:.35;cursor:default}
+.is-journal .jr-walk .jr-take{margin:0;border:0;padding:0}
+@media(min-width:1000px){.is-journal .jr-walk .jr-read.has-chart{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:20px;align-items:start}.is-journal .jr-walk.is-walk-ready .jr-side{display:flex;flex-direction:column;height:clamp(340px,calc(100dvh - 245px),760px)}.is-journal .jr-walk.is-walk-ready .jr-text{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}.is-journal .jr-walk .jr-chart img{max-height:calc(100dvh - 280px);width:100%}.is-journal .jr-walk .jr-chart{position:sticky;top:16px}}
+@media(max-width:999px){.is-journal .jr-walk .jr-side{min-height:300px}.is-journal .jr-walk .jr-chart{position:sticky;top:0;z-index:2;background:#f8f9fc}.is-journal .jr-walk .jr-chart img{max-height:38vh}.is-journal .jr-walk .jr-text{max-height:42vh;overflow:auto}}

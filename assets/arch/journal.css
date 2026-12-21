@@ -200,3 +200,7 @@
 .is-journal .jr-wide .jr-cell.is-empty .n,.is-journal .jr-wide .jr-cell.is-future .n,.is-journal .jr-wide .jr-cell.is-out .n{color:#7b879a;font-style:italic}
 .is-journal .jr-wide a.jr-cell:hover{background:#fff9;border-color:#aabbd9;outline:none}
 @media(max-width:900px){.is-journal .jr-wide .jr-mhead{min-height:125px}.is-journal .jr-wide .jr-mhead h1{letter-spacing:.12em;font-size:clamp(24px,5vw,45px)}.is-journal .jr-wide .jr-cell{padding:8px 7px 20px;min-height:112px;gap:5px}.is-journal .jr-wide .jr-cell .n{font-size:19px}.is-journal .jr-wide .jr-cell .g{font-size:15px}.is-journal .jr-wide .jr-card-title{font-size:11px}.jr-open-arrow{right:6px;bottom:4px;font-size:13px}.is-journal .jr-wide .jr-dow span{font-size:10px}}
+
+/* More legible weekday labels */
+.is-journal .jr-wide .jr-dow span{font-size:15px;font-weight:600;letter-spacing:.14em;line-height:1.5}
+@media(max-width:900px){.is-journal .jr-wide .jr-dow span{font-size:13px;letter-spacing:.12em}}

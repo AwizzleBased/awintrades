@@ -44,3 +44,21 @@
 
 /* Apple-style chart interaction controls */
 .is-home .home-calendar #chart-viewport,.is-home .home-calendar #chart-image{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:none}.is-home .home-calendar #chart-image{pointer-events:none}.is-home .home-calendar #chart-viewport.is-panning{cursor:grabbing}.is-home .home-calendar #chart-view .chart-tools{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #ffffffa0;border-radius:999px;background:#ffffff45;box-shadow:0 2px 10px #253c7210}.is-home .home-calendar #chart-view .chart-tools button{appearance:none;-webkit-appearance:none;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:999px!important;min-width:40px;height:40px;padding:0 8px;color:#101c35;font:600 19px/1 var(--ar-sans);cursor:pointer;transition:background .15s,transform .15s}.is-home .home-calendar #chart-view .chart-tools button:hover{background:#ffffffa0!important}.is-home .home-calendar #chart-view .chart-tools button:active{transform:scale(.94)}.is-home .home-calendar #chart-view #zoom-reset{font-size:13px;font-variant-numeric:tabular-nums;min-width:54px}.is-home .home-calendar #chart-view #chart-expand{border-left:1px solid #ffffff90!important}@media(max-width:600px){.is-home .home-calendar #chart-view .chart-tools button{min-width:36px;height:36px}}
+
+/* Recent session slideshow */
+.home-intro:has(.home-slideshow){grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr)}
+.home-slideshow{width:100%;max-width:none;min-width:0}
+.home-slide-link{display:block;color:inherit;text-decoration:none}
+.home-slide-image{aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#ffffff75;border:1px solid #ffffff80}
+.home-slide-image img{display:block;width:100%;height:100%;object-fit:contain}
+.home-slide-image img[hidden]{display:none}
+.home-slide-copy{padding:16px 2px 8px;min-height:110px}
+#slide-date{font-size:12px;color:#425675}
+.home-slide-copy h3{font-size:clamp(18px,2vw,26px);font-weight:550;letter-spacing:-.025em;line-height:1.2;margin:7px 0}
+.home-slide-copy p{font-size:13px;color:#425675;margin:0}
+#slide-dots{display:flex;align-items:center;gap:7px}
+#slide-dots button{border:0;border-radius:50%;width:9px;height:9px;padding:0;background:#a5b3c9;cursor:pointer}
+#slide-dots button.active{background:#0640ed}
+#slide-pause{background:transparent;border:0;color:#425675;font:inherit;font-size:12px;cursor:pointer}
+.home-slideshow .home-cal-foot{gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.home-intro:has(.home-slideshow){grid-template-columns:1fr}.home-slideshow{max-width:680px}}

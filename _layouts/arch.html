@@ -22,7 +22,7 @@
     </a>
     <nav class="ar-nav" aria-label="Main">
       <div class="ar-links" id="arLinks">
-        {%- assign items = "journal:/journal/:Journal,learn:/learn/:Learn,how:/how-i-trade/:How I Trade,community:/community/:Community,about:/about/:About" | split: "," -%}
+        {%- assign items = "journal:/journal/:Journal,about:/about/:About,learn:/learn/:Learn" | split: "," -%}
         {%- for it in items -%}
         {%- assign p = it | split: ":" %}
         <a href="{{ site.baseurl }}{{ p[1] }}"{% if p[0] == page.nav %} aria-current="page"{% endif %}>{{ p[2] }}</a>

@@ -16,8 +16,8 @@ layout: arch
 {%- assign body = body | replace: '<h3', '<h2' | replace: '</h3>', '</h2>' | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' -%}
 {%- assign sat = false -%}{%- if page.status == 'sat out' -%}{%- assign sat = true -%}{%- endif -%}
 <div class="ar-wrap jr-wrap">
-{% include journal-week.html date=page.date %}
-<article>
+<a class="jr-walk-back" href="{{ site.baseurl }}/journal/#{{ page.date | date: '%Y-%m' }}">‹ Back to calendar</a>
+<article class="jr-walk">
   <div class="jr-title">
     <span class="jr-num" aria-hidden="true">{{ page.date | date: '%-d' }}</span>
     <div class="jr-tt">
@@ -35,7 +35,7 @@ layout: arch
     <figcaption><span>{{ page.date | date: '%b %-d' }} session.</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
   </figure>
   {%- endif %}
-  <div class="jr-side">
+  <div class="jr-side"><div class="jr-walk-controls" hidden><span class="jr-walk-count" aria-live="polite"></span><div class="jr-walk-progress"></div></div>
   <div class="jr-text">
 {{ body }}
   </div>
@@ -46,8 +46,25 @@ layout: arch
     <p class="sig">— Awin</p>
   </div>
   {%- endif %}
+  <nav class="jr-walk-nav" hidden aria-label="Review sections"><button type="button" data-prev>‹ Back</button><button type="button" data-next>Next ›</button></nav>
   </div>
   </div>
   {% include journal-pager.html %}
 </article>
 </div>
+
+<script>
+(function(){
+const root=document.querySelector('.jr-walk'),body=root.querySelector('.jr-text'),side=root.querySelector('.jr-side'),controls=root.querySelector('.jr-walk-controls'),nav=root.querySelector('.jr-walk-nav');
+const pages=[];let current=null;
+function add(){current=document.createElement('section');current.className='jr-walk-page';pages.push(current);return current;}
+for(const node of Array.from(body.childNodes)){if(node.nodeType===1&&/^H[23]$/.test(node.tagName))add();if(!current&&node.nodeType===3&&!node.textContent.trim())continue;if(!current)add();current.append(node);}
+const takeaway=side.querySelector('.jr-take');if(takeaway)add().append(takeaway);
+if(!pages.length)return;
+pages.forEach(p=>body.append(p));let i=0;
+const progress=controls.querySelector('.jr-walk-progress'),prev=nav.querySelector('[data-prev]'),next=nav.querySelector('[data-next]');
+pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',p.querySelector('h2,h3')?.textContent||'Section '+(j+1));b.onclick=()=>show(j);progress.append(b);});
+function show(j){i=j;pages.forEach((p,k)=>p.hidden=k!==i);Array.from(progress.children).forEach((b,k)=>{b.classList.toggle('active',k<=i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});controls.querySelector('.jr-walk-count').textContent='SESSION WALKTHROUGH · '+(i+1)+' / '+pages.length;prev.disabled=i===0;next.textContent=i===pages.length-1?'Restart ↻':'Next ›';body.scrollTop=0;}
+prev.onclick=()=>show(Math.max(0,i-1));next.onclick=()=>show((i+1)%pages.length);controls.hidden=false;nav.hidden=false;root.classList.add('is-walk-ready');show(0);
+})();
+</script>

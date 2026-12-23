@@ -109,3 +109,7 @@
   .ar.is-journal .jr-wide .jr-step a,.ar.is-journal .jr-wide .jr-step span{width:34px;height:34px}
   .ar.is-journal .jr-wide .jr-mhead h2{font-size:23px}
 }
+
+/* Archive remains an accessible alternative to compact calendar tiles. */
+.ar.is-journal .jr-wide .jr-archive summary{min-height:36px;line-height:1.5;padding:6px 0}
+.ar.is-journal .jr-wide .jr-archive summary:focus-visible{outline-offset:3px}

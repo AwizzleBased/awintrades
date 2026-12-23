@@ -158,3 +158,6 @@
   .ar.is-journal .jr-quick .jr-title{gap:12px;align-items:start}
   .ar.is-journal .jr-quick .jr-grade{min-width:72px}
 }
+
+/* Setup names in daily notes: text emphasis only. */
+.ar.is-journal .jr-quick-notes .jr-setup-name{color:var(--ar-cobalt);font-weight:650}

@@ -33,11 +33,16 @@ layout: arch
       <span class="v">{{ page.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules</span></span>
     </div>
   </div>
-  <div class="jr-read{% if chart %} has-chart{% endif %}">
+  <div class="jr-read{% if chart or page.youtube_id %} has-chart{% endif %}">
   {%- if chart %}
   <figure class="jr-chart">
     <div class="jr-tools" hidden><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="reset" aria-label="Reset zoom">100%</button><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="full" aria-label="Fullscreen chart">⤢</button></div><div class="jr-walk-viewport"><img src="{{ src }}" alt="{{ alt }}" decoding="async"></div>
-    <figcaption><span>Scroll to zoom · Drag to pan</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
+    <figcaption><span>Scroll to zoom · Drag to pan</span><a class="jr-tap" href="{{ src }}">Open the full chart</a>{% if page.youtube_id %}<a class="jr-tap" href="https://www.youtube.com/watch?v={{ page.youtube_id | escape }}">Watch on YouTube</a>{% endif %}</figcaption>
+  </figure>
+  {%- elsif page.youtube_id %}
+  <figure class="jr-video">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id | escape }}" title="{{ page.title | escape }} — video journal" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <figcaption><a class="jr-tap" href="https://www.youtube.com/watch?v={{ page.youtube_id | escape }}">Watch on YouTube ↗</a></figcaption>
   </figure>
   {%- endif %}
   <aside class="jr-side jr-quick-notes" aria-label="Daily review">

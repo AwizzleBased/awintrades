@@ -161,3 +161,8 @@
 
 /* Setup names in daily notes: text emphasis only. */
 .ar.is-journal .jr-quick-notes .jr-setup-name{color:var(--ar-cobalt);font-weight:650}
+
+/* Video journal entries use the same chart-first reading layout. */
+.ar.is-journal .jr-quick .jr-video{margin:0;min-width:0;padding:10px;border:1px solid var(--ar-line);border-radius:var(--aw-radius,12px);background:#ffffffa6}
+.ar.is-journal .jr-quick .jr-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#111b30}
+.ar.is-journal .jr-quick .jr-video figcaption{display:flex;justify-content:flex-end;padding:10px 4px 2px;font-size:12px}

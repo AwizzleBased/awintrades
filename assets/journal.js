@@ -21,7 +21,7 @@
       return;
     }
     var t = show(/^\d{4}-\d{2}$/.test(h) ? h : '');
-    if (fromHashChange && t) { var hd = t.querySelector('h1'); if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
+    if (fromHashChange && t) { var hd = t.querySelector('h2'); if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
   }
 
   route(false);

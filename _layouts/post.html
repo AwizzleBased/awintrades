@@ -92,3 +92,41 @@ vp.onpointerup=vp.onpointercancel=vp.onlostpointercapture=()=>drag=null;
 window.addEventListener('resize',paint);img.addEventListener('load',paint);paint();
 })();
 </script>
+
+<script>
+(function(){
+  const notes=document.querySelector('.jr-quick-notes');
+  if(!notes)return;
+  // Match full setup names and abbreviations, including failed second entries.
+  // Work only on text nodes so original links, charts and formatting are preserved.
+  const setup=/\b(?:failed[\s\u2010-\u2013-]+(?:high|low|h|l)[\s\u2010-\u2013-]*2|f[hl][\s\u2010-\u2013-]*2|(?:high|low|h|l)[\s\u2010-\u2013-]*2)s?\b/gi;
+  const walker=document.createTreeWalker(notes,NodeFilter.SHOW_TEXT,{
+    acceptNode(node){
+      const parent=node.parentElement;
+      return !parent||parent.closest('script,style,pre,code,textarea,.jr-setup-name')
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const text=node.nodeValue;
+    setup.lastIndex=0;
+    let match=setup.exec(text);
+    if(!match)continue;
+    const fragment=document.createDocumentFragment();
+    let end=0;
+    while(match){
+      fragment.append(document.createTextNode(text.slice(end,match.index)));
+      const label=document.createElement('span');
+      label.className='jr-setup-name';
+      label.textContent=match[0];
+      fragment.append(label);
+      end=match.index+match[0].length;
+      match=setup.exec(text);
+    }
+    fragment.append(document.createTextNode(text.slice(end)));
+    node.replaceWith(fragment);
+  }
+})();
+</script>

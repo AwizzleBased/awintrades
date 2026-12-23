@@ -1,25 +1,86 @@
 ---
 layout: arch
-nav: home
+nav: journal
 quiet: true
-sheet: Home
-title: Awin Trades
-description: A personal study in price action, process and discipline.
+sheet: "Journal"
+title: "Journal"
+description: "Every trading session written down: the plan, what happened, and a grade on process. Losing days and sat-out days stay up too."
+view: home
+permalink: /
 ---
-<section class="home-intro ar-wrap">
-<div class="home-copy">
-<h1>Awin’s personal<br><span>public journal.</span></h1>
-<p>A personal study in price action,<br>process and discipline.</p>
-<div class="home-actions"><a class="home-primary" href="{{ site.baseurl }}/journal/">Explore the Journal ↗</a><a class="home-secondary" href="{{ site.baseurl }}/learn/">▷ &nbsp; Watch &amp; Learn</a></div>
-</div>
-<section class="home-calendar home-slideshow" aria-label="Recent trading sessions">
-<div class="home-cal-head"><h2>Latest sessions</h2><div class="home-month"><button type="button" id="slide-prev" aria-label="Previous session">‹</button><button type="button" id="slide-next" aria-label="Next session">›</button></div></div>
-<a id="slide-link" class="home-slide-link" href="{{ site.baseurl }}/journal/"><div class="home-slide-image"><img id="slide-image" alt="" hidden></div><div class="home-slide-copy"><span id="slide-date"></span><h3 id="slide-title">Explore the journal</h3><p id="slide-setup"></p></div></a>
-<div class="home-cal-foot"><div id="slide-dots" aria-label="Choose session"></div><button type="button" id="slide-pause" aria-label="Pause slideshow">Pause</button><a id="slide-read" href="{{ site.baseurl }}/journal/">View breakdown ↗</a></div>
+<div class="ar-wrap jr-wrap jr-coastal jr-wide aw-page"><header class="aw-journal-intro"><h1 class="aw-page-title">Trading journal.</h1><p class="aw-page-lead">Every session, reviewed and graded on process.</p></header><div class="jr-dashboard"><aside class="jr-calendar-panel">
+{%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
+{%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
+{%- for m in months -%}
+{%- assign older = forloop.index0 | plus: 1 -%}
+{%- assign newer = forloop.index0 | minus: 1 -%}
+{%- assign first = m.items | last -%}
+{%- assign label = first.date | date: '%B %Y' -%}
+{%- assign mname = first.date | date: '%B' -%}
+{%- assign one = m.name | append: '-01' -%}
+{%- assign noon1 = one | append: ' 12:00' | date: '%s' | plus: 0 -%}
+{%- assign dow = noon1 | date: '%u' | plus: 0 -%}
+{%- if dow > 5 -%}
+  {%- assign shift = 8 | minus: dow | times: 86400 -%}{%- assign start = noon1 | plus: shift -%}
+{%- else -%}
+  {%- assign shift = dow | minus: 1 | times: 86400 -%}{%- assign start = noon1 | minus: shift -%}
+{%- endif -%}
+{%- assign sat = 0 -%}
+{%- for p in m.items -%}{%- if p.status == 'sat out' -%}{%- assign sat = sat | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign earliest = m.items | reverse %}
+<section class="jr-month" data-month="{{ m.name }}" id="{{ m.name }}" aria-labelledby="h-{{ m.name }}">
+  <div class="jr-mhead">
+    <h2 id="h-{{ m.name }}">{{ mname }} <span class="jr-year">{{ first.date | date: "%Y" }}</span></h2>
+    <nav class="jr-step" aria-label="Months">
+      {%- if older < months.size -%}{%- assign o = months[older] -%}{%- assign of = o.items | last %}
+      <a href="#{{ o.name }}" aria-label="{{ of.date | date: '%B %Y' }}">‹</a>
+      {%- else %}
+      <span aria-hidden="true">‹</span>
+      {%- endif -%}
+      {%- if newer >= 0 -%}{%- assign n = months[newer] -%}{%- assign nf = n.items | last %}
+      <a href="#{{ n.name }}" aria-label="{{ nf.date | date: '%B %Y' }}">›</a>
+      {%- else %}
+      <span aria-hidden="true">›</span>
+      {%- endif %}
+    </nav>
+  </div>
+  <p class="jr-sum">{{ m.items.size }} recorded sessions · {{ sat }} sat out · Process grades</p>
+  <div class="jr-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+  <div class="jr-grid">
+  {%- for w in (0..5) -%}
+    {%- assign wk = w | times: 604800 | plus: start -%}
+    {%- assign wm = wk | date: '%Y-%m' -%}
+    {%- if wm > m.name -%}{%- continue -%}{%- endif -%}
+    {%- for i in (0..4) -%}
+      {%- assign t = i | times: 86400 | plus: wk -%}
+      {%- assign d = t | date: '%Y-%m-%d' -%}
+      {%- assign tm = t | date: '%Y-%m' -%}
+      {%- capture num -%}<span class="n jr-mono">{{ t | date: '%-d' }}</span>{%- endcapture -%}
+      {%- if tm != m.name -%}
+      <div class="jr-cell is-out" aria-hidden="true">{{ num }}</div>
+      {%- else -%}
+        {%- assign hit = nil -%}
+        {%- for p in earliest -%}{%- assign pd = p.date | date: '%Y-%m-%d' -%}{%- if pd == d -%}{%- assign hit = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
+        {%- if hit -%}
+      <a class="jr-cell{% if hit.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ hit.url }}" aria-label="{{ t | date: '%A, %B %-d' }}: {{ hit.title | escape }}, grade {{ hit.grade }}{% if hit.status == 'sat out' %}, sat out{% endif %}">{{ num }}<span class="g jr-disp">{{ hit.grade | replace: '-', '−' }}</span><span class="jr-card-title">{{ hit.title | escape }}</span><span class="jr-open-arrow" aria-hidden="true">↗</span>{% if hit.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
+        {%- elsif d > newest -%}
+      <div class="jr-cell is-future" data-day="{{ d }}">{{ num }}</div>
+        {%- else -%}
+      <div class="jr-cell is-empty" data-day="{{ d }}">{{ num }}<span class="s">No entry</span></div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor %}
+  </div>
+  <details class="jr-archive"><summary>Every entry in {{ mname }}</summary>
+  <ol class="jr-list">
+    {%- for p in m.items %}
+    <li><a href="{{ site.baseurl }}{{ p.url }}"><span class="ld jr-mono"><span class="wk">{{ p.date | date: '%a' }} </span>{{ p.date | date: '%b %-d' }}</span><span class="lt">{{ p.title }}</span><span class="ls">{% if p.status == 'sat out' %}Sat out{% else %}{{ p.setup }}{% endif %}</span><span class="lg jr-disp">{{ p.grade | replace: '-', '−' }}</span></a></li>
+    {%- endfor %}
+  </ol></details>
 </section>
-</section>
-<div class="home-location ar-wrap">CALIFORNIA <span></span></div>
-<script type="application/json" id="home-posts">[{% for p in site.posts limit: 20 %}{"date":{{ p.date | date: '%Y-%m-%d' | jsonify }},"url":{{ p.url | relative_url | jsonify }},"title":{{ p.title | jsonify }},"setup":{{ p.setup | jsonify }},"html":{{ p.content | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
-<script>
-(()=>{const panel=document.querySelector('.home-slideshow'),get=id=>document.getElementById(id),img=get('slide-image'),dots=get('slide-dots'),pause=get('slide-pause');const posts=JSON.parse(get('home-posts').textContent).map(p=>{const shot=new DOMParser().parseFromString(p.html,'text/html').querySelector('img');return {...p,src:shot?.getAttribute('data-full')||shot?.getAttribute('data-src')||shot?.getAttribute('src'),alt:shot?.alt};}).filter(p=>p.src).slice(0,5);if(!posts.length)return;let i=0,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false,focus=false;function show(n){i=(n+posts.length)%posts.length;const p=posts[i];img.hidden=false;img.src=new URL(p.src,new URL(p.url,location.origin)).href;img.alt=p.alt||'Trading chart for '+p.date;get('slide-link').href=get('slide-read').href=p.url;get('slide-date').textContent=new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});get('slide-title').textContent=p.title;get('slide-setup').textContent=p.setup||'';Array.from(dots.children).forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));});}posts.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Session '+p.date);b.onclick=()=>show(j);dots.append(b);});get('slide-prev').onclick=()=>show(i-1);get('slide-next').onclick=()=>show(i+1);function sync(){pause.textContent=stopped?'Play':'Pause';pause.setAttribute('aria-label',stopped?'Play slideshow':'Pause slideshow');}pause.onclick=()=>{stopped=!stopped;sync();};panel.addEventListener('mouseenter',()=>hover=true);panel.addEventListener('mouseleave',()=>hover=false);panel.addEventListener('focusin',()=>focus=true);panel.addEventListener('focusout',e=>{focus=panel.contains(e.relatedTarget);});setInterval(()=>{if(!stopped&&!hover&&!focus&&!document.hidden)show(i+1);},8000);sync();show(0);})();
-</script>
+{%- endfor %}
+</aside></div></div>
+
+<script type="application/json" id="jr-days">[{% assign all = site.posts | reverse %}{% for p in all %}["{{ p.date | date: '%Y-%m-%d' }}","{{ site.baseurl }}{{ p.url }}"]{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script src="{{ site.baseurl }}/assets/journal.js?v={{ site.time | date: '%s' }}" defer></script>

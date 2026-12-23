@@ -62,7 +62,7 @@ permalink: /
         {%- assign hit = nil -%}
         {%- for p in earliest -%}{%- assign pd = p.date | date: '%Y-%m-%d' -%}{%- if pd == d -%}{%- assign hit = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
         {%- if hit -%}
-      {%- assign day_type = hit.day_type | default: site.data.journal_day_types[d] | default: "Day type not recorded" -%}
+      {%- assign day_type = hit.day_type | default: site.data.journal_day_types[d] | default: hit.title -%}
       <a class="jr-cell{% if hit.status == 'sat out' %} is-sat{% endif %}" data-day="{{ d }}" href="{{ site.baseurl }}{{ hit.url }}" aria-label="{{ t | date: '%A, %B %-d' }}: {{ day_type | escape }}, grade {{ hit.grade }}{% if hit.status == 'sat out' %}, sat out{% endif %}">{{ num }}<span class="g jr-disp">{{ hit.grade | replace: '-', '−' }}</span><span class="jr-card-title">{{ day_type | escape }}</span><span class="jr-open-arrow" aria-hidden="true">↗</span>{% if hit.status == 'sat out' %}<span class="s">Sat out</span>{% endif %}</a>
         {%- elsif d > newest -%}
       <div class="jr-cell is-future" data-day="{{ d }}">{{ num }}</div>
@@ -77,7 +77,7 @@ permalink: /
   <ol class="jr-list">
     {%- for p in m.items %}
     {%- assign pd = p.date | date: "%Y-%m-%d" -%}
-    {%- assign day_type = p.day_type | default: site.data.journal_day_types[pd] | default: "Day type not recorded" -%}
+    {%- assign day_type = p.day_type | default: site.data.journal_day_types[pd] | default: p.title -%}
     <li><a href="{{ site.baseurl }}{{ p.url }}"><span class="ld jr-mono"><span class="wk">{{ p.date | date: '%a' }} </span>{{ p.date | date: '%b %-d' }}</span><span class="lt">{{ day_type | escape }}</span><span class="ls">{% if p.status == 'sat out' %}Sat out{% else %}{{ p.setup }}{% endif %}</span><span class="lg jr-disp">{{ p.grade | replace: '-', '−' }}</span></a></li>
     {%- endfor %}
   </ol></details>

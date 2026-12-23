@@ -16,7 +16,7 @@ layout: arch
 {%- assign body = body | replace: '<h3', '<h2' | replace: '</h3>', '</h2>' | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' -%}
 {%- assign sat = false -%}{%- if page.status == 'sat out' -%}{%- assign sat = true -%}{%- endif -%}
 <div class="ar-wrap jr-wrap">
-<a class="jr-walk-back" href="{{ site.baseurl }}/journal/#{{ page.date | date: '%Y-%m' }}">‹ Back to calendar</a>
+<a class="jr-walk-back" href="{{ site.baseurl }}/#{{ page.date | date: '%Y-%m' }}">‹ Back to calendar</a>
 <article class="jr-walk">
   <div class="jr-title">
     <span class="jr-num" aria-hidden="true">{{ page.date | date: '%-d' }}</span>

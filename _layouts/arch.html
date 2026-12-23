@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 {% include meta.html %}
-<meta name="theme-color" content="{% if page.quiet %}#F7F7F5{% else %}#F1F0EC{% endif %}">
+<meta name="theme-color" content="{% if page.nav == "home" or page.nav == "about" or page.nav == "journal" or page.nav == "learn" %}#edf0f7{% elsif page.quiet %}#F7F7F5{% else %}#F1F0EC{% endif %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script>if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("ar-motion")</script>
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/arch.css">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/arch/{{ page.nav }}.css?v={{ site.time | date: '%s' }}">
+{% if page.nav == "home" or page.nav == "about" or page.nav == "journal" or page.nav == "learn" %}<link rel="stylesheet" href="{{ site.baseurl }}/assets/arch/unified.css?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body class="ar is-{{ page.nav }}{% if page.quiet %} ar-quiet{% endif %}{% if page.collection == 'posts' %} is-entry{% endif %}">
 <a class="ar-skip" href="#main">Skip to main content</a>

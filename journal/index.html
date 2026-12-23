@@ -7,7 +7,7 @@ title: "Journal"
 description: "Every trading session written down: the plan, what happened, and a grade on process. Losing days and sat-out days stay up too."
 permalink: /journal/
 ---
-<div class="ar-wrap jr-wrap jr-coastal jr-wide"><div class="jr-dashboard"><aside class="jr-calendar-panel">
+<div class="ar-wrap jr-wrap jr-coastal jr-wide aw-page"><header class="aw-journal-intro"><h1 class="aw-page-title">Trading journal.</h1><p class="aw-page-lead">Every session, reviewed and graded on process.</p></header><div class="jr-dashboard"><aside class="jr-calendar-panel">
 {%- assign newest = site.posts.first.date | date: '%Y-%m-%d' -%}
 {%- assign months = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
 {%- for m in months -%}
@@ -29,7 +29,7 @@ permalink: /journal/
 {%- assign earliest = m.items | reverse %}
 <section class="jr-month" data-month="{{ m.name }}" id="{{ m.name }}" aria-labelledby="h-{{ m.name }}">
   <div class="jr-mhead">
-    <h1 id="h-{{ m.name }}">{{ mname | downcase }}<span class="jr-year">{{ first.date | date: "%Y" }}</span></h1>
+    <h2 id="h-{{ m.name }}">{{ mname }} <span class="jr-year">{{ first.date | date: "%Y" }}</span></h2>
     <nav class="jr-step" aria-label="Months">
       {%- if older < months.size -%}{%- assign o = months[older] -%}{%- assign of = o.items | last %}
       <a href="#{{ o.name }}" aria-label="{{ of.date | date: '%B %Y' }}">‹</a>

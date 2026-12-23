@@ -1,0 +1,112 @@
+{
+  "/journal/2026/11/10/wedge-bottom-bull-reversal-day/": {
+    "context": "Wedge bottom after an initial bearish move; the session reversed bullish.",
+    "execution": "Took a 15-minute FH2 short, then a failed L2 long to target. Sized the long smaller than planned."
+  },
+  "/journal/2026/11/11/fl2-in-a-strong-bull-trend/": {
+    "context": "Bull breakout with follow-through, weak pullbacks and closes above the EMA.",
+    "execution": "Took the FL2 at smaller size despite uncertainty over the count. Held to target without trailing the stop."
+  },
+  "/journal/2026/11/12/failed-breakouts-reversal-day/": {
+    "context": "Failed breakouts beyond yesterday’s high and low; a bull open reversed into a bear channel.",
+    "execution": "Sat out. No setup met the rules."
+  },
+  "/journal/2026/11/13/bear-breakout-low-2-at-the-ema/": {
+    "context": "Strong bear breakout below yesterday’s low with follow-through; first pullback to the EMA.",
+    "execution": "Sold the Low 2. Exited around breakeven when the market went sideways instead of producing a second leg."
+  },
+  "/journal/2026/11/16/bear-breakout-failed-high-2-short/": {
+    "context": "Bear breakout below recent swing lows, then a pullback and renewed low.",
+    "execution": "Sold the failed High 2 and held to target. Followed the plan despite doubts."
+  },
+  "/journal/2026/11/17/bear-spike-then-sideways/": {
+    "context": "Opening bear spike lost follow-through, followed by a deep pullback and contracting triangle.",
+    "execution": "Missed the opening FH2 by arriving late. Stayed out once the market went sideways."
+  },
+  "/journal/2026/11/18/trading-range-into-fomc/": {
+    "context": "Trading range ahead of FOMC, with failed breakouts on both sides.",
+    "execution": "Sat out as planned: no trend and no qualifying setup."
+  },
+  "/journal/2026/11/19/failed-breakout-wedge-top-low-2/": {
+    "context": "Failed breakout above yesterday’s high; bears broke below yesterday’s low and pulled back to the EMA.",
+    "execution": "Skipped the Low 2 live because of fear. Took it on paper and reached target."
+  },
+  "/journal/2026/11/20/strong-bear-trend-day-failed-high-2/": {
+    "context": "Strong bear breakout below the opening range and prior low; tight bear channel.",
+    "execution": "Sold the FH2 without hesitation, but excessive size led to an early exit before target."
+  },
+  "/journal/2026/11/23/gap-up-failed-high-2-and-high-3/": {
+    "context": "Gap up; weak breakout follow-through and a deep pullback to the EMA.",
+    "execution": "Bought a High 2, then mistakenly treated a High 3 as a High 2. Two stop-outs; ended the day."
+  },
+  "/journal/2026/11/24/trading-range-right-shape-wrong-context/": {
+    "context": "Rally and selloff established a trading range between the opening extremes.",
+    "execution": "Sold FH2 and L2 near range lows, then bought FL2 near the high. One breakeven and two stop-outs."
+  },
+  "/journal/2026/11/25/gap-down-bull-breakout-skipped-failed-low-2/": {
+    "context": "Gap down, then bull breakout with follow-through toward yesterday’s low as resistance.",
+    "execution": "Skipped a possible failed L2 due to unclear count and fear. Price later broke above resistance."
+  },
+  "/journal/2026/11/27/weak-pullback-high-2-sized-down/": {
+    "context": "Strong bull spike, weak two-legged pullback to the EMA despite no breakout follow-through.",
+    "execution": "Bought the High 2 at reduced size and took 2R; followed the plan despite initial fear."
+  },
+  "/journal/2026/11/30/trending-trading-range-sat-out/": {
+    "context": "Broad bull channel / trending range with deep pullbacks, overlapping bars and weak follow-through.",
+    "execution": "Skipped the possible High 2 inside a range around the EMA; stayed patient."
+  },
+  "/journal/2026/12/01/weak-high-2-closed-early-in-a-triangle/": {
+    "context": "Opening range with failed breakouts; weak bull breakout and pullback to the EMA.",
+    "execution": "Bought the High 2 despite weak context. Closed near breakeven as the market formed a triangle."
+  },
+  "/journal/2026/12/02/triangle-into-another-triangle-sat-out/": {
+    "context": "Failed breakout above yesterday’s high, then one contracting triangle broke into another.",
+    "execution": "Sat out and ended the day early; neither breakout established a strong trend."
+  },
+  "/journal/2026/12/03/wedge-top-failed-high-2-revenge-low-2/": {
+    "context": "Gap down failed, then bull spike and channel evolved into a wedge top and bear breakout.",
+    "execution": "Valid FH2 short stopped out. Entered a revenge Low 2, recognized it, exited and stopped trading."
+  },
+  "/journal/2026/12/04/wedge-bottom-into-triangle-two-low-quality-sells/": {
+    "context": "Bear channel ended in a wedge bottom and contracting triangle; later broke lower.",
+    "execution": "Two early sells stopped out. Took two more Low 2 shorts despite the daily limit; both stopped out.",
+    "improvement": "Complete preparation before trading. After two losses, the day is over."
+  },
+  "/journal/2026/12/07/triangle-breakout-failed-high-2-held-to-target/": {
+    "context": "Gap down into a contracting triangle; strong bear breakout with follow-through.",
+    "execution": "Sold the failed High 2 after two failed bull attempts. Reduced size, held to target and ended the day."
+  },
+  "/journal/2026/12/08/wedge-bottom-again-two-losses-rules-held/": {
+    "context": "Failed breakout above yesterday’s high; bear spikes formed a wedge bottom near support.",
+    "execution": "FH2 short near support and FL2 long into resistance both stopped out. Kept the two-loss limit and small size."
+  },
+  "/journal/2026/12/09/failed-breakout-low-2-fear-closed-it-early/": {
+    "context": "Failed bull breakout above recent highs, strong bear spike, then a weak pullback to the EMA.",
+    "execution": "Sold the Low 2, but closed at breakeven from unresolved doubts about the flat EMA. Price later reached target."
+  },
+  "/journal/2026/12/10/bear-trend-day-skipped-unclear-fh2-low-2-at-ema/": {
+    "context": "Strong bear spike and channel below the prior day’s low; wedge bottom only paused the trend.",
+    "execution": "Skipped an unclear FH2 after a deep pullback. Took the Low 2 at the EMA and held to target despite fear."
+  },
+  "/journal/2026/12/14/the-low-2-i-skipped-and-the-one-i-took/": {
+    "context": "Failed break above Friday’s high, then bear breakout; later a wedge bottom around Friday’s low.",
+    "execution": "Skipped the first Low 2 due to nearby support. Took the second on a retest, stopped out and ended the day.",
+    "improvement": "Weigh overall context against individual risks; neither should automatically override the other."
+  },
+  "/journal/2026/12/15/bear-trend-through-a-wedge-fh2-at-a-magnet-low-2-at-the-ema/": {
+    "context": "Strong bear trend below yesterday’s low, with weak pullbacks despite a wedge bottom.",
+    "execution": "FH2 near a swing low stopped out. Stayed calm, took the Low 2 at the EMA to 2R and ended the day."
+  },
+  "/journal/2026/12/16/wedge-bottom-at-support-bull-spike-high-2-at-the-ema/": {
+    "context": "Wedge bottom at higher-time-frame support, then a strong bull spike and weak pullbacks.",
+    "execution": "Skipped an unclear High 2, bought the clearer H2 at the EMA above a bear inside bar and exited at 2R."
+  },
+  "/journal/2026/12/17/breakout-above-resistance-high-2-held-to-target/": {
+    "context": "Strong bull spike above resistance; pullback held the breakout level despite distance from the EMA.",
+    "execution": "Bought the High 2 and held to target. Resisted the urge to swing beyond the plan."
+  },
+  "/journal/2026/12/18/breakout-above-yesterdays-high-high-2-at-the-ema/": {
+    "context": "Bull breakout above yesterday’s high with follow-through; pullback held the level at the EMA.",
+    "execution": "Bought the High 2. Took the planned target on one position; held the other to the 12/10 high outside the plan."
+  }
+}

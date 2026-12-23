@@ -10,6 +10,7 @@
 ```
 ---
 title: Sat out the chop
+day_type: Trading range day
 market: ES Futures
 status: sat out
 grade: A
@@ -20,6 +21,7 @@ takeaway: No trend, no trade.
 [![Chart]({{ site.baseurl }}/assets/journal/your-file.png)]({{ site.baseurl }}/assets/journal/your-file.png)
 ```
 
+- `day_type` is the overall market structure shown on the calendar and review header. Use a short label (e.g., Bull spike and channel, Tight bear channel day, Broad bull channel, Trading range day, Bear-to-bull reversal day, or Bear spike → trading range). Describe the actual sequence when the structure changes. Use the trader’s classification when supplied; when the full-day structure is unclear, omit `day_type` and ask rather than guessing. Historical labels live in `_data/journal_day_types.json`; the post field overrides them. Keep the original `title` as the execution-focused review headline.
 - `status` is `traded` or `sat out`. It identifies whether you traded or sat out.
 - `quick_context`, `quick_execution` and `takeaway` are the three short notes shown alongside the chart. Keep each to one or two sentences; quote YAML values containing colons. Add more notes below the chart only if they are useful. Existing full reviews are preserved.
 - Grade the process (did I follow my rules?), not P&L. Keep account balances and P&L off the site.

@@ -20,14 +20,17 @@ layout: arch
 {%- assign quick_execution = page.quick_execution | default: saved.execution -%}
 {%- assign quick_improvement = page.quick_improvement | default: saved.improvement | default: page.takeaway -%}
 {%- assign full_body = body | strip -%}
+{%- assign day_key = page.date | date: "%Y-%m-%d" -%}
+{%- assign day_type = page.day_type | default: site.data.journal_day_types[day_key] -%}
 <div class="ar-wrap jr-wrap jr-quick-wrap">
 <a class="jr-walk-back" href="{{ site.baseurl }}/#{{ page.date | date: '%Y-%m' }}">‹ Back to calendar</a>
 <article class="jr-walk jr-quick">
   <div class="jr-title">
     <span class="jr-num" aria-hidden="true">{{ page.date | date: '%-d' }}</span>
     <div class="jr-tt">
-      <h1>{{ page.title }}</h1>
+      <h1>{{ day_type | default: page.title | escape }}</h1>
       <p class="jr-meta">{{ page.date | date: '%A, %B %-d, %Y' }} · {{ page.market | default: 'ES Futures' }}{% if page.setup %} · {{ page.setup }}{% endif %}{% if sat %} · Sat out{% endif %}</p>
+      {% if day_type and day_type != page.title %}<p class="jr-review-title">{{ page.title | escape }}</p>{% endif %}
     </div>
     <div class="jr-grade" aria-label="Process grade {{ page.grade }}: how well I followed my rules">
       <span class="v">{{ page.grade | replace: '-', '−' }}</span><span class="kw"><span class="k">Process grade</span><span class="why">How well I followed my rules</span></span>

@@ -15,9 +15,14 @@ layout: arch
 {%- comment -%} Posts write ### headings; under the page's h1 they become h2 (and #### becomes h3). {%- endcomment -%}
 {%- assign body = body | replace: '<h3', '<h2' | replace: '</h3>', '</h2>' | replace: '<h4', '<h3' | replace: '</h4>', '</h3>' -%}
 {%- assign sat = false -%}{%- if page.status == 'sat out' -%}{%- assign sat = true -%}{%- endif -%}
-<div class="ar-wrap jr-wrap">
+{%- assign saved = site.data.journal_quick[page.url] -%}
+{%- assign quick_context = page.quick_context | default: saved.context -%}
+{%- assign quick_execution = page.quick_execution | default: saved.execution -%}
+{%- assign quick_improvement = page.quick_improvement | default: saved.improvement | default: page.takeaway -%}
+{%- assign full_body = body | strip -%}
+<div class="ar-wrap jr-wrap jr-quick-wrap">
 <a class="jr-walk-back" href="{{ site.baseurl }}/#{{ page.date | date: '%Y-%m' }}">‹ Back to calendar</a>
-<article class="jr-walk">
+<article class="jr-walk jr-quick">
   <div class="jr-title">
     <span class="jr-num" aria-hidden="true">{{ page.date | date: '%-d' }}</span>
     <div class="jr-tt">
@@ -35,38 +40,38 @@ layout: arch
     <figcaption><span>Scroll to zoom · Drag to pan</span><a class="jr-tap" href="{{ src }}">Open the full chart</a></figcaption>
   </figure>
   {%- endif %}
-  <div class="jr-side"><div class="jr-walk-controls" hidden><span class="jr-walk-count" aria-live="polite"></span><div class="jr-walk-progress"></div></div>
-  <div class="jr-text">
-{{ body }}
-  </div>
-  {%- if page.takeaway %}
-  <div class="jr-take">
-    <span class="jr-lbl">Takeaway for tomorrow</span>
-    <p class="q">{{ page.takeaway }}</p>
-    <p class="sig">— Awin</p>
-  </div>
-  {%- endif %}
-  <nav class="jr-walk-nav" hidden aria-label="Review sections"><button type="button" data-prev>‹ Back</button><button type="button" data-next>Next ›</button></nav>
-  </div>
+  <aside class="jr-side jr-quick-notes" aria-label="Daily review">
+    {%- if quick_context or quick_execution %}
+    <div class="jr-quick-items">
+      {%- if quick_context %}
+      <section><h2>Context</h2><p>{{ quick_context | escape }}</p></section>
+      {%- endif %}
+      {%- if quick_execution %}
+      <section><h2>Execution</h2><p>{{ quick_execution | escape }}</p></section>
+      {%- endif %}
+      {%- if quick_improvement %}
+      <section><h2>Improvement</h2><p>{{ quick_improvement | escape }}</p></section>
+      {%- endif %}
+    </div>
+    {%- if full_body != empty or page.takeaway and page.takeaway != quick_improvement %}
+      <details class="jr-quick-full">
+        <summary>Full review</summary>
+        <div class="jr-text">{{ body }}</div>
+        {%- if page.takeaway and page.takeaway != quick_improvement %}
+        <div class="jr-take"><span class="jr-lbl">Original takeaway</span><p class="q">{{ page.takeaway | escape }}</p></div>
+        {%- endif %}
+      </details>
+    {%- endif %}
+    {%- else %}
+    <div class="jr-text">{{ body }}</div>
+    {%- if quick_improvement %}
+    <div class="jr-quick-items"><section><h2>Improvement</h2><p>{{ quick_improvement | escape }}</p></section></div>
+    {%- endif %}
+    {%- endif %}
+  </aside>
   </div>
 </article>
 </div>
-
-<script>
-(function(){
-const root=document.querySelector('.jr-walk'),body=root.querySelector('.jr-text'),side=root.querySelector('.jr-side'),controls=root.querySelector('.jr-walk-controls'),nav=root.querySelector('.jr-walk-nav');
-const pages=[];let current=null;
-function add(){current=document.createElement('section');current.className='jr-walk-page';pages.push(current);return current;}
-for(const node of Array.from(body.childNodes)){if(node.nodeType===1&&/^H[23]$/.test(node.tagName))add();if(!current&&node.nodeType===3&&!node.textContent.trim())continue;if(!current)add();current.append(node);}
-const takeaway=side.querySelector('.jr-take');if(takeaway)add().append(takeaway);
-if(!pages.length)return;
-pages.forEach(p=>body.append(p));let i=0;
-const progress=controls.querySelector('.jr-walk-progress'),prev=nav.querySelector('[data-prev]'),next=nav.querySelector('[data-next]');
-pages.forEach((p,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',p.querySelector('h2,h3')?.textContent||'Section '+(j+1));b.onclick=()=>show(j);progress.append(b);});
-function show(j){i=j;pages.forEach((p,k)=>p.hidden=k!==i);Array.from(progress.children).forEach((b,k)=>{b.classList.toggle('active',k<=i);if(k===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});controls.querySelector('.jr-walk-count').textContent='SESSION WALKTHROUGH · '+(i+1)+' / '+pages.length;prev.disabled=i===0;next.textContent=i===pages.length-1?'Restart ↻':'Next ›';body.scrollTop=0;}
-prev.onclick=()=>show(Math.max(0,i-1));next.onclick=()=>show((i+1)%pages.length);controls.hidden=false;nav.hidden=false;root.classList.add('is-walk-ready');show(0);
-})();
-</script>
 
 <script>
 (function(){

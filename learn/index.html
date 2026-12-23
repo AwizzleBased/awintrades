@@ -9,14 +9,11 @@ description: "The four price action setups I study, with interactive examples an
 permalink: /learn/
 ---
 <style>
-/* Learn uses the same quiet palette and editorial spacing as the journal.
-   Scoped separately from the legacy learn stylesheet; other pages are untouched. */
-.is-learn{--ar-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--ar-ink:#111b30;--ar-body:#26344b;--ar-muted:#657185;--ar-cobalt:#0640ed;--ar-line:#dce1ea;background:linear-gradient(180deg,#edf0f7 0,#f8f9fc 360px,#f8f9fc 100%)}
-.is-learn .ar-foot{background:transparent}
-.is-learn .al-wrap{max-width:1260px;padding-top:clamp(35px,6vw,82px);padding-bottom:64px}
+/* Interactive study layout; page-wide tokens are shared in unified.css. */
+.is-learn .al-wrap{padding-top:var(--aw-top);padding-bottom:var(--aw-bottom)}
 .al-wrap button,.al-wrap input{font:inherit}.al-wrap button{cursor:pointer;color:inherit}
 .al-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px}
-.al-intro h1{font-size:clamp(44px,6.1vw,76px);line-height:1.04;font-weight:550;letter-spacing:-.06em;font-variation-settings:normal;margin:0 0 12px}
+.al-intro h1{font-size:var(--aw-title);line-height:1.04;font-weight:550;letter-spacing:-.055em;font-variation-settings:normal;margin:0 0 12px}
 .al-intro p{font-size:16px;line-height:1.55;margin:0;color:var(--ar-muted);max-width:50ch}
 .al-source{font-size:13px;white-space:nowrap;color:var(--ar-body)!important;text-decoration-thickness:1px}
 .al-context{display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap;border-top:1px solid var(--ar-line);border-bottom:1px solid var(--ar-line);padding:14px 0;font-size:13px;color:var(--ar-body)}
@@ -57,7 +54,7 @@ permalink: /learn/
 .al-gallery figcaption b{color:var(--ar-ink);font-weight:600}
 .is-learn .st-zoom{border-radius:14px;border:1px solid var(--ar-line)}
 @media(max-width:850px){.al-study{grid-template-columns:1fr;gap:23px}.al-chart{max-height:none}.al-detail h2{font-size:36px}.al-tabs{width:100%;justify-content:space-between}.al-tabs button{flex:1;padding:9px 12px}.al-intro{align-items:start;flex-direction:column;gap:10px}.al-context{display:block}.al-context ul{margin-top:7px}.al-examples{margin-top:36px}}
-@media(max-width:540px){.is-learn .al-wrap{padding-left:16px;padding-right:16px;padding-top:35px}.al-tabs button{font-size:12px;padding:8px 8px}.al-charthead{padding:10px 9px}.al-charthead>span{font-size:11px}.al-signal button{padding:5px 7px;font-size:11px}.al-controls{gap:7px;padding:10px}.al-controls button{padding:6px 9px}.al-gallery{grid-template-columns:1fr;gap:23px}.al-gallery img{height:auto;max-height:320px}.al-context ul{display:grid;gap:5px}}
+@media(max-width:540px){.is-learn .al-wrap{padding-top:var(--aw-top)}.al-tabs button{font-size:12px;padding:8px 8px}.al-charthead{padding:10px 9px}.al-charthead>span{font-size:11px}.al-signal button{padding:5px 7px;font-size:11px}.al-controls{gap:7px;padding:10px}.al-controls button{padding:6px 9px}.al-gallery{grid-template-columns:1fr;gap:23px}.al-gallery img{height:auto;max-height:320px}.al-context ul{display:grid;gap:5px}}
 </style>
 <section class="ar-wrap al-wrap" id="al-learn" data-assets="{{ '/assets/setups/' | relative_url }}">
   <div class="al-intro">

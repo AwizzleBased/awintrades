@@ -1,0 +1,111 @@
+/* Awin Trades: shared visual language for Home, Learn, About and Journal.
+   Keep chart geometry and session navigation independent of presentation. */
+.ar:is(.is-home,.is-learn,.is-about,.is-journal){
+  --ar-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --ar-mono:var(--ar-sans);
+  --ar-ink:#111b30;--ar-body:#26344b;--ar-muted:#657185;--ar-line:#dce1ea;
+  --ar-paper:#f8f9fc;--ar-paper-2:#edf0f7;--ar-surface:#fff;
+  --ar-cobalt:#0640ed;--ar-cobalt-deep:#1236bf;--ar-carbon:#111b30;
+  --ar-max:1260px;--ar-pad:clamp(18px,3.5vw,44px);
+  --aw-top:clamp(35px,6vw,82px);--aw-bottom:64px;
+  --aw-title:clamp(44px,6.1vw,76px);--aw-radius:14px;--aw-panel:#ffffffa6;
+  background:#f8f9fc linear-gradient(180deg,#edf0f7 0,#f8f9fc 360px,#f8f9fc 100%) no-repeat;
+  min-height:100vh;display:flex;flex-direction:column;font-family:var(--ar-sans);font-variation-settings:normal
+}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-main{flex:1}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-head{background:transparent;border:0}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-head-in{min-height:80px}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-brand{font-size:15px;font-weight:700;letter-spacing:.12em;font-variation-settings:normal}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-nav{font-size:14px}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-links a[aria-current]{text-decoration:none;color:var(--ar-cobalt);font-weight:600}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-join{background:var(--ar-cobalt);border:1px solid var(--ar-cobalt);color:#fff!important;border-radius:10px;min-height:40px;padding:0 16px;font-size:13px}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-join:hover{background:var(--ar-cobalt-deep)}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-menu{border:1px solid var(--ar-line);border-radius:10px;background:var(--aw-panel);font-size:13px;min-height:40px}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-foot{background:transparent;border:0;padding:0 0 28px}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-foot .ar-wrap{padding-top:18px}
+.ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-foot-low{border-top:1px solid var(--ar-line);color:var(--ar-muted);font-size:12px;padding-top:18px}
+.aw-page{padding-top:var(--aw-top);padding-bottom:var(--aw-bottom);width:100%}
+.ar h1.aw-page-title{font-size:var(--aw-title);line-height:1.04;font-weight:550;letter-spacing:-.055em;text-wrap:balance;margin:0 0 12px}
+.aw-page-lead{font-size:16px;line-height:1.58;color:var(--ar-muted);max-width:58ch;margin:0}
+.aw-about-section h2{font-size:clamp(24px,3vw,36px);font-weight:550;letter-spacing:-.045em;line-height:1.2}
+.aw-about-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;margin-bottom:42px}
+.aw-about-intro .aw-page-lead{font-size:17px;max-width:60ch}
+.aw-about-facts{margin:0;border:1px solid var(--ar-line);padding:10px 22px;background:var(--aw-panel);border-radius:var(--aw-radius)}
+.aw-about-facts div{display:grid;grid-template-columns:105px minmax(0,1fr);gap:12px;padding:12px 0;align-items:baseline}
+.aw-about-facts div+div{border-top:1px solid var(--ar-line)}
+.aw-about-facts dt{font-size:13px;color:var(--ar-muted)}
+.aw-about-facts dd{font-size:14px;font-weight:550;margin:0}
+.aw-about-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:32px 70px;border-top:1px solid var(--ar-line);padding:32px 0}
+.aw-about-prose{max-width:65ch;color:var(--ar-body);font-size:16px;line-height:1.7}
+.aw-about-prose p{margin:0 0 14px}.aw-about-prose p:last-child{margin-bottom:0}
+.aw-about-prose p a{font-size:14px;color:var(--ar-muted)}
+.aw-about-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.aw-about-actions .ar-btn{background:var(--ar-cobalt);border-color:var(--ar-cobalt);color:white!important;border-radius:10px;min-height:42px;font-size:14px;padding:0 16px}
+.aw-about-actions .aw-text-link{font-size:14px;color:var(--ar-body)}
+/* Home retains the same hero and slideshow, without an unrelated backdrop. */
+.ar.is-home .home-intro{padding-top:var(--aw-top);padding-bottom:var(--aw-bottom);gap:clamp(26px,4vw,55px);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ar.is-home .home-copy h1{font-size:var(--aw-title);font-weight:550;line-height:1.04;letter-spacing:-.055em}
+.ar.is-home .home-copy p{color:var(--ar-muted);font-size:18px;line-height:1.55;margin:22px 0}
+.ar.is-home .home-actions a{border-radius:10px;font-size:14px;min-height:44px;padding:10px 16px}
+.ar.is-home .home-secondary{background:var(--aw-panel);border:1px solid var(--ar-line)}
+.ar.is-home .home-calendar{margin:0;background:var(--aw-panel);border:1px solid var(--ar-line);border-radius:var(--aw-radius);box-shadow:none;backdrop-filter:none;padding:16px}
+.ar.is-home .home-cal-head{margin:0 0 14px}.ar.is-home .home-cal-head h2{font-size:20px;font-weight:550;letter-spacing:-.03em}
+.ar.is-home .home-month{padding:0;gap:4px;background:none}
+.ar.is-home .home-month button{border:1px solid var(--ar-line);background:#fff;border-radius:9px;width:36px;height:36px;font-size:22px}
+.ar.is-home .home-slide-image{background:#fff;border:1px solid var(--ar-line);border-radius:10px}
+.ar.is-home .home-cal-foot{border-top:1px solid var(--ar-line);color:var(--ar-muted);font-size:13px}
+.ar.is-home .home-location{color:var(--ar-muted);padding-bottom:12px}.ar.is-home .home-location span{background:var(--ar-line)}
+/* Journal archive: simple month toolbar and consistent, compact day cards. */
+.ar.is-journal .jr-wide.aw-page{padding-top:var(--aw-top);padding-bottom:var(--aw-bottom)}
+.aw-journal-intro{margin-bottom:28px}
+.ar.is-journal .jr-wide .jr-calendar-panel{background:var(--aw-panel);border:1px solid var(--ar-line);border-radius:var(--aw-radius);padding:clamp(12px,2.2vw,28px)}
+.ar.is-journal .jr-wide .jr-mhead{min-height:0;padding:0;align-items:center;justify-content:space-between;gap:12px;display:flex;flex-wrap:nowrap}
+.ar.is-journal .jr-wide .jr-mhead::before{display:none}
+.ar.is-journal .jr-wide .jr-mhead h2{font:550 clamp(24px,3vw,36px)/1.15 var(--ar-sans);letter-spacing:-.045em;text-align:left;margin:0}
+.ar.is-journal .jr-wide .jr-year{display:inline;font:inherit;color:var(--ar-muted);letter-spacing:inherit;margin:0}
+.ar.is-journal .jr-wide .jr-step{position:static;inset:auto;pointer-events:auto;gap:6px;flex:none}
+.ar.is-journal .jr-wide .jr-step a,.ar.is-journal .jr-wide .jr-step span{width:38px;height:38px;border:1px solid var(--ar-line);border-radius:9px;background:#fff;color:var(--ar-ink);font-size:22px}
+.ar.is-journal .jr-wide .jr-step a:hover{background:var(--ar-paper-2)}
+.ar.is-journal .jr-wide .jr-sum{font:400 13px/1.5 var(--ar-sans);margin:8px 0 22px;padding:0;color:var(--ar-muted);text-align:left}
+.ar.is-journal .jr-wide .jr-dow{border-top:1px solid var(--ar-line);padding-top:12px;margin:0 0 10px}
+.ar.is-journal .jr-wide .jr-dow span{font:550 12px/1.4 var(--ar-sans);letter-spacing:0;text-transform:none;color:var(--ar-muted)}
+.ar.is-journal .jr-wide .jr-grid,.ar.is-journal .jr-wide .jr-dow{gap:8px}
+.ar.is-journal .jr-wide .jr-cell{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr;gap:5px;align-items:start;justify-items:start;padding:12px 12px 23px;min-height:120px;border-radius:10px;background:transparent;border:1px solid #b6bfcd;text-align:left}
+.ar.is-journal .jr-wide .jr-cell .n{font:550 21px/1.1 var(--ar-sans);color:var(--ar-ink);font-variant-numeric:tabular-nums}
+.ar.is-journal .jr-wide .jr-cell .g{font:550 12px/1.15 var(--ar-sans);background:none;padding:0;justify-self:start;color:var(--ar-muted);grid-row:2}
+.ar.is-journal .jr-wide a.jr-cell .n::after{display:none}
+.ar.is-journal .jr-wide .jr-card-title{grid-row:3;grid-column:1;align-self:start;font:500 13px/1.4 var(--ar-sans);-webkit-line-clamp:2;overflow-wrap:anywhere}
+.ar.is-journal .jr-wide .jr-cell .s{grid-column:1;grid-row:4;color:var(--ar-muted);font-size:10px}
+.ar.is-journal .jr-wide .jr-cell:is(.is-empty,.is-future,.is-out){background:#edf0f740;border:1px solid #dce1ea70;min-height:120px}
+.ar.is-journal .jr-wide .jr-cell:is(.is-empty,.is-future,.is-out) .n{color:#8a95a6;font:400 21px/1.1 var(--ar-sans)}
+.ar.is-journal .jr-wide .jr-cell.is-today::before{height:2px;left:9px;right:9px;top:0;border-radius:3px}
+.ar.is-journal .jr-wide a.jr-cell:hover{background:white;border-color:#8393ad;box-shadow:none}
+.ar.is-journal .jr-wide a.jr-cell:focus-visible{outline:2px solid var(--ar-cobalt);outline-offset:2px}
+.ar.is-journal .jr-wide .jr-archive{display:block;border-top:1px solid var(--ar-line);margin-top:20px;color:var(--ar-body)}
+.ar.is-journal .jr-wide .jr-list a{grid-template-columns:minmax(70px,auto) minmax(0,1fr) auto;gap:12px;font-family:var(--ar-sans)}
+.ar.is-journal .jr-wide .jr-list .ld,.ar.is-journal .jr-wide .jr-list .lg{font-family:var(--ar-sans)}
+/* Session walkthrough: preserve the larger chart workspace and zoom tools. */
+.ar.is-journal.is-entry .jr-wrap{max-width:1800px;padding-top:32px;padding-bottom:var(--aw-bottom)}
+.ar.is-journal.is-entry .jr-walk .jr-chart,.ar.is-journal.is-entry .jr-walk .jr-side{border-color:var(--ar-line);border-radius:var(--aw-radius)}
+@media(max-width:850px){
+  .aw-about-intro,.aw-about-section{grid-template-columns:1fr;gap:16px}
+  .aw-about-intro{margin-bottom:30px}.aw-about-section{padding:24px 0}
+  .ar.is-home .home-intro{grid-template-columns:1fr}
+  .ar.is-journal .jr-wide .jr-grid,.ar.is-journal .jr-wide .jr-dow{gap:5px}
+  .ar.is-journal .jr-wide .jr-cell{padding:8px 6px 20px;min-height:104px}
+  .ar.is-journal .jr-wide .jr-cell:is(.is-empty,.is-future,.is-out){min-height:104px}
+  .ar.is-journal .jr-wide .jr-card-title{font-size:11px}
+}
+@media(max-width:540px){
+  .ar:is(.is-home,.is-learn,.is-about,.is-journal){--ar-pad:16px;--aw-top:35px;--aw-bottom:44px;--aw-title:44px}
+  .ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-head-in{min-height:64px}
+  .ar:is(.is-home,.is-learn,.is-about,.is-journal) .ar-brand{font-size:12px;letter-spacing:.08em}
+  .ar.is-journal .jr-wide .jr-calendar-panel{padding:10px}
+  .ar.is-journal .jr-wide .jr-cell{padding:7px 5px;min-height:76px;gap:4px;grid-template-rows:auto auto 1fr}
+  .ar.is-journal .jr-wide .jr-cell:is(.is-empty,.is-future,.is-out){min-height:76px}
+  .ar.is-journal .jr-wide .jr-cell .n,.ar.is-journal .jr-wide .jr-cell:is(.is-empty,.is-future,.is-out) .n{font-size:17px}
+  .ar.is-journal .jr-wide .jr-cell .g{font-size:11px}
+  .ar.is-journal .jr-wide .jr-card-title,.ar.is-journal .jr-wide .jr-cell .s,.ar.is-journal .jr-wide .jr-open-arrow{display:none}
+  .ar.is-journal .jr-wide .jr-step a,.ar.is-journal .jr-wide .jr-step span{width:34px;height:34px}
+  .ar.is-journal .jr-wide .jr-mhead h2{font-size:23px}
+}
